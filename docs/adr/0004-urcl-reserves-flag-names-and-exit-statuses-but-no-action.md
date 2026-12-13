@@ -103,8 +103,9 @@ itself or exits with 1.
   Specification, section 4, item 5). Both requirements were dropped: a CLI should be able to
   tell the Caller what went wrong and the next step, and the Specification's entry for exit
   status 2 asked nothing of standard output. The refusal with exit status 2 stays. The
-  amendment of 2026-12-12 below later asked, as a SHOULD, for text meant for a person there
-  (urcl-ezr).
+  amendment of 2026-12-12 below later asked, as a SHOULD, for text meant for a person on
+  standard output where `format` is refused and where a command line that does not conform
+  is refused (urcl-ezr).
 - 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
   document of version 4.4 of the TOON specification carrying the same value `json` would. It
   is a compact Format for a Caller that is a language model, which pays per token. The

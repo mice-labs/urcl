@@ -89,12 +89,12 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 The Path is judged before `format` (Specification, section 4): where the Path names no
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
-Where `format` is refused, the CLI has no format to write in, so it falls back to what it
-writes without `format` (section 3.3). It MAY write to standard output, for example what
-went wrong and what to do next, and what it writes there SHOULD be text meant for a person
-to read; it MAY also write nothing. This holds for each of the four cases above alike
-(urcl-ezr). A Caller therefore cannot parse standard output of a refused `format` as any
-Format.
+Where `format` is refused, the CLI has no format to write in, so it falls back to the rule
+of section 3.3 that standard output without `format` SHOULD be text meant for a person to
+read. It MAY write to standard output, for example what went wrong and what to do next, or
+write nothing there; what it writes there SHOULD be text meant for a person to read. This
+holds for each of the four cases above alike (urcl-ezr). A Caller therefore cannot parse
+standard output of a refused `format` as any Format.
 
 ### 3.3 Standard output
 

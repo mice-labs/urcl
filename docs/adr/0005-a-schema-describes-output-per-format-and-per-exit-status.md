@@ -47,8 +47,8 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 that can hold named fields gives `retry-after`, a duration in the form RFC 3339, Appendix A
 gives, which JSON Schema's `duration` format also cites (`SPEC.md`, section 4). That appendix
 calls itself informational, so URCL names it as the source of the form and not as a
-normative rule. What a refused `format` writes SHOULD be text meant for a person, as without
-`format`, which a Schema does not describe
+normative rule. What a refused `format` writes is no document: it SHOULD be text meant for a
+person, as without `format`, and a Schema does not describe that text
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). Neither
 OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem details are
 opt-in.
