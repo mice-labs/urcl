@@ -181,10 +181,11 @@ The exit statuses:
   Action and Flags are, and MUST NOT give the Resource away on standard error.
 - **4**: refused: the Caller is not identified.
 - **5**: refused: the Caller is not permitted.
-- **6**: refused: the Caller is rate limited. Where a CLI writes standard output in a format
-  that can hold named fields and knows how long the Caller has to wait, the output SHOULD
-  have a top-level field `retry-after`: a duration in the ISO 8601 form, as the duration
-  rule of RFC 3339, Appendix A gives it, such as `PT30S`, counted from when the CLI exits.
+- **6**: refused: the Caller is rate limited. Where a CLI writes standard output, its
+  Resolved Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3) can hold named
+  fields, and the CLI knows how long the Caller has to wait, the output SHOULD have a
+  top-level field `retry-after`: a duration in the ISO 8601 form, as the duration rule of
+  RFC 3339, Appendix A gives it, such as `PT30S`, counted from when the CLI exits.
   URCL defines no other document for a non-zero status (urcl-ezr).
 - **7 to 63**: kept for URCL. A CLI MUST NOT exit with any of them.
 - **64 to 125**: failed, with the meaning the CLI gives each.

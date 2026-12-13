@@ -86,6 +86,13 @@ A value of the `format` Flag, naming the representation of what a CLI writes to 
 output, such as `json`.
 _Avoid_: media type, content type, encoding
 
+**Resolved Format**:
+The representation a CLI writes standard output in for one command line. It is the Format
+the Caller gave, where `format` is given and the CLI accepts it. It is the default, text
+meant for a person to read, where `format` is not given, where `format` is refused, and
+where the command line does not conform. The default is not a Format.
+_Avoid_: effective format, negotiated format, output format
+
 ### Deciding who may run one
 
 **Caller**:

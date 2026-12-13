@@ -26,10 +26,11 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. A CLI that refused `format` has no format to write in, so it
-falls back to what it writes without `format`: text meant for a person, a SHOULD. A Caller
-cannot parse that output as any Format. The refusal of a command line that does not conform,
-which has no Parse in which to find `format`, falls under the same SHOULD (urcl-ezr).
+how to recover, and need not. A refused `format` resolves to the default, the Resolved
+Format of a command line without `format`: text meant for a person, a SHOULD. A Caller
+cannot parse that output as any Format. A command line that does not conform, which has no
+Parse in which to find `format`, resolves to the default too, so its refusal falls under the
+same SHOULD (urcl-ezr).
 
 The convention behind this is that text for a person is the place of the default, written
 without `format`, and that `format` chooses only how the output is serialised. So that text
@@ -153,3 +154,11 @@ itself or exits with 1.
   status 0 is therefore the empty object, with or without a Shape, and the ambiguity and its
   SHOULD remain only for other exit statuses. A value of the CLI's own is unchanged: the CLI
   says what standard output holds, on exit status 0 too (urcl-ezr).
+- 2026-12-12: the term Resolved Format names the representation a CLI writes standard
+  output in for one command line: the Format given, where `format` is given and accepted,
+  and otherwise the default, text meant for a person. The rules on standard output are
+  stated once over it: on exit status 0 standard output MUST be in the Resolved Format, and
+  on any other it MUST be empty or in the Resolved Format, where being in a reserved value
+  means being what `RESERVED-FLAGS.md`, section 3.1 defines it to be. This replaced wording
+  per group of Formats and the "falls back" of a refused `format`; no rule and no requirement
+  strength changed (urcl-ezr).

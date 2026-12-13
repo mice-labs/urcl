@@ -159,8 +159,9 @@ give the same reference (urcl-ezr). No conformance rule checks that they agree, 
 whether two JSON Schemas agree cannot be checked in general.
 Nothing ties a Shape to the `retry-after` field of the Specification, section 4. There is
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
-nothing about standard output without `format` or about a stream of values, and has nothing
-for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
+nothing about standard output where the Resolved Format is the default
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3) or about a stream of values, and
+has nothing for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
 
 ### 3.5 A Flag node
 
@@ -260,13 +261,13 @@ JSON Schema says, because a Shape is a JSON Schema whole.
 A Shape conforms when it is a valid JSON Schema 2020-12, every `$ref` in it resolves to a
 value that is a JSON Schema, and its `$schema`, where it has one, is as stated above.
 
-A Shape says this: for a command line that reaches this Action with this Format, standard
-output on this exit status holds exactly one document, and that document matches the Shape.
-On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard
-output under `json`, `yaml` and `toon` hold exactly one document, so a Shape under 0 says
-only which document. On any other exit status, under `json` and `yaml` a Shape forbids
-empty standard output for its exit status and Format, where that section alone allows it;
-this is intended (urcl-ezr). On those statuses, under `toon` empty standard output is the
+A Shape says this: for a command line that reaches this Action and whose Resolved Format is
+this Format, standard output on this exit status holds exactly one document, and that
+document matches the Shape. On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md),
+section 3.3 already has standard output be in the Resolved Format, which under `json`,
+`yaml` and `toon` is exactly one document, so a Shape under 0 says only which document. On
+any other exit status, under `json` and `yaml` a Shape forbids empty standard output for its
+exit status and Format, where that section alone allows it; this is intended (urcl-ezr). On those statuses, under `toon` empty standard output is the
 TOON document of the empty object wherever a Shape is given (that section), so there the
 Shape decides whether it is allowed: it is allowed where the empty object matches the Shape.
 A Shape under 6 has the CLI print a document on every rate limit, and whether that document
@@ -278,9 +279,9 @@ be empty on any other.
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
 Resource by the Schema, where the Action is not one the Schema lists, or where `format`
-itself is refused, no Shape applies; standard output on a refused `format` SHOULD be text
-meant for a person, as without `format` ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section
-3.2), and a Schema describes none of it.
+itself is refused, no Shape applies; a refused `format` resolves to the default, so
+standard output there SHOULD be text meant for a person
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), and a Schema describes none of it.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -296,9 +297,10 @@ This document binds no program, so what follows is an expectation, not a rule. W
 Action writes, on some exit status, a document a Caller is meant to parse, its Schema is
 expected to give a Shape for that status. Where no Shape is given for a non-zero exit
 status, a Caller expects no document and reads the reason on standard error, where the
-Specification, section 4 has a CLI give it. On exit status 0 under `json`, `yaml` or `toon`
-there is a document all the same ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3),
-which the Schema does not describe where it gives no Shape for 0.
+Specification, section 4 has a CLI give it. On exit status 0, where the Resolved Format is
+`json`, `yaml` or `toon`, there is a document all the same
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), which the Schema does not describe
+where it gives no Shape for 0.
 
 ## 4. References
 

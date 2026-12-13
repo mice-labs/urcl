@@ -38,13 +38,13 @@ what the command line reads or changes; how far it may change the output is set 
 
 These values are reserved:
 
-- `json`: a JSON text (RFC 8259) encoded in UTF-8.
-- `yaml`: a YAML 1.2 document, read with the YAML 1.2 Core schema and encoded in UTF-8. It
-  holds only values JSON can represent: mappings with string keys, sequences, strings,
-  numbers, `true`, `false` and `null`. It carries the same value that `json` would.
-- `toon`: a TOON document (Token-Oriented Object Notation) as version 4.4 of the TOON
-  specification defines it (https://github.com/toon-format/spec, `SPEC.md`, a Working Draft
-  dated 2026-10-08), encoded in UTF-8. TOON encodes the JSON data model, and the document
+- `json`: one JSON text (RFC 8259), which holds a single value, encoded in UTF-8.
+- `yaml`: exactly one YAML 1.2 document, read with the YAML 1.2 Core schema and encoded in
+  UTF-8. It holds only values JSON can represent: mappings with string keys, sequences,
+  strings, numbers, `true`, `false` and `null`. It carries the same value that `json` would.
+- `toon`: exactly one TOON document (Token-Oriented Object Notation) as version 4.4 of the
+  TOON specification defines it (https://github.com/toon-format/spec, `SPEC.md`, a Working
+  Draft dated 2026-10-08), encoded in UTF-8. TOON encodes the JSON data model, and the document
   carries the same value that `json` would. A TOON encoder normalises how a number is
   written, so `1.0` appears as `1` and `-0` as `0`: the value is the same, not its spelling.
   The TOON version is part of the reserved value, so a later version of TOON comes in only
@@ -72,10 +72,10 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
   on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
   that chooses which fields are written (next point). Section 3.3 asks the same data of the
-  text written without `format`.
+  text written where the Resolved Format is the default.
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
   that, not a value of `format`. Such a Flag changes the data alike under every Format and
-  in the text written without `format`.
+  in the text written where the Resolved Format is the default.
 
 ### 3.2 When `format` is refused
 
@@ -90,44 +90,47 @@ refuse with exit status 2 a `format` it does not accept, which is each of these:
 The Path is judged before `format` (Specification, section 4): where the Path names no
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
-Where `format` is refused, the CLI has no format to write in, so it falls back to the rule
-of section 3.3 that standard output without `format` SHOULD be text meant for a person to
-read. It MAY write to standard output, for example what went wrong and what to do next, or
-write nothing there; what it writes there SHOULD be text meant for a person to read. This
-holds for each of the four cases above alike (urcl-ezr). A Caller therefore cannot parse
-standard output of a refused `format` as any Format.
+A refused `format` resolves to the default: the Resolved Format (section 3.3) is then text
+meant for a person to read, not a Format. The CLI MAY write to standard output, for example
+what went wrong and what to do next, or write nothing there; what it writes there SHOULD be
+text meant for a person to read (section 3.3). This holds for each of the four cases above
+alike (urcl-ezr). A Caller therefore cannot parse standard output of a refused `format` as
+any Format.
 
 ### 3.3 Standard output
 
-Where `format` is given and not refused, the CLI MUST write standard output in that format.
-Where `format` is refused, section 3.2 says what the CLI may write to standard output.
+The Resolved Format of a command line is the representation the CLI writes its standard
+output in:
 
-- For `json`, `yaml` and `toon`, on exit status 0, standard output MUST be exactly one
-  document in that format: the result of the command line. It is never no document. An
-  Action with nothing to report still writes one document; which one, such as null, the
-  empty object or the Member it acted on, is the CLI's choice, and its Schema's Shape for
-  exit status 0 can describe it. URCL fixes none (urcl-ezr). Under `json` and `yaml`, empty
-  standard output on exit status 0 does not conform.
-- For `json`, `yaml` and `toon`, on any other exit status, standard output MUST be either
-  empty or exactly one document in that format. Under `json` and `yaml`, empty standard
-  output there means the CLI wrote no document; under `toon` it can also be the empty
-  object, as follows.
-- For a value of the CLI's own, the CLI says what standard output holds, on exit status 0
-  as on any other; it may make empty standard output its result, as an empty `csv` can be.
+- where `format` is given and the CLI accepts it, the Format given;
+- where `format` is not given, where `format` is refused (section 3.2), and where the
+  command line does not conform, the default: text meant for a person to read. The default
+  is not a Format, since a Format is a value of `format`.
 
-So with `format` given, under `json`, `yaml` or `toon`, standard output holds one document
-on exit status 0, and nothing or one document in that format on any other exit status;
-where `format` is refused, it holds nothing or text meant for a person (section 3.2). A
-refused `format` is the only case in which what a CLI writes to standard output with
-`format` given is not in a Format.
+Standard output is in the Resolved Format when it is, for a reserved value, what section
+3.1 defines that value to be; for a value of the CLI's own, what the CLI says that Format
+holds, which may make empty standard output its result, as an empty `csv` can be; and for
+the default, anything, since URCL defines no form for the default, so empty standard output
+is in it too and nothing in it can be checked. So a stream of several documents, such as
+JSON Lines or a multi-document YAML stream, is not in `json` or `yaml`, and neither is empty
+standard output.
+
+- On exit status 0, standard output MUST be in the Resolved Format.
+- On any other exit status, standard output MUST be either empty or in the Resolved Format.
+
+An Action with nothing to report on exit status 0 still writes standard output in the
+Resolved Format. Under a reserved value, which document it writes, such as null, the empty
+object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
+status 0 can describe it. URCL fixes none (urcl-ezr).
 
 TOON version 4.4 encodes an empty object at the root as an empty document, with no lines (its
 section 8), and gives an encoder no other way to write it: an encoder writes no blank line,
 comment line or trailing newline (its sections 5.1 and 12). TOON also decodes an empty
-document to the empty object (its section 5). On exit status 0 standard output holds exactly
-one document, so there empty standard output under `toon` is the TOON document of the empty
-object, whether or not a Shape is given. On any other exit status, empty standard output
-under `toon` alone does not say whether the CLI wrote no document or wrote the empty object.
+document to the empty object (its section 5). On exit status 0 standard output is in the
+Resolved Format, so where that is `toon`, empty standard output is the TOON document of the
+empty object, whether or not a Shape is given. On any other exit status, empty standard
+output under `toon` alone does not say whether the CLI wrote no document or wrote the empty
+object.
 Where the CLI's Schema gives a Shape for that Action, `toon` and exit status, standard
 output holds exactly one document ([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard
 output there is the TOON document of the empty object, and it matches or fails the Shape as
@@ -142,14 +145,14 @@ The rule for standard output on exit status 6 is stated with that exit status (S
 section 4). A Schema can describe what standard output holds for each Format and exit status
 ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
-Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
-form for it, so a Caller cannot parse it as any Format, and a Schema, which describes output
-only per Format, describes none of it. That text SHOULD hold the same data as the output
-under a Format the Action offers: every field and every value the CLI would write for the
-same command line under that Format appears in the text, since section 3.1 has `format`
-choose only how the output is serialised (urcl-ezr).
+Where the Resolved Format is the default, standard output SHOULD be text meant for a person
+to read. URCL defines no form for it, so a Caller cannot parse it as any Format, and a
+Schema, which describes output only per Format, describes none of it. That text SHOULD hold
+the same data as the output under a Format the Action offers: every field and every value
+the CLI would write for the same command line under that Format appears in the text, since
+section 3.1 has `format` choose only how the output is serialised (urcl-ezr).
 
-A command line that does not conform has no Parse, so no `format` can be found in it. Where a
-CLI refuses such a command line, there is no format asked for, so standard output falls under
-the rule without `format` above: what the CLI writes there SHOULD be text meant for a person
-to read. One it accepts under section 4, item 5 of the Specification is outside this document.
+A command line that does not conform has no Parse, so no `format` can be found in it, and
+its Resolved Format is the default. Where a CLI refuses such a command line, what it writes
+to standard output SHOULD therefore be text meant for a person to read. One it accepts under
+section 4, item 5 of the Specification is otherwise outside this document.
