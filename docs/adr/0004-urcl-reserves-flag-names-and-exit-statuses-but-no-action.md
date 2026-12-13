@@ -119,7 +119,8 @@ itself or exits with 1.
   the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
   URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
   first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
-  The amendment of 2026-12-12 below kept this rule for exit statuses other than 0 only.
+  The last amendment of 2026-12-12 below, on exit status 0, kept the empty-or-one-document
+  rule and the `toon` ambiguity with its SHOULD for exit statuses other than 0 only.
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
   refused `format` write it in the format asked for, as a SHOULD, wherever that format was
   defined: `format` given once, with a reserved value or a value of the CLI's own that the
@@ -144,11 +145,11 @@ itself or exits with 1.
 - 2026-12-12: on exit status 0, a `format` of `json`, `yaml` or `toon` that is not refused
   always yields a document: standard output MUST be exactly one document in that format,
   never empty as no document. A Caller that asked for a Format it can parse should find a
-  result there on success; output that may be absent belongs to the other exit statuses. An Action with nothing to report still writes one document, and
-  which one, such as null, the empty object or the Member it acted on, is the CLI's choice,
-  which a Shape for exit status 0 can describe. On any other exit status the rule stays a
-  MUST that standard output is empty or exactly one document in that format. Under `toon`,
-  empty standard output on exit status 0 is therefore the empty object, with or without a
-  Shape, and the ambiguity and its SHOULD remain only for other exit statuses. A value of the
-  CLI's own is unchanged: the CLI says what standard output holds, on exit status 0 too
-  (urcl-ezr).
+  result there on success; output that may be absent belongs to the other exit statuses. An
+  Action with nothing to report still writes one document, and which one, such as null, the
+  empty object or the Member it acted on, is the CLI's choice, which a Shape for exit status
+  0 can describe. On any other exit status the rule stays a MUST that standard output is
+  empty or exactly one document in that format. Under `toon`, empty standard output on exit
+  status 0 is therefore the empty object, with or without a Shape, and the ambiguity and its
+  SHOULD remain only for other exit statuses. A value of the CLI's own is unchanged: the CLI
+  says what standard output holds, on exit status 0 too (urcl-ezr).

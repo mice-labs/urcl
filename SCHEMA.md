@@ -266,14 +266,14 @@ On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already 
 output under `json`, `yaml` and `toon` hold exactly one document, so a Shape under 0 says
 only which document. On any other exit status, under `json` and `yaml` a Shape forbids
 empty standard output for its exit status and Format, where that section alone allows it;
-this is intended (urcl-ezr). Under `toon` empty standard output is the TOON document of the
-empty object wherever a Shape is given (that section), so there the Shape decides whether it
-is allowed: it is allowed where the empty object matches the Shape. A Shape under 6 has the
-CLI print a document on every rate limit, and whether that document must hold `retry-after`
-is for the Shape to say, with `required`. An exit status with no key in `shapes`, and a
-format entry with no `shapes`, say nothing about standard output beyond that section: under
-`json`, `yaml` and `toon` it holds one document on exit status 0 and may be empty on any
-other.
+this is intended (urcl-ezr). On those statuses, under `toon` empty standard output is the
+TOON document of the empty object wherever a Shape is given (that section), so there the
+Shape decides whether it is allowed: it is allowed where the empty object matches the Shape.
+A Shape under 6 has the CLI print a document on every rate limit, and whether that document
+must hold `retry-after` is for the Shape to say, with `required`. An exit status with no key
+in `shapes`, and a format entry with no `shapes`, say nothing about standard output beyond
+that section: under `json`, `yaml` and `toon` it holds one document on exit status 0 and may
+be empty on any other.
 
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
