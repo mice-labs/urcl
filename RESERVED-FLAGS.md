@@ -101,11 +101,12 @@ above alike (urcl-ezr).
 The Resolved Format of a command line is the Format the CLI writes its standard output in:
 
 - where `format` is given and the CLI accepts it, the Format its value names;
-- where `format` is not given, where `format` is refused (section 3.2), and where the
-  command line does not conform, the Default Format, which is given below.
+- where `format` is not given, where `format` is refused (section 3.2), and where the CLI
+  refuses a command line that does not conform, the Default Format, which is given below.
 
-The two rules below, like every rule of this section, reach every command line except one a
-CLI accepts without conforming (the last paragraph of this section):
+The rules of this section are for a conforming command line. The last paragraph of this
+section says what holds for a command line that does not conform. The first two rules are
+these:
 
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
@@ -132,9 +133,7 @@ field and every value the CLI would write for the same command line under that v
 in the text, since section 3.1 has `format` choose only how the output is serialised
 (urcl-ezr).
 
-A command line that does not conform has no Parse, so no `format` can be found in it, and
-its Resolved Format is the Default Format. Where a CLI refuses such a command line, what it
-writes to standard output therefore falls under the SHOULDs above for the Default Format.
-Where a CLI accepts one under section 4, item 5 of the Specification, such as `--help`, no
-rule of this section reaches it, and nothing else in this document binds what it writes to
-standard output either.
+A command line that does not conform has no Parse. So no `format` can be found in it. Where
+the CLI refuses it, its Resolved Format is the Default Format, so what the CLI writes to
+standard output SHOULD be in the Default Format. Where the CLI accepts it (Specification,
+section 4, item 5), such as `--help`, it is outside this document.

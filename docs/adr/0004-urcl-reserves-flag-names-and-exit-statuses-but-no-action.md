@@ -27,8 +27,8 @@ A refused `format` is never ignored: the CLI exits with 2, or with 3 where the P
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
 how to recover, and need not. A refused `format` resolves to the Default Format, and so does
-a command line that does not conform, since it has no Parse in which to find `format`. How
-a command line resolves, and what the Default Format is, are stated once, in
+a refused command line that does not conform, since it has no Parse in which to find
+`format`. How a command line resolves, and what the Default Format is, are stated once, in
 `RESERVED-FLAGS.md`, section 3.3; what either refusal writes SHOULD be in the Default
 Format. URCL defines no form for the Default Format, so a Caller cannot parse that output
 (urcl-ezr).
@@ -166,11 +166,11 @@ itself or exits with 1.
   MUST be in the Resolved Format, and on any other it MUST be empty or in the Resolved
   Format, where being in a reserved value means being what `RESERVED-FLAGS.md`, section 3.1
   defines it to be. This replaced wording per group of Formats and the "falls back" of a
-  refused `format`. A command line a CLI accepts without conforming, such as `--help`, has
-  the Default Format as its Resolved Format too, but no rule of `RESERVED-FLAGS.md` on
-  standard output reaches it, as none did before; the rule for a command line that does not
-  conform stays narrowed to its refusal. No rule and no requirement strength changed
-  (urcl-ezr).
+  refused `format`. A command line that does not conform and that a CLI accepts, such as
+  `--help`, was given the Default Format as its Resolved Format too, but no rule of
+  `RESERVED-FLAGS.md` on standard output bound it, as none did before; the rule for a command
+  line that does not conform stays narrowed to its refusal. No rule and no requirement
+  strength changed (urcl-ezr).
 - 2026-12-12: what standard output in the Default Format should be is stated once, in
   `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it refer instead to the
   SHOULDs of section 3.3 for the Default Format: in `RESERVED-FLAGS.md`, sections 3.1 and
@@ -195,3 +195,11 @@ itself or exits with 1.
   under `toon`, empty standard output is the TOON document of the empty object. This
   withdraws that SHOULD from the amendments of 2026-12-10 and 2026-12-12 above. No other
   rule and no other requirement strength changed (urcl-ezr).
+- 2026-12-13: `RESERVED-FLAGS.md`, section 3.3 speaks plainly of a conforming command line
+  and a command line that does not conform. It says once that its rules are for a conforming
+  command line, in place of a clause on which command lines its rules reach. Its last
+  paragraph says that a command line that does not conform has no Parse; where the CLI
+  refuses it, its Resolved Format is the Default Format and what the CLI writes to standard
+  output SHOULD be in the Default Format; where the CLI accepts it, such as `--help`, it is
+  outside that document, rather than having the Default Format as its Resolved Format. No
+  rule and no requirement strength changed (urcl-ezr).
