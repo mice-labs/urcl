@@ -137,18 +137,19 @@ section 4), so an entry under one of them describes nothing yet.
 
 `output` lists the Formats the Action offers. Each of its fields is named by the value of
 `format` that names a Format, a non-empty string compared with a token (section 3.6), and
-section 6 compares the value of the `format` Flag with that name. Its value is a format entry, a JSON object with these fields:
+section 6 compares the value of the `format` Flag with that name. Its value is a format
+entry, a JSON object with these fields:
 
 | Field | Value |
 |---|---|
 | `description` | a string, what standard output holds in this Format |
 | `shapes` | a JSON object of Shapes (section 3.8), by exit status key (section 3.6) |
 
-The field names of `output` name the Formats the Action offers, and an Action node with no
-`output` offers none. `format` is therefore implied: an Action node's `flags` never lists
-`format` (section 5), and section 6 checks `format` against `output` instead, so `format`
-cannot be marked required (urcl-ezr). This holds for `format` only, not for Reserved Flags in
-general.
+The field names of `output` are the values of `format` the Action offers, and an Action
+node with no `output` offers none. `format` is therefore implied: an Action node's `flags`
+never lists `format` (section 5), and section 6 checks `format` against `output` instead, so
+`format` cannot be marked required (urcl-ezr). This holds for `format` only, not for
+Reserved Flags in general.
 
 `statuses` and `shapes` need not list the same statuses. The Shapes an Action gives are
 expected to describe the same data for every Format, since a CLI SHOULD write the same
@@ -161,8 +162,8 @@ Nothing ties a Shape to the `retry-after` field of the Specification, section 4.
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
 nothing about standard output where the Resolved Format is the Default Format
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), which is not a value of `format`
-and so has no field in `output`, or about a stream of values, and
-has nothing for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
+and so has no field in `output`, or about a stream of values, and has nothing for a Format
+of the CLI's own, such as `csv`, beyond what any format entry has.
 
 ### 3.5 A Flag node
 
@@ -536,8 +537,8 @@ differ only in these describe the same command lines.
 The Action `list` offers the Formats `json` and `csv`, and `show` offers `json`. Both give
 the Shape kept under `definitions` as `message-summary`, `list` once for each message. On
 exit status 6, `list` under `json` prints an object with `retry-after`, as the
-Specification, section 4 advises. `outbox alice message create`
-offers no Format.
+Specification, section 4 advises. `outbox alice message create` offers no value of
+`format`.
 
 Described:
 
@@ -563,7 +564,7 @@ Not described:
 | `inbox bob message list --verbose` | `list` lists no Flag `verbose` |
 | `inbox bob message list --format=yaml` | `yaml` is not a field name of the `output` of `list` |
 | `inbox bob message list --format=json --format=csv` | `format` is given more than once |
-| `outbox alice message create --to=bob --format=json` | `create` has no `output`, so it offers no Format |
+| `outbox alice message create --to=bob --format=json` | `create` has no `output`, so it offers no value of `format` |
 | `outbox alice message create --subject=hi` | `to` is required |
 | `outbox alice message create --to=bob --subject=a --subject=b` | `subject` is not repeatable |
 | `cloud aws sqs MyQueue describe` | the root lists no Collection `cloud` |

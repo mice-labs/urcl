@@ -87,8 +87,8 @@ one, such as `json`; the Default Format is the one with no name.
 _Avoid_: media type, content type, encoding
 
 **Default Format**:
-The Format of standard output where no value of `format` selects one. What it is, is set out
-in `RESERVED-FLAGS.md`, section 3.3.
+The Format of standard output where no value of `format` selects one. It is described in
+`RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: the default, human format, text format, plain output
 
 **Resolved Format**:
@@ -136,6 +136,6 @@ The word a Schema gives to the Ids at one position in a Path, such as `owner` fo
 _Avoid_: name, parameter, variable
 
 **Shape**:
-A description of the document standard output holds for one exit status and one Format,
-written as a JSON Schema.
+A description of the document standard output holds for one exit status and one value
+of `format`, written as a JSON Schema.
 _Avoid_: schema (alone), type, model

@@ -108,21 +108,22 @@ itself or exits with 1.
   amendment of 2026-12-12 below on text for a person as the Default Format later
   asked, as a SHOULD, for text meant for a person on standard output where `format` is
   refused and where a command line that does not conform is refused (urcl-ezr).
-- 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
-  document of version 4.4 of the TOON specification carrying the same value `json` would. It
-  is a compact Format for a Caller that is a language model, which pays per token. The
-  Specification has no released version, so the reservation comes as a change to its draft.
-  One rule still covers the three reserved values: standard output is empty or exactly one
-  document. Under `json` and `yaml` empty standard output is no document, but TOON writes the
-  empty object at the root as an empty document, so under `toon` empty standard output is
-  ambiguous. Where the CLI's Schema gives a Shape for that Action, Format and exit status, it
-  is the empty object; elsewhere a CLI that offers `toon` SHOULD say which it is. A Schema
-  can say only that it is the empty object, by a Shape, so that it is no document is said in
-  the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
-  URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
-  first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
-  The amendment of 2026-12-12 below on exit status 0 kept the empty-or-one-document rule
-  and the `toon` ambiguity with its SHOULD for exit statuses other than 0 only.
+- 2026-12-10, revised 2026-12-11, its SHOULD withdrawn 2026-12-13: `toon` is reserved
+  beside `json` and `yaml`, as a TOON document of version 4.4 of the TOON specification
+  carrying the same value `json` would. It is a compact Format for a Caller that is a
+  language model, which pays per token. The Specification has no released version, so the
+  reservation comes as a change to its draft. One rule still covers the three reserved
+  values: standard output is empty or exactly one document. Under `json` and `yaml` empty
+  standard output is no document, but TOON writes the empty object at the root as an empty
+  document, so under `toon` empty standard output is ambiguous. Where the CLI's Schema gives
+  a Shape for that Action, Format and exit status, it is the empty object; elsewhere a CLI
+  that offers `toon` SHOULD say which it is. A Schema can say only that it is the empty
+  object, by a Shape, so that it is no document is said in the CLI's documentation. So a CLI
+  can give the empty object as a result under `toon`, and URCL still gives it no TOON
+  spelling of its own. The revision of 2026-12-11 replaced a first rule that empty standard
+  output under `toon` is never the empty object (urcl-ezr). The amendment of 2026-12-12
+  below on exit status 0 kept the empty-or-one-document rule and the `toon` ambiguity with
+  its SHOULD for exit statuses other than 0 only.
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
   refused `format` write it in the format asked for, as a SHOULD, wherever that format was
   defined: `format` given once, with a reserved value or a value of the CLI's own that the
@@ -144,17 +145,18 @@ itself or exits with 1.
   same-data SHOULD between Formats lost its qualifier "as far as that Format can hold them":
   where a Format cannot hold an Action's data, the CLI SHOULD offer a different Action or
   another Flag that chooses the fields (urcl-ezr).
-- 2026-12-12: on exit status 0, a `format` of `json`, `yaml` or `toon` that is not refused
-  always yields a document: standard output MUST be exactly one document in that format,
-  never empty as no document. A Caller that asked for a Format it can parse should find a
-  result there on success; output that may be absent belongs to the other exit statuses. An
-  Action with nothing to report still writes one document, and which one, such as null, the
-  empty object or the Member it acted on, is the CLI's choice, which a Shape for exit status
-  0 can describe. On any other exit status the rule stays a MUST that standard output is
-  empty or exactly one document in that format. Under `toon`, empty standard output on exit
-  status 0 is therefore the empty object, with or without a Shape, and the ambiguity and its
-  SHOULD remain only for other exit statuses. A value of the CLI's own is unchanged: the CLI
-  says what standard output holds, on exit status 0 too (urcl-ezr).
+- 2026-12-12, its `toon` SHOULD withdrawn 2026-12-13: on exit status 0, a `format` of
+  `json`, `yaml` or `toon` that is not refused always yields a document: standard output
+  MUST be exactly one document in that format, never empty as no document. A Caller that
+  asked for a Format it can parse should find a result there on success; output that may be
+  absent belongs to the other exit statuses. An Action with nothing to report still writes
+  one document, and which one, such as null, the empty object or the Member it acted on, is
+  the CLI's choice, which a Shape for exit status 0 can describe. On any other exit status
+  the rule stays a MUST that standard output is empty or exactly one document in that
+  format. Under `toon`, empty standard output on exit status 0 is therefore the empty
+  object, with or without a Shape, and the ambiguity and its SHOULD remain only for other
+  exit statuses. A value of the CLI's own is unchanged: the CLI says what standard output
+  holds, on exit status 0 too (urcl-ezr).
 - 2026-12-12: the term Resolved Format names the representation a CLI writes standard
   output in for one command line: the Format given, where `format` is given and accepted,
   and otherwise the Default Format, in which standard output SHOULD be text meant for a
@@ -164,29 +166,31 @@ itself or exits with 1.
   Format, where being in a reserved value means being what `RESERVED-FLAGS.md`, section 3.1
   defines it to be. This replaced wording per group of Formats and the "falls back" of a
   refused `format`. A command line a CLI accepts without conforming, such as `--help`, has
-  the Default Format as its Resolved Format too, but no rule of `RESERVED-FLAGS.md` on standard
-  output reaches it, as none did before; the rule for a command line that does not conform
-  stays narrowed to its refusal. No rule and no requirement strength changed (urcl-ezr).
+  the Default Format as its Resolved Format too, but no rule of `RESERVED-FLAGS.md` on
+  standard output reaches it, as none did before; the rule for a command line that does not
+  conform stays narrowed to its refusal. No rule and no requirement strength changed
+  (urcl-ezr).
 - 2026-12-12: what standard output in the Default Format should be is stated once, in
   `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it refer instead to the
-  SHOULDs of section 3.3 for the Default Format: in `RESERVED-FLAGS.md`, sections 3.1 and 3.2, the
-  bullet of section 3.3 on the Resolved Format and its closing paragraph on a command line
-  that does not conform; in `SCHEMA.md`, section 3.8; in the `GLOSSARY.md` entry Resolved
-  Format; in this decision; and in the decision of ADR 0005. No rule and no requirement
-  strength changed (urcl-ezr).
+  SHOULDs of section 3.3 for the Default Format: in `RESERVED-FLAGS.md`, sections 3.1 and
+  3.2, the bullet of section 3.3 on the Resolved Format and its closing paragraph on a
+  command line that does not conform; in `SCHEMA.md`, section 3.8; in the `GLOSSARY.md`
+  entry Resolved Format; in this decision; and in the decision of ADR 0005. No rule and no
+  requirement strength changed (urcl-ezr).
 - 2026-12-13: the default became the Default Format, and it is a Format: the term Format
   was widened to any representation of what a CLI writes to standard output, a value of
   `format` naming one and the Default Format being the one with no name. It is still no
   value of `format`, so it cannot be asked for with `--format=`, and a Schema, whose
   `output` is keyed by values of `format`, still describes none of it. Every sentence saying
   the default is not a Format went; where one was needed, it now says that URCL defines no
-  form for the Default Format, so a Caller cannot parse it. The paragraph of
-  `RESERVED-FLAGS.md`, section 3.3 that defined being in the Resolved Format case by case was
-  removed, with its `csv` example: the two rules on exit status 0 and the other exit statuses
-  stand on their own, and whether empty standard output is in a Format is for that Format to
-  say. The `toon` note on empty standard output, and its SHOULD that a CLI offering `toon`
-  say whether empty output on an exit status other than 0 is no document or the empty
-  object, were removed, with the matching passages of `SCHEMA.md`, as implied by the rules
-  and the TOON specification: under `toon`, empty standard output is the TOON document of
-  the empty object. This withdraws that SHOULD from the amendments of 2026-12-10 and
-  2026-12-12 above. No other rule and no other requirement strength changed (urcl-ezr).
+  form for the Default Format, so any standard output, empty included, is in it and a
+  Caller cannot parse it. The paragraph of `RESERVED-FLAGS.md`, section 3.3 that defined
+  being in the Resolved Format case by case was removed, with its `csv` example: the two
+  rules on exit status 0 and the other exit statuses stand on their own, and whether empty
+  standard output is in a Format is for that Format to say. The `toon` note on empty
+  standard output, and its SHOULD that a CLI offering `toon` say whether empty output on an
+  exit status other than 0 is no document or the empty object, were removed, with the
+  matching passages of `SCHEMA.md`, as implied by the rules and the TOON specification:
+  under `toon`, empty standard output is the TOON document of the empty object. This
+  withdraws that SHOULD from the amendments of 2026-12-10 and 2026-12-12 above. No other
+  rule and no other requirement strength changed (urcl-ezr).

@@ -124,12 +124,13 @@ exit status ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 The Default Format is no value of `format`: it has no name and cannot be asked for with
 `--format=`. Where the Resolved Format is the Default Format, standard output SHOULD be
-text meant for a person to read. URCL defines no form for the Default Format, so a Caller cannot parse it,
-and a Schema, which describes output only per value of `format`, describes none of it. That
-text SHOULD hold the same data as the output under a value of `format` the Action offers:
-every field and every value the CLI would write for the same command line under that value
-appears in the text, since section 3.1 has `format` choose only how the output is
-serialised (urcl-ezr).
+text meant for a person to read. URCL defines no form for the Default Format, so any
+standard output, empty included, is in the Default Format, a Caller cannot parse it, and a
+Schema, which describes output only per value of `format`, describes none of it. That text
+SHOULD hold the same data as the output under a value of `format` the Action offers: every
+field and every value the CLI would write for the same command line under that value appears
+in the text, since section 3.1 has `format` choose only how the output is serialised
+(urcl-ezr).
 
 A command line that does not conform has no Parse, so no `format` can be found in it, and
 its Resolved Format is the Default Format. Where a CLI refuses such a command line, what it

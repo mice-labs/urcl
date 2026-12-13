@@ -10,12 +10,12 @@ parse the result and generate code for it. So an Action node gains two optional 
 lists the Formats the Action offers and, inside each, a Shape by exit status. A Shape is a
 JSON Schema, draft 2020-12, embedded whole.
 
-Shapes are given per value of `format`, as OpenAPI keys response content by media type. The two maps
-sit side by side on the Action rather than nesting the Format inside the status as OpenAPI
-does, because that makes plain the two things a reader asks first, which statuses the Action
-exits with and which Formats it offers, and gives the Formats one list. Meanings of statuses
-are stated per Action, as OpenAPI states a description per response, not in one map at the
-root.
+Shapes are given per value of `format`, as OpenAPI keys response content by media type. The
+two maps sit side by side on the Action rather than nesting the Format inside the status as
+OpenAPI does, because that makes plain the two things a reader asks first, which statuses
+the Action exits with and which Formats it offers, and gives the Formats one list. Meanings
+of statuses are stated per Action, as OpenAPI states a description per response, not in one
+map at the root.
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
@@ -63,9 +63,10 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
   lists its errors apart, and puts the format in a protocol trait on the service. Rejected:
   a URCL Action can offer several Formats whose output differs in form, and a Caller
-  chooses the Format per command line. The cost of Shapes per Format is that `yaml` and
-  `toon` carry the same value as `json`, and by the SHOULD above every Format of an Action
-  carries the same data, so the entries say the same thing once per Format. No conformance
+  chooses the Format per command line. The cost of Shapes per value of `format` is that
+  `yaml` and `toon` carry the same value as `json`, and by the SHOULD above every Format of
+  an Action carries the same data, so the entries say the same thing once per value of
+  `format`. No conformance
   rule checks that they agree, because whether two Shapes are equivalent cannot be checked in
   general, and neither HTTP nor OpenAPI gives such a guarantee.
 - **The Format nested inside the status, as OpenAPI does.** Rejected for the reason above.
@@ -126,8 +127,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   document undescribed rather than allowing none. A Shape still rules out empty standard
   output under `json` and `yaml` on the other exit statuses (urcl-ezr).
 - 2026-12-12: the decision no longer restates what a refused `format` should write; it
-  points to the SHOULDs for the Default Format in `RESERVED-FLAGS.md`, section 3.3, where that is
-  stated once, as
+  points to the SHOULDs for the Default Format in `RESERVED-FLAGS.md`, section 3.3, where
+  that is stated once, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
   rule changed (urcl-ezr).
 - 2026-12-13: the default became the Default Format, a Format with no name, as
