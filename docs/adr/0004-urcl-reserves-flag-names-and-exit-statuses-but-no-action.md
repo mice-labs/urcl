@@ -33,9 +33,9 @@ be, are stated once, in `RESERVED-FLAGS.md`, section 3.3; what either refusal wr
 under the SHOULDs of that section for the default. A Caller cannot parse that output as any
 Format (urcl-ezr).
 
-`format` chooses only how the output is serialised, not what it holds. The SHOULDs below
-rest on that convention, and so do the SHOULDs for the default in `RESERVED-FLAGS.md`,
-section 3.3. Under every Format a CLI offers for an Action, it SHOULD write the same fields
+`format` chooses only how the output is serialised, not what it holds. The SHOULDs that
+follow rest on that convention, and so do the SHOULDs for the default in
+`RESERVED-FLAGS.md`, section 3.3. Under every Format a CLI offers for an Action, it SHOULD write the same fields
 and values; where a Format cannot hold an Action's data, the CLI SHOULD offer a different
 Action, or another Flag that chooses the fields, rather than a cut-down view under that
 Format. Such a Flag changes the data alike under every Format and in standard output in the
@@ -167,6 +167,9 @@ itself or exits with 1.
   output reaches it, as none did before; the rule for a command line that does not conform
   stays narrowed to its refusal. No rule and no requirement strength changed (urcl-ezr).
 - 2026-12-12: what standard output in the default should be is stated once, in
-  `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it, there in section 3.2,
-  in this decision and in ADR 0005, refer instead to the SHOULDs of section 3.3 for the
-  default. No rule and no requirement strength changed (urcl-ezr).
+  `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it refer instead to the
+  SHOULDs of section 3.3 for the default: in `RESERVED-FLAGS.md`, sections 3.1 and 3.2, the
+  bullet of section 3.3 on the Resolved Format and its closing paragraph on a command line
+  that does not conform; in `SCHEMA.md`, section 3.8; in the `GLOSSARY.md` entry Resolved
+  Format; in this decision; and in the decision of ADR 0005. No rule and no requirement
+  strength changed (urcl-ezr).

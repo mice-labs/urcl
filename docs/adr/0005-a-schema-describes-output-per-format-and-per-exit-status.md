@@ -125,3 +125,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Shape under 0 says only which document, and an exit status 0 with no Shape leaves a
   document undescribed rather than allowing none. A Shape still rules out empty standard
   output under `json` and `yaml` on the other exit statuses (urcl-ezr).
+- 2026-12-12: the decision no longer restates what a refused `format` should write; it
+  points to the SHOULDs for the default in `RESERVED-FLAGS.md`, section 3.3, where that is
+  stated once, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
+  rule changed (urcl-ezr).
