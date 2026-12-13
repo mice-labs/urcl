@@ -104,9 +104,9 @@ itself or exits with 1.
   Specification, section 4, item 5). Both requirements were dropped: a CLI should be able to
   tell the Caller what went wrong and the next step, and the Specification's entry for exit
   status 2 asked nothing of standard output. The refusal with exit status 2 stays. The
-  amendment of 2026-12-12 below later asked, as a SHOULD, for text meant for a person on
-  standard output where `format` is refused and where a command line that does not conform
-  is refused (urcl-ezr).
+  amendment of 2026-12-12 below on text for a person as the place of the default later
+  asked, as a SHOULD, for text meant for a person on standard output where `format` is
+  refused and where a command line that does not conform is refused (urcl-ezr).
 - 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
   document of version 4.4 of the TOON specification carrying the same value `json` would. It
   is a compact Format for a Caller that is a language model, which pays per token. The
@@ -120,8 +120,8 @@ itself or exits with 1.
   the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
   URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
   first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
-  The last amendment of 2026-12-12 below, on exit status 0, kept the empty-or-one-document
-  rule and the `toon` ambiguity with its SHOULD for exit statuses other than 0 only.
+  The amendment of 2026-12-12 below on exit status 0 kept the empty-or-one-document rule
+  and the `toon` ambiguity with its SHOULD for exit statuses other than 0 only.
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
   refused `format` write it in the format asked for, as a SHOULD, wherever that format was
   defined: `format` given once, with a reserved value or a value of the CLI's own that the
@@ -156,9 +156,12 @@ itself or exits with 1.
   says what standard output holds, on exit status 0 too (urcl-ezr).
 - 2026-12-12: the term Resolved Format names the representation a CLI writes standard
   output in for one command line: the Format given, where `format` is given and accepted,
-  and otherwise the default, text meant for a person. The rules on standard output are
-  stated once over it: on exit status 0 standard output MUST be in the Resolved Format, and
-  on any other it MUST be empty or in the Resolved Format, where being in a reserved value
-  means being what `RESERVED-FLAGS.md`, section 3.1 defines it to be. This replaced wording
-  per group of Formats and the "falls back" of a refused `format`; no rule and no requirement
-  strength changed (urcl-ezr).
+  and otherwise the default, in which standard output SHOULD be text meant for a person.
+  The rules on standard output are stated once over it: on exit status 0 standard output
+  MUST be in the Resolved Format, and on any other it MUST be empty or in the Resolved
+  Format, where being in a reserved value means being what `RESERVED-FLAGS.md`, section 3.1
+  defines it to be. This replaced wording per group of Formats and the "falls back" of a
+  refused `format`. A command line a CLI accepts without conforming, such as `--help`, has
+  the default as its Resolved Format too, but no rule on standard output reaches it, as
+  none did before; the rule for a command line that does not conform stays narrowed to its
+  refusal. No rule and no requirement strength changed (urcl-ezr).
