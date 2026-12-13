@@ -50,7 +50,10 @@ an `enum`, not `repeatable` and has no empty value make every refusal of `format
 `RESERVED-FLAGS.md`, section 3.2 a command line the Schema does not describe. `default` lets
 a Schema state the Default Format per Action, such as `json` for an Action whose output is
 meant for programs; where it gives none, the Default Format is `text`, the reserved value
-for text meant for a person (`RESERVED-FLAGS.md`, sections 3.1 and 3.3). A `default` is
+for text meant for a person (`RESERVED-FLAGS.md`, sections 3.1 and 3.3). The Default Format
+of an Action that offers `format` is always one of the values it offers, so a `format` node
+with no `default` has `text` among its `values`, and one whose `values` lack `text` has a
+`default`; the order of `values` carries no meaning (`SCHEMA.md`, section 5). A `default` is
 allowed only on a Flag with a `type`, is a value that `type` matches, and is not given with
 `required: true`, where it would never apply. It takes no part in which command lines a
 Schema describes.
@@ -89,6 +92,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   the reserved value `text` and a `default` per Action: a Schema could not then say that an
   Action meant for programs writes `json` where `format` is not given, and a Caller could
   not ask for the text by name (urcl-ezr).
+- **`text` as the Default Format even of an Action that does not offer it; or the first of
+  the `values` as the default where no `default` is given.** Rejected for the rule that a
+  `format` node with no `default` has `text` among its `values`: the first left the Default
+  Format a Format the Caller cannot ask for, and the second gave the order of `values` a
+  meaning no other `enum` has (urcl-ezr).
 - **The Format nested inside the status, as OpenAPI does.** Rejected: with one Shape per
   exit status there is nothing per Format left to nest.
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
@@ -174,7 +182,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   node gained an optional `default`, which for `format` states the Action's Default Format.
   `text` became a reserved value, and the Default Format is `text` unless the CLI gives the
   Action another, as
-  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. The
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records; the
+  Default Format of an Action that offers `format` is always one of the values it offers, so
+  a `format` node with no `default` has `text` among its `values`. The
   decision text above was rewritten in place again to this form; the amendments above that
   speak of `formats`, of `output` or of a Default Format with no name describe earlier forms.
   `urcl-schema` stays `"0.1"` (urcl-ezr).
