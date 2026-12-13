@@ -29,16 +29,17 @@ on that refusal, such as what went wrong and the next step, so that it can tell 
 how to recover, and need not. A refused `format` resolves to the default, which is not a
 Format, and so does a command line that does not conform, since it has no Parse in which to
 find `format`. How a command line resolves, and what standard output in the default should
-be, are stated once, in `RESERVED-FLAGS.md`, section 3.3; what either refusal writes SHOULD
-be in the default. A Caller cannot parse that output as any Format (urcl-ezr).
+be, are stated once, in `RESERVED-FLAGS.md`, section 3.3; what either refusal writes falls
+under the SHOULDs of that section for the default. A Caller cannot parse that output as any
+Format (urcl-ezr).
 
-The convention behind this is that `format` chooses only how the output is serialised, not
-what it holds; what standard output in the default should be rests on it too, and is given
-in `RESERVED-FLAGS.md`, section 3.3. Under every Format a CLI offers for an Action, it SHOULD
-write the same fields and values; where a Format cannot hold an Action's data, the CLI SHOULD
-offer a different Action, or another Flag that chooses the fields, rather than a cut-down
-view under that Format. Such a Flag changes the data alike under every Format and in
-standard output in the default (urcl-ezr).
+`format` chooses only how the output is serialised, not what it holds. The SHOULDs below
+rest on that convention, and so do the SHOULDs for the default in `RESERVED-FLAGS.md`,
+section 3.3. Under every Format a CLI offers for an Action, it SHOULD write the same fields
+and values; where a Format cannot hold an Action's data, the CLI SHOULD offer a different
+Action, or another Flag that chooses the fields, rather than a cut-down view under that
+Format. Such a Flag changes the data alike under every Format and in standard output in the
+default (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -165,3 +166,7 @@ itself or exits with 1.
   the default as its Resolved Format too, but no rule of `RESERVED-FLAGS.md` on standard
   output reaches it, as none did before; the rule for a command line that does not conform
   stays narrowed to its refusal. No rule and no requirement strength changed (urcl-ezr).
+- 2026-12-12: what standard output in the default should be is stated once, in
+  `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it, there in section 3.2,
+  in this decision and in ADR 0005, refer instead to the SHOULDs of section 3.3 for the
+  default. No rule and no requirement strength changed (urcl-ezr).

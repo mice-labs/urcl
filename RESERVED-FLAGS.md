@@ -93,9 +93,10 @@ Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a ref
 
 A refused `format` resolves to the default (section 3.3), which is not a Format. The CLI
 MAY write to standard output, for example what went wrong and what to do next, or write
-nothing there; what it writes there SHOULD be in the default, as section 3.3 gives it. This
-holds for each of the four cases above alike (urcl-ezr). A Caller therefore cannot parse
-standard output of a refused `format` as any Format.
+nothing there; what it writes there SHOULD be in the default, as section 3.3 gives it, which
+is to say that it falls under that section's SHOULDs for the default. This holds for each of
+the four cases above alike (urcl-ezr). A Caller therefore cannot parse standard output of a
+refused `format` as any Format.
 
 ### 3.3 Standard output
 
