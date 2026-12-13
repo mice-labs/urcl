@@ -100,9 +100,10 @@ itself or exits with 1.
 - 2026-12-10: the decision first required nothing on standard output where `format` is
   refused, and where a CLI refuses a command line that does not conform (a rule narrowed to
   refusals so as not to forbid `--help` and the other forms a CLI MAY accept under the
-  Specification, section 4, item 5). Both requirements are dropped: a CLI should be able to
-  tell the Caller what went wrong and the next step, and the Specification requires nothing
-  of standard output on exit status 2. The refusal with exit status 2 stays
+  Specification, section 4, item 5). Both requirements were dropped: a CLI should be able to
+  tell the Caller what went wrong and the next step, and the Specification's entry for exit
+  status 2 asked nothing of standard output. The refusal with exit status 2 stays. The
+  amendment of 2026-12-12 below later asked, as a SHOULD, for text meant for a person there
   (urcl-ezr).
 - 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
   document of version 4.4 of the TOON specification carrying the same value `json` would. It
@@ -127,9 +128,9 @@ itself or exits with 1.
   `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
   section 4, unchanged, since it is about that exit status rather than about `format`
   (urcl-ezr).
-- 2026-12-12: text for a person became the default's place. Without `format`, standard
-  output SHOULD be text meant for a person, holding the same data as the output under a
-  Format, every field and every value. Where `format` is refused, what a CLI writes to
+- 2026-12-12: text for a person became the place of the default. Without `format`,
+  standard output SHOULD be text meant for a person, holding the same data as the output
+  under a Format, every field and every value. Where `format` is refused, what a CLI writes to
   standard output SHOULD be that text, as without `format`, for each of the four refused
   cases alike, and writing nothing stays allowed. A command line that does not conform falls
   under the same SHOULD. This fallback replaced both the SHOULD of 2026-12-11 to write in the

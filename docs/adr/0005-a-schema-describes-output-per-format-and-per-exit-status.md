@@ -18,14 +18,15 @@ are stated per Action, as OpenAPI states a description per response, not in one 
 root.
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
-`format`, it SHOULD write the same fields and values whichever Format is given, and a CLI
-that wants output with a different set of fields, or whose Format cannot hold an Action's
-data, SHOULD offer another Flag or a different Action for it, not a value of `format`
-(`RESERVED-FLAGS.md`, section 3.1). A
-Caller picks a Format for the parser it has, not for the data it wants, so the data should
-not depend on that choice; a different set of fields is a different request, which another
-Flag states. So the Shapes an Action gives are expected to describe the same data for every
-Format, though no conformance rule checks it (urcl-ezr).
+`format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
+wants output with a different set of fields SHOULD offer another Flag for it, not a value of
+`format`; and where a Format cannot hold an Action's data, the CLI SHOULD offer a different
+Action or another Flag that chooses the fields, not a cut-down view under that Format
+(`RESERVED-FLAGS.md`, section 3.1). A Caller picks a Format for the parser it has, not for
+the data it wants, so the data should not depend on that choice; a different set of fields
+is a different request, which another Flag states. So the Shapes an Action gives are
+expected to describe the same data for every Format, though no conformance rule checks it
+(urcl-ezr).
 
 A Shape is JSON Schema whole because Callers, code generators and models already read it;
 MCP's `outputSchema` is one. Its `$ref` is JSON Schema's own, starting from the document
