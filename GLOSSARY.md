@@ -90,9 +90,8 @@ _Avoid_: media type, content type, encoding
 The representation a CLI writes standard output in for one command line. It is the Format
 the Caller gave, where `format` is given and the CLI accepts it. It is the default where
 `format` is not given, where `format` is refused, and where the command line does not
-conform. The default is not a Format: URCL defines no form for it, and standard output in it
-SHOULD be text meant for a person to read, except on a command line a CLI accepts without
-conforming, such as `--help`, which no rule on standard output reaches.
+conform. The default is not a Format: URCL defines no form for it. What standard output in
+it should be is set out in `RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: effective format, negotiated format, output format
 
 ### Deciding who may run one

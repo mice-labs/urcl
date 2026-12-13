@@ -44,9 +44,10 @@ These values are reserved:
   strings, numbers, `true`, `false` and `null`. It carries the same value that `json` would.
 - `toon`: exactly one TOON document (Token-Oriented Object Notation) as version 4.4 of the
   TOON specification defines it (https://github.com/toon-format/spec, `SPEC.md`, a Working
-  Draft dated 2026-10-08), encoded in UTF-8. TOON encodes the JSON data model, and the document
-  carries the same value that `json` would. A TOON encoder normalises how a number is
-  written, so `1.0` appears as `1` and `-0` as `0`: the value is the same, not its spelling.
+  Draft dated 2026-10-08), encoded in UTF-8. TOON encodes the JSON data model, and the
+  document carries the same value that `json` would. A TOON encoder normalises how a number
+  is written, so `1.0` appears as `1` and `-0` as `0`: the value is the same, not its
+  spelling.
   The TOON version is part of the reserved value, so a later version of TOON comes in only
   with a later version of the Specification (section 2). `toon` is reserved as a compact
   Format for a Caller that is a language model and pays per token (urcl-ezr).
@@ -121,7 +122,7 @@ CLI accepts without conforming (the last paragraph of this section):
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
 
-An Action with nothing to report on exit status 0 still writes standard output in the
+Where an Action has nothing to report on exit status 0, its standard output is still in the
 Resolved Format. Under a reserved value, which document it writes, such as null, the empty
 object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
 status 0 can describe it. URCL fixes none (urcl-ezr).
