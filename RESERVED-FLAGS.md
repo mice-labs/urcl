@@ -21,8 +21,8 @@ permit a command line that would be refused without it, so URCL reserves no Flag
 
 A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
 here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
-Flag selects the format (section 3.1), and that `format` is refused with exit status 2
-(section 3.2).
+Flag selects the format (section 3.1), and that `format` is refused with exit status 2,
+with anything written to standard output then text meant for a person (section 3.2).
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -67,11 +67,15 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   the output holds.
 - A CLI SHOULD write the same data whichever Format is given: the same fields and the same
   values under `--format=yaml`, `--format=json`, `--format=toon` and a Format of the CLI's
-  own, as far as that Format can hold them. Between `json`, `yaml` and `toon` this already
-  holds, since `yaml` and `toon` carry the same value that `json` would (above); the SHOULD
-  adds the Formats of the CLI's own.
+  own. Between `json`, `yaml` and `toon` this already holds, since `yaml` and `toon` carry
+  the same value that `json` would (above); the SHOULD adds the Formats of the CLI's own.
+  Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
+  on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
+  that chooses which fields are written (next point). The text written without `format`
+  SHOULD hold the same data too (section 3.3).
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
-  that, not a value of `format`.
+  that, not a value of `format`. Such a Flag changes the data alike under every Format and
+  in the text written without `format`.
 
 ### 3.2 When `format` is refused
 
@@ -85,14 +89,18 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 The Path is judged before `format` (Specification, section 4): where the Path names no
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
-Where `format` is refused, a CLI MAY write to standard output, for example what went wrong
-and what to do next, and URCL does not define or constrain what it writes there (urcl-ezr).
-A Caller therefore cannot parse standard output of a refused `format` as any Format.
+Where `format` is refused, the CLI has no format to write in, so it falls back to what it
+writes without `format` (section 3.3). It MAY write to standard output, for example what
+went wrong and what to do next, and what it writes there SHOULD be text meant for a person
+to read; it MAY also write nothing. This holds for each of the four cases above alike
+(urcl-ezr). A Caller therefore cannot parse standard output of a refused `format` as any
+Format.
 
 ### 3.3 Standard output
 
 Where `format` is given and not refused, the CLI MUST write standard output in that format.
-Where `format` is refused, section 3.2 leaves standard output unconstrained.
+Where `format` is refused, section 3.2 has standard output be text meant for a person, as
+without `format`.
 
 - For `json`, `yaml` and `toon`, standard output MUST be either empty or exactly one
   document in that format, whatever the exit status. On exit status 0, that document is the
@@ -119,9 +127,14 @@ section 4). A Schema can describe what standard output holds for each Format and
 ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
-form for it.
+form for it, so a Caller cannot parse it as any Format, and a Schema, which describes output
+only per Format, describes none of it. That text SHOULD hold the same data as the output
+under a Format the Action offers: every field and every value the CLI would write for the
+same command line under that Format appears in the text, since `format` chooses only how the
+output is serialised (section 3.1) (urcl-ezr).
 
 A command line that does not conform has no Parse, so no `format` can be found in it. Where a
-CLI refuses such a command line, there is no format asked for, and URCL does not define or
-constrain standard output. One it accepts under section 4, item 5 of the Specification is
+CLI refuses such a command line, there is no format asked for, so standard output falls under
+the rule without `format` above: what the CLI writes there SHOULD be text meant for a person
+to read. One it accepts under section 4, item 5 of the Specification is
 outside this document.

@@ -18,9 +18,10 @@ are stated per Action, as OpenAPI states a description per response, not in one 
 root.
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
-`format`, it SHOULD write the same fields and values whichever Format is given, as far as
-that Format can hold them, and a CLI that wants output with a different set of fields SHOULD
-offer another Flag for it, not a value of `format` (`RESERVED-FLAGS.md`, section 3.1). A
+`format`, it SHOULD write the same fields and values whichever Format is given, and a CLI
+that wants output with a different set of fields, or whose Format cannot hold an Action's
+data, SHOULD offer another Flag or a different Action for it, not a value of `format`
+(`RESERVED-FLAGS.md`, section 3.1). A
 Caller picks a Format for the parser it has, not for the data it wants, so the data should
 not depend on that choice; a different set of fields is a different request, which another
 Flag states. So the Shapes an Action gives are expected to describe the same data for every
@@ -45,7 +46,8 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 that can hold named fields gives `retry-after`, a duration in the form RFC 3339, Appendix A
 gives, which JSON Schema's `duration` format also cites (`SPEC.md`, section 4). That appendix
 calls itself informational, so URCL names it as the source of the form and not as a
-normative rule. What a refused `format` writes is unconstrained
+normative rule. What a refused `format` writes SHOULD be text meant for a person, as without
+`format`, which a Schema does not describe
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). Neither
 OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem details are
 opt-in.
@@ -109,4 +111,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Under `toon` a Shape means standard output holds exactly one document, as under any
   Format, and TOON writes the empty object at the root as an empty document, so there empty
   standard output is the empty object and the Shape decides whether it is allowed
+  (urcl-ezr).
+- 2026-12-12: the same-data SHOULD lost its qualifier "as far as that Format can hold them",
+  and what a refused `format` writes SHOULD be text meant for a person rather than being
+  left unconstrained, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records
   (urcl-ezr).

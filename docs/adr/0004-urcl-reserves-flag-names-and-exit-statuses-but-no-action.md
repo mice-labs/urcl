@@ -26,10 +26,18 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. URCL does not define or constrain what it writes there, since
-a CLI that refused `format` has no format to write in, and a Caller cannot parse that output
-as any Format. Nor does URCL constrain standard output on the refusal of a command line that
-does not conform, which has no Parse in which to find `format` (urcl-ezr).
+how to recover, and need not. A CLI that refused `format` has no format to write in, so it
+falls back to what it writes without `format`: text meant for a person, a SHOULD. A Caller
+cannot parse that output as any Format. The refusal of a command line that does not conform,
+which has no Parse in which to find `format`, falls under the same SHOULD (urcl-ezr).
+
+The convention behind this is that text for a person is the place of the default, written
+without `format`, and that `format` chooses only how the output is serialised. So that text
+SHOULD hold the same data as the output under a Format: every field and every value. Under
+every Format a CLI offers for an Action, it SHOULD write the same fields and values too;
+where a Format cannot hold an Action's data, the CLI SHOULD offer a different Action, or
+another Flag that chooses the fields, rather than a cut-down view under that Format. Such a
+Flag changes the data alike under every Format and in the text (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -93,8 +101,8 @@ itself or exits with 1.
   refused, and where a CLI refuses a command line that does not conform (a rule narrowed to
   refusals so as not to forbid `--help` and the other forms a CLI MAY accept under the
   Specification, section 4, item 5). Both requirements are dropped: a CLI should be able to
-  tell the Caller what went wrong and the next step, and the Specification does not
-  constrain standard output on exit status 2. The refusal with exit status 2 stays
+  tell the Caller what went wrong and the next step, and the Specification requires nothing
+  of standard output on exit status 2. The refusal with exit status 2 stays
   (urcl-ezr).
 - 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
   document of version 4.4 of the TOON specification carrying the same value `json` would. It
@@ -112,11 +120,21 @@ itself or exits with 1.
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
   refused `format` write it in the format asked for, as a SHOULD, wherever that format was
   defined: `format` given once, with a reserved value or a value of the CLI's own that the
-  CLI gives a format on some Action, whether or not the Action offers it. It is dropped, and
-  standard output on a refused `format` is again wholly unconstrained: where `format` was
-  refused, the CLI does not know what format to write in. A Caller can parse what a refusal
-  writes only where `format` was accepted (urcl-ezr).
+  CLI gives a format on some Action, whether or not the Action offers it. It is dropped:
+  where `format` was refused, the CLI does not know what format to write in. A Caller can
+  parse what a refusal writes only where `format` was accepted (urcl-ezr).
 - 2026-12-12: the SHOULD that output on exit status 6 hold `retry-after` moved from
   `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
   section 4, unchanged, since it is about that exit status rather than about `format`
   (urcl-ezr).
+- 2026-12-12: text for a person became the default's place. Without `format`, standard
+  output SHOULD be text meant for a person, holding the same data as the output under a
+  Format, every field and every value. Where `format` is refused, what a CLI writes to
+  standard output SHOULD be that text, as without `format`, for each of the four refused
+  cases alike, and writing nothing stays allowed. A command line that does not conform falls
+  under the same SHOULD. This fallback replaced both the SHOULD of 2026-12-11 to write in the
+  format asked for and the wording that followed it, which left standard output on a refused
+  `format`, and on the refusal of a command line that does not conform, unconstrained. The
+  same-data SHOULD between Formats lost its qualifier "as far as that Format can hold them":
+  where a Format cannot hold an Action's data, the CLI SHOULD offer a different Action or
+  another Flag that chooses the fields (urcl-ezr).

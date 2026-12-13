@@ -151,13 +151,12 @@ cannot be marked required (urcl-ezr). This holds for `format` only, not for Rese
 general.
 
 `statuses` and `shapes` need not list the same statuses. The Shapes an Action gives are
-expected to describe the same data for every Format, as far as that Format can hold it, since
-a CLI SHOULD write the same fields and values whichever Format is given
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1); for a Format of the CLI's own, that
-data is read through what the CLI says its Shape means (section 3.8). The Shapes under
-`json`, `yaml` and `toon` are expected to give the same reference (urcl-ezr). No conformance
-rule checks that they agree, since whether two JSON Schemas agree cannot be checked in
-general.
+expected to describe the same data for every Format, since a CLI SHOULD write the same
+fields and values whichever Format is given ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md),
+section 3.1); for a Format of the CLI's own, that data is read through what the CLI says
+its Shape means (section 3.8). The Shapes under `json`, `yaml` and `toon` are expected to
+give the same reference (urcl-ezr). No conformance rule checks that they agree, since
+whether two JSON Schemas agree cannot be checked in general.
 Nothing ties a Shape to the `retry-after` field of the Specification, section 4. There is
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
 nothing about standard output without `format` or about a stream of values, and has nothing
@@ -275,8 +274,9 @@ nothing about standard output, which may be empty.
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
 Resource by the Schema, where the Action is not one the Schema lists, or where `format`
-itself is refused, no Shape applies; standard output on a refused `format` is unconstrained
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2).
+itself is refused, no Shape applies; standard output on a refused `format` SHOULD be text
+meant for a person, as without `format` ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section
+3.2), and a Schema describes none of it.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
