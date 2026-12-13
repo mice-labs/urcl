@@ -39,7 +39,7 @@ other value. The Default Format of an Action, the Format of its standard output 
 `format` is not given, is per Action: for an Action that offers `format`, one of the values
 it offers, and which one is the CLI's choice, such as `json` for an Action meant for
 programs, so a Caller can always ask for it by name; `text` for an Action that offers no
-value of `format`, and where no Action is found. The Default Format differs from Action to
+value of `format`, and where no Action is found. The Default Format can differ from Action to
 Action and a Caller without the CLI's Schema cannot know it, so a Caller that needs a
 particular Format gives `format` (urcl-ezr).
 
@@ -230,12 +230,11 @@ itself or exits with 1.
   offers, by the CLI's choice; `text` for an Action that offers no value of `format`, and
   where no Action is found, as on the refusal of a command line that does not conform. A
   Schema that lists `format` without a `default` gives the first of its `values` as the
-  Default Format. A refused `format`
-  resolves to the Action's Default Format. Every sentence saying
-  the Default Format has no name or cannot be asked for went, and the SHOULDs that standard
-  output in the Default Format be text for a person holding the same data folded into the
-  definition of `text` and the same-data SHOULD of `RESERVED-FLAGS.md`, section 3.1, which
-  now names `text`. A Schema states an Action's Default Format as the `default` of its
+  Default Format. A refused `format` resolves to the Action's Default Format. Every sentence
+  saying the Default Format has no name or cannot be asked for went, and the SHOULDs that
+  standard output in the Default Format be text for a person holding the same data folded
+  into the definition of `text` and the same-data SHOULD of `RESERVED-FLAGS.md`, section
+  3.1, which now names `text`. A Schema states an Action's Default Format as the `default` of its
   `format` Flag, as [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records.
-  The amendments above that speak of the Default Format as the Format with no name describe
-  the earlier form (urcl-ezr).
+  The amendments above that speak of the Default Format as the Format with no name, or of
+  `formats`, describe the earlier form (urcl-ezr).

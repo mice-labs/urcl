@@ -57,9 +57,10 @@ These values are reserved:
 A CLI MAY offer values of its own, with no prefix and no registry. For such a value, the CLI
 says what the format is.
 
-A CLI chooses, for each Action, which values of `format` it offers, possibly none, `text`
-among them. Neither `json` nor `text` is required. `--format=text` on an Action that does not
-offer `text` is refused like any other value the Action does not offer (section 3.2).
+A CLI chooses, for each Action, which values of `format` it offers, possibly none; `text` is
+chosen like any other value. Neither `json` nor `text` is required. `--format=text` on an
+Action that does not offer `text` is refused like any other value the Action does not offer
+(section 3.2).
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
 output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whether or
@@ -74,7 +75,7 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   Format of the CLI's own. Between `json`, `yaml` and `toon` this already holds, since `yaml`
   and `toon` carry the same value that `json` would (above); the SHOULD adds `text` and the
   Formats of the CLI's own. Under `text`, every field and every value the CLI would write
-  for the same command line under another value appears in the text. This holds whether
+  for the same command line under another value SHOULD appear in the text. This holds whether
   `format` names the Format or it is the Action's Default Format (section 3.3).
   Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
   on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
@@ -98,7 +99,9 @@ Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a ref
 A refused `format` resolves to the Default Format (section 3.3). The CLI MAY write to
 standard output, for example what went wrong and what to do next, or write nothing there;
 what it writes there SHOULD be in the Default Format. This holds for each of the four cases
-above alike (urcl-ezr). That is the Action's Default Format, so it is not always `text`.
+above alike (urcl-ezr). Where an Action is found, that is the Action's Default Format, so it
+is not always `text`; where none is, as where the Path names no Resource, it is `text`
+(section 3.3).
 
 ### 3.3 Standard output
 
@@ -119,8 +122,8 @@ Whether empty standard output is in a Format is for that Format to say; it is no
 or `yaml`, where section 3.1 defines one text or one document.
 
 Where an Action has nothing to report on exit status 0, its standard output is still in the
-Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the empty
-object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
+Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
+empty object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
 status 0 can describe it. URCL fixes none (urcl-ezr).
 
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
@@ -135,14 +138,13 @@ output is meant for programs; it need not be `text`, and an Action that does not
 `text` cannot have it (urcl-ezr). An Action that offers no value of `format` has the
 Default Format `text`, and every `format` is refused there (section 3.2). Where no
 Action is found, as on a command line that does not conform and is refused, or where the Path
-names no Resource, the Default Format is `text` (urcl-ezr). The Default Format differs from
+names no Resource, the Default Format is `text` (urcl-ezr). The Default Format can differ from
 Action to Action, and a Caller without the CLI's Schema cannot know it, so a Caller that
 needs a particular Format gives `format`; this is advice to a Caller, not a requirement on
 it.
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, its Resolved Format is `text`, and what the CLI writes there SHOULD be
-in `text`. Where the CLI accepts it (Specification,
+the CLI refuses it, its Resolved Format is `text`. Where the CLI accepts it (Specification,
 section 4, item 5), such as `--help`, it is outside this document. This document binds only
 the refusal of such a command line, so that it constrains none of the forms the
 Specification lets a CLI accept.

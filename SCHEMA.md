@@ -28,9 +28,10 @@ status a CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 and its Default Format (section 3.5), the meaning of an exit status (section 3.4), and the
-Shape of the data standard output holds on one exit status (section 3.8). It says nothing about standard input or standard
-error. A Schema does not say what an Action does: no Action is marked as leaving Resources
-unchanged, and none is built in, `help` and `version` included.
+Shape of the data standard output holds on one exit status (section 3.8). It says nothing
+about standard input or standard error. A Schema does not say what an Action does: no Action
+is marked as leaving Resources unchanged, and none is built in, `help` and `version`
+included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -55,8 +56,8 @@ compares them after JSON unescaping, code point by code point.
 
 In the tables below, a map is a JSON object whose field names are chosen by the Schema's
 author and whose values are nodes of one kind. `statuses` (section 3.4) is not a map in this
-sense: its values are not nodes. A field marked required
-is present in every node of that kind; any other field can be left out.
+sense: its values are not nodes. A field marked required is present in every node of that
+kind; any other field can be left out.
 
 ### 3.1 The root
 
@@ -183,7 +184,8 @@ Action's Default Format. Where the node has no `default`, the Default Format is 
 of its `values` (section 3.6), so the Default Format of an Action that offers `format` is
 always one of the values it offers, as `RESERVED-FLAGS.md`, section 3.3 says (urcl-ezr).
 `text` need not be among the `values`, and it plays no special part in choosing the
-default. Where the Action's `flags` does not list `format`, the Default Format is `text`.
+Default Format. Where the Action's `flags` does not list `format`, the Default Format is
+`text`.
 
 ### 3.6 Types
 
@@ -274,9 +276,8 @@ Action, on the exit status of its status entry, whichever Format is given. What 
 depends on the Resolved Format, whether `format` names it or it is the Action's Default
 Format:
 
-- Under `json`, `yaml` or `toon`, standard
-  output on that exit status holds exactly one document, and that document matches the
-  Shape. On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has
+- Under `json`, `yaml` or `toon`, standard output on that exit status holds exactly one
+  document, and that document matches the Shape. On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has
   standard output be in the Resolved Format, which under these values is exactly one
   document, so a Shape for 0 says only which document. On any other exit status, under
   `json` and `yaml` a Shape forbids empty standard output, where that section alone allows
@@ -286,12 +287,14 @@ Format:
   holds, and how the Format carries it is for the CLI to say, in the `description` of the
   `format` Flag node (section 3.5). This document defines no reading of such a Format as a
   value.
-- Under `text`, the Shape describes the data the text SHOULD hold
+- Under `text`, the Shape describes the data the text carries. Where the Action offers
+  other Formats too, the text SHOULD hold the same data as they do
   ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1). That text has no defined form, so
   nothing in it can be checked against the Shape.
 
-A Shape for 6 has the CLI print a document on every rate limit under `json`, `yaml` or `toon`, and
-whether that document must hold `retry-after` is for the Shape to say, with `required`. An
+A Shape for 6 has the CLI print a document on every rate limit under `json`, `yaml` or
+`toon`, and whether that document must hold `retry-after` is for the Shape to say, with
+`required`. An
 exit status with no `shape` in its status entry, or with no status entry, says nothing about
 standard output beyond [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`,
 `yaml` and `toon` it holds one document on exit status 0 and may be empty on any other.
@@ -565,11 +568,10 @@ The Action `list` offers the values `text`, `json` and `csv` of `format`. Its `f
 of its `format` says how `csv` carries the data. `show` offers `yaml` and `json`, not `text`.
 Its `format` has the `default` `json`, which it writes where `format` is not given, though
 `json` is not the first of its `values`; without that `default`, its Default Format would be
-`yaml`. For
-exit status 0, both give the Shape kept under `definitions` as `message-summary`, `list`
-once for each message. On exit status 6, the data
-`list` writes is an object with `retry-after`, as the Specification, section 4 advises; under
-`json` it is that object. Where `limit` is not given, `list` acts on `50`, written as a JSON
+`yaml`. For exit status 0, both give the Shape kept under `definitions` as
+`message-summary`, `list` once for each message. On exit status 6, the data `list` writes is
+an object with `retry-after`, as the Specification, section 4 advises; under `json` it is
+that object. Where `limit` is not given, `list` acts on `50`, written as a JSON
 string. `outbox alice message create` lists no `format`, so it offers no value of `format`
 and its Default Format is `text`.
 

@@ -55,9 +55,9 @@ sections 3.5 and 3.6). The first value reads plainly off a Schema, and `text` ne
 offered nor plays any part in the choice. For `format` alone the order of `values` thus
 carries a meaning; for any other `enum` Flag it carries none. An Action that does not list
 `format` has the Default Format `text`, the reserved value for text meant for a person
-(`RESERVED-FLAGS.md`, sections 3.1 and 3.3). A `default` is
-allowed only on a Flag with a `type`, is a value that `type` matches, and is not given with
-`required: true`, where it would never apply. It takes no part in which command lines a
+(`RESERVED-FLAGS.md`, sections 3.1 and 3.3). A `default` is allowed only on a Flag with a
+`type`, is a value that `type` matches, and is not given with `required: true`, where it
+would never apply. It takes no part in which command lines a
 Schema describes.
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
@@ -65,8 +65,8 @@ whose Resolved Format can hold named fields gives `retry-after`, a duration in t
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
 form and not as a normative rule. A refused `format` resolves to the Action's Default Format
-(`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not
-describe what a CLI writes on a refused `format`
+(`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not describe what a CLI writes
+on a refused `format`
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
