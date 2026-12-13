@@ -26,9 +26,10 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. A refused `format` resolves to the Default Format, and so does
-a refused command line that does not conform, since it has no Parse in which to find
-`format`. How a command line resolves, and what the Default Format is, are stated once, in
+how to recover, and need not. A refused `format` resolves to the Default Format. So does a
+command line that does not conform where the CLI refuses it, since it has no Parse in which
+to find `format`; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
+How a command line resolves, and what the Default Format is, are stated once, in
 `RESERVED-FLAGS.md`, section 3.3; what either refusal writes SHOULD be in the Default
 Format. URCL defines no form for the Default Format, so a Caller cannot parse that output
 (urcl-ezr).
@@ -196,10 +197,12 @@ itself or exits with 1.
   withdraws that SHOULD from the amendments of 2026-12-10 and 2026-12-12 above. No other
   rule and no other requirement strength changed (urcl-ezr).
 - 2026-12-13: `RESERVED-FLAGS.md`, section 3.3 speaks plainly of a conforming command line
-  and a command line that does not conform. It says once that its rules are for a conforming
-  command line, in place of a clause on which command lines its rules reach. Its last
-  paragraph says that a command line that does not conform has no Parse; where the CLI
-  refuses it, its Resolved Format is the Default Format and what the CLI writes to standard
-  output SHOULD be in the Default Format; where the CLI accepts it, such as `--help`, it is
-  outside that document, rather than having the Default Format as its Resolved Format. No
-  rule and no requirement strength changed (urcl-ezr).
+  and a command line that does not conform. It says once that the rules after the Resolved
+  Format's definition are for a conforming command line, in place of a clause on which
+  command lines its rules reach. Its last paragraph says that a command line that does not
+  conform has no Parse; where the CLI refuses it, its Resolved Format is the Default Format
+  and the SHOULD that standard output in the Default Format be text meant for a person holds
+  for what the CLI writes, as before; where the CLI accepts it, such as `--help`, it is
+  outside that document, rather than having the Default Format as its Resolved Format. The
+  decision text above and the `GLOSSARY.md` entries Default Format and Resolved Format are
+  reworded to match. No rule and no requirement strength changed (urcl-ezr).

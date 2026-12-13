@@ -87,13 +87,13 @@ one, such as `json`; the Default Format is the one with no name.
 _Avoid_: media type, content type, encoding
 
 **Default Format**:
-The Format of standard output where no value of `format` selects one. It is described in
-`RESERVED-FLAGS.md`, section 3.3.
+The Format of standard output where a command line has a Resolved Format and no value of
+`format` selects it. It is described in `RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: the default, human format, text format, plain output
 
 **Resolved Format**:
-The Format a CLI writes standard output in for one command line. How it is resolved is set
-out in `RESERVED-FLAGS.md`, section 3.3.
+The Format a CLI writes standard output in for one command line that has one. Which command
+lines have one, and how it is resolved, is set out in `RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: effective format, negotiated format, output format
 
 ### Deciding who may run one

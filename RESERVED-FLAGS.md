@@ -104,9 +104,8 @@ The Resolved Format of a command line is the Format the CLI writes its standard 
 - where `format` is not given, where `format` is refused (section 3.2), and where the CLI
   refuses a command line that does not conform, the Default Format, which is given below.
 
-The rules of this section are for a conforming command line. The last paragraph of this
-section says what holds for a command line that does not conform. The first two rules are
-these:
+The rules that follow are for a conforming command line. The last paragraph of this section
+says which of them hold for a command line that does not conform. The first two are these:
 
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
@@ -134,6 +133,8 @@ in the text, since section 3.1 has `format` choose only how the output is serial
 (urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, its Resolved Format is the Default Format, so what the CLI writes to
-standard output SHOULD be in the Default Format. Where the CLI accepts it (Specification,
-section 4, item 5), such as `--help`, it is outside this document.
+the CLI refuses it, its Resolved Format is the Default Format, and the SHOULD above that
+standard output in the Default Format be text meant for a person holds for what the CLI
+writes there. Where the CLI accepts it (Specification, section 4, item 5), such as
+`--help`, it is outside this document, since without a Parse it has no Flags for this
+document to bind.
