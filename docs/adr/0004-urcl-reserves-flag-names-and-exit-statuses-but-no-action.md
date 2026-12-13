@@ -105,8 +105,8 @@ itself or exits with 1.
   Specification, section 4, item 5). Both requirements were dropped: a CLI should be able to
   tell the Caller what went wrong and the next step, and the Specification's entry for exit
   status 2 asked nothing of standard output. The refusal with exit status 2 stays. The
-  amendment of 2026-12-12 below on text for a person as the Default Format later
-  asked, as a SHOULD, for text meant for a person on standard output where `format` is
+  amendment of 2026-12-12 below on text for a person as what the Default Format should be
+  later asked, as a SHOULD, for text meant for a person on standard output where `format` is
   refused and where a command line that does not conform is refused (urcl-ezr).
 - 2026-12-10, revised 2026-12-11, its SHOULD withdrawn 2026-12-13: `toon` is reserved
   beside `json` and `yaml`, as a TOON document of version 4.4 of the TOON specification
@@ -115,15 +115,16 @@ itself or exits with 1.
   reservation comes as a change to its draft. One rule still covers the three reserved
   values: standard output is empty or exactly one document. Under `json` and `yaml` empty
   standard output is no document, but TOON writes the empty object at the root as an empty
-  document, so under `toon` empty standard output is ambiguous. Where the CLI's Schema gives
-  a Shape for that Action, Format and exit status, it is the empty object; elsewhere a CLI
-  that offers `toon` SHOULD say which it is. A Schema can say only that it is the empty
-  object, by a Shape, so that it is no document is said in the CLI's documentation. So a CLI
-  can give the empty object as a result under `toon`, and URCL still gives it no TOON
-  spelling of its own. The revision of 2026-12-11 replaced a first rule that empty standard
-  output under `toon` is never the empty object (urcl-ezr). The amendment of 2026-12-12
-  below on exit status 0 kept the empty-or-one-document rule and the `toon` ambiguity with
-  its SHOULD for exit statuses other than 0 only.
+  document, so under `toon` empty standard output was taken to be ambiguous. Where the CLI's
+  Schema gave a Shape for that Action, value of `format` and exit status, it was the empty
+  object; elsewhere a CLI that offered `toon` SHOULD have said which it was. A Schema could
+  say only that it was the empty object, by a Shape, so that it was no document was to be
+  said in the CLI's documentation. So a CLI could give the empty object as a result under
+  `toon`, and URCL still gave it no TOON spelling of its own. The revision of 2026-12-11
+  replaced a first rule that empty standard output under `toon` is never the empty object
+  (urcl-ezr). The amendment of 2026-12-12 below on exit status 0 kept the
+  empty-or-one-document rule and the `toon` ambiguity with its SHOULD for exit statuses
+  other than 0 only.
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
   refused `format` write it in the format asked for, as a SHOULD, wherever that format was
   defined: `format` given once, with a reserved value or a value of the CLI's own that the
@@ -134,10 +135,10 @@ itself or exits with 1.
   `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
   section 4, unchanged, since it is about that exit status rather than about `format`
   (urcl-ezr).
-- 2026-12-12: text for a person became the Default Format. Without `format`,
+- 2026-12-12: text for a person became what the Default Format SHOULD be. Without `format`,
   standard output SHOULD be text meant for a person, holding the same data as the output
-  under a Format, every field and every value. Where `format` is refused, what a CLI writes to
-  standard output SHOULD be that text, as without `format`, for each of the four refused
+  under a Format, every field and every value. Where `format` is refused, what a CLI writes
+  to standard output SHOULD be that text, as without `format`, for each of the four refused
   cases alike, and writing nothing stays allowed. A command line that does not conform falls
   under the same SHOULD. This fallback replaced both the SHOULD of 2026-12-11 to write in the
   format asked for and the wording that followed it, which left standard output on a refused
@@ -154,7 +155,7 @@ itself or exits with 1.
   the CLI's choice, which a Shape for exit status 0 can describe. On any other exit status
   the rule stays a MUST that standard output is empty or exactly one document in that
   format. Under `toon`, empty standard output on exit status 0 is therefore the empty
-  object, with or without a Shape, and the ambiguity and its SHOULD remain only for other
+  object, with or without a Shape, and the ambiguity and its SHOULD remained only for other
   exit statuses. A value of the CLI's own is unchanged: the CLI says what standard output
   holds, on exit status 0 too (urcl-ezr).
 - 2026-12-12: the term Resolved Format names the representation a CLI writes standard

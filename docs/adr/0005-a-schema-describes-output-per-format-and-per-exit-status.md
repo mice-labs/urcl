@@ -7,15 +7,15 @@ status: accepted
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains two optional fields:
 `statuses`, which says what some of the Action's exit statuses mean, and `output`, which
-lists the Formats the Action offers and, inside each, a Shape by exit status. A Shape is a
-JSON Schema, draft 2020-12, embedded whole.
+lists the values of `format` the Action offers and, inside each, a Shape by exit status. A
+Shape is a JSON Schema, draft 2020-12, embedded whole.
 
 Shapes are given per value of `format`, as OpenAPI keys response content by media type. The
 two maps sit side by side on the Action rather than nesting the Format inside the status as
 OpenAPI does, because that makes plain the two things a reader asks first, which statuses
-the Action exits with and which Formats it offers, and gives the Formats one list. Meanings
-of statuses are stated per Action, as OpenAPI states a description per response, not in one
-map at the root.
+the Action exits with and which values of `format` it offers, and gives those one list.
+Meanings of statuses are stated per Action, as OpenAPI states a description per response,
+not in one map at the root.
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
