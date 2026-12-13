@@ -129,16 +129,16 @@ Format and describe the data standard output holds on each exit status
 ([`SCHEMA.md`](SCHEMA.md), sections 3.4, 3.5 and 3.8).
 
 The Default Format of an Action is the Format its standard output is in where `format` is
-not given: `text`, unless the CLI gives that Action another Default Format, which it MAY,
-such as `json` for an Action whose output is meant for programs. An Action that offers
-`format` MUST have as its Default Format one of the values of `format` it offers, so an
-Action that does not offer `text` has another Default Format, such as `json` for an Action
-that offers only `json` (urcl-ezr). An Action that offers no value of `format` has the
+not given. An Action that offers `format` MUST have as its Default Format one of the values
+of `format` it offers, and which one is the CLI's choice, such as `json` for an Action whose
+output is meant for programs; it need not be `text`, and an Action that does not offer
+`text` cannot have it (urcl-ezr). An Action that offers no value of `format` has the
 Default Format `text`, and every `format` is refused there (section 3.2). Where no
 Action is found, as on a command line that does not conform and is refused, or where the Path
-names no Resource, the Default Format is `text` (urcl-ezr). The Default Format can differ
-from Action to Action, so a Caller that needs a particular Format gives `format`; this is
-advice to a Caller, not a requirement on it.
+names no Resource, the Default Format is `text` (urcl-ezr). The Default Format differs from
+Action to Action, and a Caller without the CLI's Schema cannot know it, so a Caller that
+needs a particular Format gives `format`; this is advice to a Caller, not a requirement on
+it.
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
 the CLI refuses it, its Resolved Format is `text`, and what the CLI writes there SHOULD be

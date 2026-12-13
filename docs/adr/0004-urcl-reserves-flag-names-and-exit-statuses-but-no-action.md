@@ -36,11 +36,12 @@ command line resolves, and what the Default Format is, are stated once, in
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
 URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
 other value. The Default Format of an Action, the Format of its standard output where
-`format` is not given, is `text` unless the CLI gives the Action another, such as `json` for
-an Action meant for programs; it is `text` where no Action is found. The Default Format of
-an Action that offers `format` is always one of the values it offers, so an Action that does
-not offer `text` has another, and a Caller can always ask for it by name. So a Caller that
-needs a particular Format gives `format` (urcl-ezr).
+`format` is not given, is per Action: for an Action that offers `format`, one of the values
+it offers, and which one is the CLI's choice, such as `json` for an Action meant for
+programs, so a Caller can always ask for it by name; `text` for an Action that offers no
+value of `format`, and where no Action is found. The Default Format differs from Action to
+Action and a Caller without the CLI's Schema cannot know it, so a Caller that needs a
+particular Format gives `format` (urcl-ezr).
 
 `format` chooses only how the output is serialised, not what it holds. The SHOULDs that
 follow rest on that convention. Under every Format a CLI offers for an Action, `text`
@@ -225,10 +226,11 @@ itself or exits with 1.
 - 2026-12-13: `text` is reserved as a fourth value of `format`, text meant for a person to
   read, with no form URCL defines, offered per Action like any other value; `--format=text`
   on an Action that does not offer it is refused like any value it does not offer. The
-  Default Format is per Action: `text`, unless the CLI gives the Action another, which it MAY
-  and, where the Action offers `format` but not `text`, MUST, since the Default Format of an
-  Action that offers `format` is one of the values it offers; and `text` where no Action is
-  found, as on the refusal of a command line that does not conform. A refused `format`
+  Default Format is per Action: for an Action that offers `format`, one of the values it
+  offers, by the CLI's choice; `text` for an Action that offers no value of `format`, and
+  where no Action is found, as on the refusal of a command line that does not conform. A
+  Schema that lists `format` without a `default` gives the first of its `values` as the
+  Default Format. A refused `format`
   resolves to the Action's Default Format. Every sentence saying
   the Default Format has no name or cannot be asked for went, and the SHOULDs that standard
   output in the Default Format be text for a person holding the same data folded into the

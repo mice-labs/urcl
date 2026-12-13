@@ -179,11 +179,11 @@ offers none. The Schema does not say what a value means: a reserved value, such 
 `text`, means what `RESERVED-FLAGS.md`, section 3.1 says, and for a value of the CLI's own,
 the `description` of the `format` Flag node says what the Format is and how it carries the
 data a Shape describes (section 3.8). The `default` of the `format` Flag node is the
-Action's Default Format. Where the node has no `default`, its `values` include `text`
-(section 5) and the Default Format is `text`, so the Default Format of an Action that
-offers `format` is always one of the values it offers, as `RESERVED-FLAGS.md`, section 3.3
-says (urcl-ezr). The order of the `values` carries no meaning: the first is not a default.
-Where the Action's `flags` does not list `format`, the Default Format is `text`.
+Action's Default Format. Where the node has no `default`, the Default Format is the first
+of its `values` (section 3.6), so the Default Format of an Action that offers `format` is
+always one of the values it offers, as `RESERVED-FLAGS.md`, section 3.3 says (urcl-ezr).
+`text` need not be among the `values`, and it plays no special part in choosing the
+default. Where the Action's `flags` does not list `format`, the Default Format is `text`.
 
 ### 3.6 Types
 
@@ -217,7 +217,10 @@ encoding of the string, octet for octet, with no normalisation.
 
 A node has `values` when its `type` is `enum`, and only then. `values` is a JSON array of one
 or more strings compared with a token, no two of them the same. A value matches when it
-equals one of them.
+equals one of them. The order of `values` carries one meaning, and only for the `format`
+Flag: where its node has no `default`, the first value is the Action's Default Format
+(section 3.5). For any other `enum`, the order carries no meaning, and a Flag node with no
+`default` states none.
 
 A Segment is never empty and never starts with `-` (Specification, section 3.1), so as the
 type of an Id node, an integer type matches no negative number and an `enum` matches no such
@@ -389,10 +392,6 @@ A Schema conforms when all of these hold:
    - where an Action node's `flags` has the Flag name `format`, that Flag node's `type` is
      `enum`, its `repeatable` is not `true`, and none of its `values` is the empty string
      (section 3.5);
-   - where an Action node's `flags` has the Flag name `format` and that Flag node has no
-     `default`, its `values` include `text`; where `text` is not among its `values`, it has a
-     `default`, which is one of them by the rule on `default` above (section 3.5). The order
-     of its `values` carries no meaning, so the first value is not a default (urcl-ezr).
 6. The resolved tree is finite: no reference is reached again from inside its own referenced
    value. This limits only the tree. Values under `definitions` that the tree does not use
    can refer to each other in a cycle.
@@ -536,7 +535,7 @@ only in these describe the same command lines.
         "actions": {
           "show": {
             "flags": {
-              "format": { "type": "enum", "values": ["json"], "default": "json" }
+              "format": { "type": "enum", "values": ["yaml", "json"], "default": "json" }
             },
             "statuses": {
               "0": {
@@ -562,9 +561,11 @@ only in these describe the same command lines.
 ```
 
 The Action `list` offers the values `text`, `json` and `csv` of `format`. Its `format` has no
-`default`, so its Default Format is `text`, and the `description` of its `format` says how
-`csv` carries the data. `show` offers only `json`, not `text`, so its `format` has a
-`default`, as section 5 requires: `json`, which it writes where `format` is not given. For
+`default`, so its Default Format is the first of its `values`, `text`, and the `description`
+of its `format` says how `csv` carries the data. `show` offers `yaml` and `json`, not `text`.
+Its `format` has the `default` `json`, which it writes where `format` is not given, though
+`json` is not the first of its `values`; without that `default`, its Default Format would be
+`yaml`. For
 exit status 0, both give the Shape kept under `definitions` as `message-summary`, `list`
 once for each message. On exit status 6, the data
 `list` writes is an object with `retry-after`, as the Specification, section 4 advises; under
