@@ -262,14 +262,18 @@ value that is a JSON Schema, and its `$schema`, where it has one, is as stated a
 
 A Shape says this: for a command line that reaches this Action with this Format, standard
 output on this exit status holds exactly one document, and that document matches the Shape.
-So under `json` and `yaml` a Shape forbids empty standard output for its exit status and
-Format, where [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 alone allows it; this is
-intended (urcl-ezr). Under `toon` empty standard output is the TOON document of the empty
-object (that section), so there the Shape decides whether it is allowed: it is allowed where
-the empty object matches the Shape. A Shape under 6 has the CLI print a document on every
-rate limit, and whether that document must hold `retry-after` is for the Shape to say, with
-`required`. An exit status with no key in `shapes`, and a format entry with no `shapes`, say
-nothing about standard output, which may be empty.
+On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard
+output under `json`, `yaml` and `toon` hold exactly one document, so a Shape under 0 says
+only which document. On any other exit status, under `json` and `yaml` a Shape forbids
+empty standard output for its exit status and Format, where that section alone allows it;
+this is intended (urcl-ezr). Under `toon` empty standard output is the TOON document of the
+empty object wherever a Shape is given (that section), so there the Shape decides whether it
+is allowed: it is allowed where the empty object matches the Shape. A Shape under 6 has the
+CLI print a document on every rate limit, and whether that document must hold `retry-after`
+is for the Shape to say, with `required`. An exit status with no key in `shapes`, and a
+format entry with no `shapes`, say nothing about standard output beyond that section: under
+`json`, `yaml` and `toon` it holds one document on exit status 0 and may be empty on any
+other.
 
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
@@ -282,7 +286,7 @@ Under `json` the document matched is the JSON value standard output holds. Under
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
 carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
 the number it stands for, not as its spelling. Why empty standard output under `toon` is the
-empty object where a Shape is given, and ambiguous where none is, is given in
+empty object on exit status 0 and where a Shape is given, and ambiguous elsewhere, is given in
 [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3.
 
 For a Format of the CLI's own, such as `csv`, a Shape means what the CLI says it means; this
@@ -290,9 +294,11 @@ document defines no reading of such a Format as a value.
 
 This document binds no program, so what follows is an expectation, not a rule. Where an
 Action writes, on some exit status, a document a Caller is meant to parse, its Schema is
-expected to give a Shape for that status. Where no Shape is given, a Caller expects no
-document and reads the reason on standard error, where the Specification, section 4 has a CLI
-give it.
+expected to give a Shape for that status. Where no Shape is given for a non-zero exit
+status, a Caller expects no document and reads the reason on standard error, where the
+Specification, section 4 has a CLI give it. On exit status 0 under `json`, `yaml` or `toon`
+there is a document all the same ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3),
+which the Schema does not describe where it gives no Shape for 0.
 
 ## 4. References
 

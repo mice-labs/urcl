@@ -102,25 +102,41 @@ standard output of a refused `format` as any Format.
 Where `format` is given and not refused, the CLI MUST write standard output in that format.
 Where `format` is refused, section 3.2 says what the CLI may write to standard output.
 
-- For `json`, `yaml` and `toon`, standard output MUST be either empty or exactly one
-  document in that format, whatever the exit status. On exit status 0, that document is the
-  result of the command line. Under `json` and `yaml`, empty standard output means the CLI
-  wrote no document; under `toon` it can also be the empty object, as follows.
-- For a value of the CLI's own, the CLI says what standard output holds.
+- For `json`, `yaml` and `toon`, on exit status 0, standard output MUST be exactly one
+  document in that format: the result of the command line. It is never no document. An
+  Action with nothing to report still writes one document; which one, such as null, the
+  empty object or the Member it acted on, is the CLI's choice, and its Schema's Shape for
+  exit status 0 can describe it. URCL fixes none (urcl-ezr). Under `json` and `yaml`, empty
+  standard output on exit status 0 does not conform.
+- For `json`, `yaml` and `toon`, on any other exit status, standard output MUST be either
+  empty or exactly one document in that format. Under `json` and `yaml`, empty standard
+  output there means the CLI wrote no document; under `toon` it can also be the empty
+  object, as follows.
+- For a value of the CLI's own, the CLI says what standard output holds, on exit status 0
+  as on any other; it may make empty standard output its result, as an empty `csv` can be.
+
+So with `format` given, under `json`, `yaml` or `toon`, standard output holds one document
+on exit status 0, and nothing or one document in that format on any other exit status;
+where `format` is refused, it holds nothing or text meant for a person (section 3.2). A
+refused `format` is the only case in which what a CLI writes to standard output with
+`format` given is not in a Format.
 
 TOON version 4.4 encodes an empty object at the root as an empty document, with no lines (its
 section 8), and gives an encoder no other way to write it: an encoder writes no blank line,
 comment line or trailing newline (its sections 5.1 and 12). TOON also decodes an empty
-document to the empty object (its section 5). So under `toon`, empty standard output alone
-does not say whether the CLI wrote no document or wrote the empty object. Where the CLI's
-Schema gives a Shape for that Action, `toon` and exit status, standard output holds exactly
-one document ([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard output there is the
-TOON document of the empty object, and it matches or fails the Shape as the empty object
-does. Where no Shape is given, a Caller cannot tell the two apart from the output, and a CLI
-that offers `toon` SHOULD say which it is. Its Schema can say only that it is the empty
-object, by a Shape for that exit status, since an exit status with no Shape says nothing
-about standard output; that it is no document can be said only in its documentation. URCL
-gives the empty object no TOON spelling of its own (urcl-ezr).
+document to the empty object (its section 5). On exit status 0 standard output holds exactly
+one document, so there empty standard output under `toon` is the TOON document of the empty
+object, whether or not a Shape is given. On any other exit status, empty standard output
+under `toon` alone does not say whether the CLI wrote no document or wrote the empty object.
+Where the CLI's Schema gives a Shape for that Action, `toon` and exit status, standard
+output holds exactly one document ([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard
+output there is the TOON document of the empty object, and it matches or fails the Shape as
+the empty object does. Where no Shape is given, a Caller cannot tell the two apart from the
+output, and a CLI that offers `toon` SHOULD say which it is. Its Schema can say only that it
+is the empty object, by a Shape for that exit status, since an exit status with no Shape
+says nothing about standard output beyond this section; that it is no document can be said
+only in its documentation. URCL gives the empty object no TOON spelling of its own
+(urcl-ezr).
 
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
 section 4). A Schema can describe what standard output holds for each Format and exit status

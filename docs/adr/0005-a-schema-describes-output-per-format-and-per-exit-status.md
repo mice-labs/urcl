@@ -118,3 +118,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   left unconstrained, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records
   (urcl-ezr).
+- 2026-12-12: on exit status 0, standard output under `json`, `yaml` and `toon` is always
+  exactly one document
+  ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)), so a
+  Shape under 0 says only which document, and an exit status 0 with no Shape leaves a
+  document undescribed rather than allowing none. A Shape still rules out empty standard
+  output under `json` and `yaml` on the other exit statuses (urcl-ezr).
