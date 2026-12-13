@@ -79,9 +79,8 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 
 ### 3.2 When `format` is refused
 
-`format` is never ignored. This binds every CLI, one that offers `format` on no Action
-included: a `format` the CLI does not accept is refused with exit status 2, never ignored.
-A CLI MUST refuse each of these with exit status 2:
+`format` is never ignored. Every CLI, including one that offers `format` on no Action, MUST
+refuse with exit status 2 a `format` it does not accept, which is each of these:
 
 - a value the Action does not offer, which is every value on an Action that offers none;
 - `--format` with no value;
