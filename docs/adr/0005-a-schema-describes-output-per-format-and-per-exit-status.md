@@ -43,13 +43,10 @@ with nothing to keep them equal. OpenAPI likewise ignores a header parameter nam
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 that can hold named fields gives `retry-after`, a duration in the form RFC 3339, Appendix A
-gives, which JSON Schema's `duration` format also cites. That appendix calls itself
-informational, so URCL names it as the source of the form and not as a normative rule.
-Beside it, what a refused `format` writes SHOULD be in the format asked for where that
-format is defined
-([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md), amendment of
-2026-12-11), which says in which format, not what document.
-Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
+gives, which JSON Schema's `duration` format also cites (`SPEC.md`, section 4). That appendix
+calls itself informational, so URCL names it as the source of the form and not as a
+normative rule. What a refused `format` writes is unconstrained
+([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
 
 An Action carried out only in part gets no exit status of its own; it exits with 1 or with

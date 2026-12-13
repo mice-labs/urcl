@@ -21,10 +21,8 @@ permit a command line that would be refused without it, so URCL reserves no Flag
 
 A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
 here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
-Flag selects the format (section 3.1), that `format` is refused with exit status 2 and that
-what such a refusal writes to standard output should be in the format asked for where that
-format is defined (section 3.2), and that output on exit status 6 in a format with named
-fields should hold `retry-after` where the CLI knows how long to wait (section 3.3).
+Flag selects the format (section 3.1), and that `format` is refused with exit status 2
+(section 3.2).
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -88,27 +86,14 @@ The Path is judged before `format` (Specification, section 4): where the Path na
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
 Where `format` is refused, a CLI MAY write to standard output, for example what went wrong
-and what to do next, and need not.
-
-Where the CLI does write there and the format asked for is defined, standard output SHOULD
-be in that format, as section 3.3 gives it for a `format` that is not refused: for `json`,
-`yaml` and `toon`, exactly one document (urcl-ezr). The format asked for is defined when
-`format` has exactly one occurrence and its value is a reserved value, or a value of the
-CLI's own that the CLI gives a format for on some Action, such as `--format=json` on an
-Action that does not offer `json`. It is not defined for a value the CLI gives no format,
-such as `--format=xml` on a CLI with no `xml`, for `--format` with no value, for `--format=`
-with an empty value, or for `format` given more than once; there URCL does not define or
-constrain standard output.
-
-So where the format asked for is defined, a Caller may be able to parse what a refusal
-writes as that format, but cannot rely on it: this is a SHOULD, and the CLI may write
-nothing.
+and what to do next, and URCL does not define or constrain what it writes there: a refused
+`format` leaves the CLI with no format to write in (urcl-ezr). A Caller therefore cannot
+parse standard output of a refused `format` as any Format.
 
 ### 3.3 Standard output
 
 Where `format` is given and not refused, the CLI MUST write standard output in that format.
-Where `format` is refused, section 3.2 says what standard output may hold, and in which
-format it should be where the format asked for is defined.
+Where `format` is refused, section 3.2 leaves standard output unconstrained.
 
 - For `json`, `yaml` and `toon`, standard output MUST be either empty or exactly one
   document in that format, whatever the exit status. On exit status 0, that document is the
@@ -130,12 +115,8 @@ object, by a Shape for that exit status, since an exit status with no Shape says
 about standard output; that it is no document can be said only in its documentation. URCL
 gives the empty object no TOON spelling of its own (urcl-ezr).
 
-On exit status 6, where a CLI writes standard output in a format that can hold named fields
-and knows how long the Caller has to wait, the output SHOULD have a top-level field
-`retry-after`: a duration in the ISO 8601 form, as the duration rule of RFC 3339, Appendix A
-gives it, such as `PT30S`, counted from when the CLI exits. URCL defines no other document
-for a non-zero status (urcl-ezr).
-A Schema can describe what standard output holds for each Format and exit status
+What standard output should hold on exit status 6 is set out with that exit status
+(Specification, section 4). A Schema can describe what standard output holds for each Format and exit status
 ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
@@ -143,6 +124,5 @@ form for it.
 
 A command line that does not conform has no Parse, so no `format` can be found in it. Where a
 CLI refuses such a command line, there is no format asked for, and URCL does not define or
-constrain standard output, as for a refused `format` whose format is not defined (section
-3.2). One it accepts under section 4, item 5 of the Specification is outside this
+constrain standard output. One it accepts under section 4, item 5 of the Specification is outside this
 document.

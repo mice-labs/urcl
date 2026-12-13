@@ -158,7 +158,7 @@ data is read through what the CLI says its Shape means (section 3.8). The Shapes
 `json`, `yaml` and `toon` are expected to give the same reference (urcl-ezr). No conformance
 rule checks that they agree, since whether two JSON Schemas agree cannot be checked in
 general.
-Nothing ties a Shape to the `retry-after` field of RESERVED-FLAGS.md, section 3.3. There is
+Nothing ties a Shape to the `retry-after` field of the Specification, section 4. There is
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
 nothing about standard output without `format` or about a stream of values, and has nothing
 for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
@@ -275,10 +275,8 @@ nothing about standard output, which may be empty.
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
 Resource by the Schema, where the Action is not one the Schema lists, or where `format`
-itself is refused, no Shape applies. Where the format asked for is defined
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), a refused `format` asks for a Format
-that is no key of the Action's `output`, so although that section says standard output
-should be in that format, the Schema gives no Shape for it.
+itself is refused, no Shape applies; standard output on a refused `format` is unconstrained
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2).
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -530,8 +528,8 @@ differ only in these describe the same command lines.
 
 The Action `list` offers the Formats `json` and `csv`, and `show` offers `json`. Both give
 the Shape kept under `definitions` as `message-summary`, `list` once for each message. On
-exit status 6, `list` under `json` prints an object with `retry-after`, as
-[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 advises. `outbox alice message create`
+exit status 6, `list` under `json` prints an object with `retry-after`, as the
+Specification, section 4 advises. `outbox alice message create`
 offers no Format.
 
 Described:

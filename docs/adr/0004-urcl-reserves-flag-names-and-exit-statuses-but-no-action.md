@@ -26,12 +26,10 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. Where it writes there and the format asked for is defined (a
-single `format` whose value is reserved, or one the CLI gives a format for on some Action),
-the output should be in that format, so that a Caller may be able to parse it, though it
-cannot rely on it. Where the format is not defined, and on the refusal of a command line that
-does not conform, which has no Parse in which to find `format`, URCL does not define or
-constrain standard output (urcl-ezr).
+how to recover, and need not. URCL does not define or constrain what it writes there, since
+a CLI that refused `format` has no format to write in, and a Caller cannot parse that output
+as any Format. Nor does URCL constrain standard output on the refusal of a command line that
+does not conform, which has no Parse in which to find `format` (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -97,7 +95,7 @@ itself or exits with 1.
   Specification, section 4, item 5). Both requirements are dropped: a CLI should be able to
   tell the Caller what went wrong and the next step, and the Specification does not
   constrain standard output on exit status 2. The refusal with exit status 2 stays
-  (urcl-ezr). The amendment of 2026-12-11 narrows this for a refused `format`.
+  (urcl-ezr).
 - 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
   document of version 4.4 of the TOON specification carrying the same value `json` would. It
   is a compact Format for a Caller that is a language model, which pays per token. The
@@ -111,9 +109,13 @@ itself or exits with 1.
   the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
   URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
   first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
-- 2026-12-11: standard output on a refused `format` is no longer wholly unconstrained. A CLI
-  still need not write there, but what it writes SHOULD be in the format asked for where
-  that format is defined, so that a Caller may be able to parse it; where it is not defined,
-  as for `--format=xml` on a CLI with no `xml`, `--format` with no value, `--format=` with an
-  empty value or `format` given more than once, standard output stays unconstrained
+- 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
+  refused `format` write it in the format asked for, as a SHOULD, wherever that value named a
+  format the CLI knew. It is dropped, and standard output on a refused `format` is again
+  wholly unconstrained: where `format` was refused, the CLI does not know what format to
+  write in. A Caller can parse what a refusal writes only where `format` was accepted, as on
+  exit statuses 3 to 6 (urcl-ezr).
+- 2026-12-12: the SHOULD that output on exit status 6 hold `retry-after` moved from
+  `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
+  section 4, unchanged, since it is about that exit status rather than about `format`
   (urcl-ezr).
