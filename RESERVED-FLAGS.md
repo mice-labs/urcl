@@ -119,14 +119,14 @@ object or the Member it acted on, is the CLI's choice, and its Schema's Shape fo
 status 0 can describe it. URCL fixes none (urcl-ezr).
 
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
-section 4). A Schema can describe what standard output holds for each value of `format` and
-exit status ([`SCHEMA.md`](SCHEMA.md), section 3.8).
+section 4). A Schema can list the values of `format` an Action offers and describe the data
+standard output holds on each exit status ([`SCHEMA.md`](SCHEMA.md), sections 3.4 and 3.8).
 
 The Default Format is no value of `format`: it has no name and cannot be asked for with
 `--format=`. Where the Resolved Format is the Default Format, standard output SHOULD be
 text meant for a person to read. URCL defines no form for the Default Format, so any
-standard output, empty included, is in the Default Format, a Caller cannot parse it, and a
-Schema, which describes output only per value of `format`, describes none of it. That text
+standard output, empty included, is in the Default Format and a Caller cannot parse it; a
+Schema can describe the data it holds, but not its form. That text
 SHOULD hold the same data as the output under a value of `format` the Action offers: every
 field and every value the CLI would write for the same command line under that value appears
 in the text, since section 3.1 has `format` choose only how the output is serialised

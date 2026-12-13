@@ -2,20 +2,26 @@
 status: accepted
 ---
 
-# A Schema describes output per Format and per exit status
+# A Schema describes output per exit status
 
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains two optional fields:
-`statuses`, which says what some of the Action's exit statuses mean, and `output`, which
-lists the values of `format` the Action offers and, inside each, a Shape by exit status. A
-Shape is a JSON Schema, draft 2020-12, embedded whole.
+`statuses`, which says what some of the Action's exit statuses mean and, in each entry, can
+give a Shape of the data standard output holds on that exit status; and `formats`, which
+lists the values of `format` the Action offers, each with an optional `description`. A Shape
+is a JSON Schema, draft 2020-12, embedded whole.
 
-Shapes are given per value of `format`, as OpenAPI keys response content by media type. The
-two maps sit side by side on the Action rather than nesting the Format inside the status as
-OpenAPI does, because that makes plain the two things a reader asks first, which statuses
-the Action exits with and which values of `format` it offers, and gives those one list.
-Meanings of statuses are stated per Action, as OpenAPI states a description per response,
-not in one map at the root.
+A Shape is given per exit status, not per Format, because `format` chooses only the
+serialisation: every Format of an Action carries the same data, so one Shape describes it
+whichever Format is given. Under `json`, `yaml` and `toon` standard output holds one
+document whose value matches the Shape; under a value of the CLI's own the Shape describes
+the data that Format holds, and the `description` of its entry in `formats` says how the
+Format carries it; under the Default Format the Shape describes the data the text should
+hold, which has no form to check against it. The two maps sit side by side on the Action,
+because that makes plain the two things a reader asks first, which statuses the Action exits
+with and which values of `format` it offers, and gives each one list. Meanings of statuses
+are stated per Action, as OpenAPI states a description per response, not in one map at the
+root.
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
@@ -24,9 +30,9 @@ wants output with a different set of fields SHOULD offer another Flag for it, no
 Action or another Flag that chooses the fields, not a cut-down view under that Format
 (`RESERVED-FLAGS.md`, section 3.1). A Caller picks a Format for the parser it has, not for
 the data it wants, so the data should not depend on that choice; a different set of fields
-is a different request, which another Flag states. So the Shapes an Action gives are
-expected to describe the same data for every Format, though no conformance rule checks it
-(urcl-ezr).
+is a different request, which another Flag states. One Shape per exit status builds on that
+SHOULD: a CLI whose Formats carry different data on one exit status cannot be described
+exactly by a Schema (urcl-ezr).
 
 A Shape is JSON Schema whole because Callers, code generators and models already read it;
 MCP's `outputSchema` is one. Its `$ref` is JSON Schema's own, starting from the document
@@ -38,7 +44,7 @@ the value a fragment finds there is read as a JSON Schema. OpenAPI 3.1 relies on
 reading for `#/components/schemas/...`, by deferring to RFC 3986, section 5.1 for the base
 when no `$id` is given.
 
-`format` is implied: the field names of `output` name the Formats an Action offers, and a
+`format` is implied: the field names of `formats` name the Formats an Action offers, and a
 Schema that lists `format` among an Action's Flags does not conform. Listing `format` as an
 ordinary enum Flag, as first decided for the Reserved Flag, would state the Formats twice
 with nothing to keep them equal. OpenAPI likewise ignores a header parameter named `Accept`.
@@ -48,8 +54,8 @@ whose Resolved Format can hold named fields gives `retry-after`, a duration in t
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
 form and not as a normative rule. A refused `format` resolves to the Default Format, for
-which URCL defines no form (`RESERVED-FLAGS.md`, section 3.3), and which is no value of
-`format` and so has no field in `output`, so a Schema does not describe what it writes
+which URCL defines no form (`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not
+describe what a CLI writes on a refused `format`
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -60,18 +66,19 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 
 ## Considered options
 
+- **Shapes per value of `format`, as OpenAPI keys response content by media type.** This was
+  the first form of this decision: an `output` map keyed by the values of `format`, each
+  entry holding Shapes by exit status. Dropped once `format` was settled to choose only the
+  serialisation (`RESERVED-FLAGS.md`, section 3.1): every Format then carries the same data,
+  so the Shapes said the same thing once per value of `format`, with no conformance rule able
+  to check that they agreed, since whether two JSON Schemas are equivalent cannot be checked
+  in general. It also left the Default Format, which is no value of `format`, with no Shape
+  at all (urcl-ezr).
+- **The Format nested inside the status, as OpenAPI does.** Rejected: with one Shape per
+  exit status there is nothing per Format left to nest.
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
   lists its errors apart, and puts the format in a protocol trait on the service. Rejected:
-  a URCL Action can offer several Formats whose output differs in form, and a Caller
-  chooses the Format per command line. The cost of Shapes per value of `format` is that
-  `yaml` and `toon` carry the same value as `json`, and by the SHOULD above every Format of
-  an Action carries the same data, so the entries say the same thing once per value of
-  `format`. No conformance
-  rule checks that they agree, because whether two Shapes are equivalent cannot be checked in
-  general, and neither HTTP nor OpenAPI gives such a guarantee.
-- **The Format nested inside the status, as OpenAPI does.** Rejected for the reason above.
-  The cost of two maps is that a status is spoken of in two places, `statuses` and
-  `shapes`, with nothing tying them.
+  what an Action prints differs by exit status, as on a rate limit.
 - **A value of `format` that selects fields, such as `--format=summary`.** Rejected: the
   Format a Caller can parse would then decide which data it gets, and the Shapes of two
   Formats of one Action would describe different data. Another Flag selects the fields.
@@ -81,13 +88,13 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Callers, code generators and models already read. Its cost is the first consequence
   below.
 - **`format` as an ordinary enum Flag in the Schema.** Rejected because the Formats would be
-  stated twice, in `flags` and in `output`.
+  stated twice, in `flags` and in `formats`.
 - **A URCL-defined error document, such as RFC 9457 problem details.** Not added; the
   `retry-after` SHOULD covers the case at hand.
 - **An exit status for a partly carried out Action, after HTTP's 207.** Rejected for the
   reason above.
-- **A reference node for a status entry.** Rejected: a status entry holds one string, so a
-  reference would replace a string with a string.
+- **A reference node for a status entry.** Rejected: a status entry holds a description and
+  a Shape, and a Shape can already be shared through its own `$ref`.
 
 ## Consequences
 
@@ -138,3 +145,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   value of `format` that names each Format. The `SCHEMA.md` passages on empty standard
   output under `toon` were removed, leaving one clause that under `toon` it is the document
   of the empty object, per the TOON specification. No rule changed (urcl-ezr).
+- 2026-12-13: a Shape is given per exit status, not per Format. The `output` map and the
+  `shapes` of its entries were replaced by `formats`, a map keyed by the values of `format`
+  the Action offers, each value an object with an optional `description`, and by an
+  optional `shape` in each entry of `statuses`. The decision text above was rewritten in
+  place to this form, and its title and file name changed to match; the amendments above
+  that speak of `output` or of the Shapes under each value of `format` describe the first
+  form. A Shape now also describes the data of the Default Format, though not its form
+  (urcl-ezr).

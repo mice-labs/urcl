@@ -94,7 +94,7 @@ itself or exits with 1.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
 - How a Schema describes output and what standard output holds on a non-zero status are
-  settled by [ADR 0005](0005-a-schema-describes-output-per-format-and-per-exit-status.md),
+  settled by [ADR 0005](0005-a-schema-describes-output-per-exit-status.md),
   which also gives a partly completed Action no status of its own. Streams of values are
   left for later (urcl-dxf).
 
@@ -207,3 +207,10 @@ itself or exits with 1.
   refusal of such a command line so as to constrain none of the forms a CLI may accept. The
   decision text above and the `GLOSSARY.md` entries Default Format and Resolved Format are
   reworded to match. No rule and no requirement strength changed (urcl-ezr).
+- 2026-12-13: a Schema gives a Shape per exit status, not per value of `format`, and lists
+  the values of `format` an Action offers in `formats`, as
+  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The amendments above
+  that speak of a Shape for a value of `format`, or of `output` keyed by values of `format`,
+  describe the earlier form. For the Default Format a Schema now describes the data, though
+  still not the form; `RESERVED-FLAGS.md`, section 3.3 says so. No rule and no requirement
+  strength of this decision changed (urcl-ezr).
