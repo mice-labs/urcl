@@ -73,10 +73,10 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
   on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
   that chooses which fields are written (next point). Section 3.3 asks the same data of
-  standard output in the default.
+  standard output in the Default Format.
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
-  that, not a value of `format`. Such a Flag changes the data alike under every Format and
-  in standard output in the default.
+  that, not a value of `format`. Such a Flag changes the data alike under every Format,
+  the Default Format among them.
 
 ### 3.2 When `format` is refused
 
@@ -91,30 +91,18 @@ refuse with exit status 2 a `format` it does not accept, which is each of these:
 The Path is judged before `format` (Specification, section 4): where the Path names no
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
-A refused `format` resolves to the default (section 3.3), which is not a Format. The CLI
-MAY write to standard output, for example what went wrong and what to do next, or write
-nothing there; what it writes there SHOULD be in the default, as section 3.3 gives it, which
-is to say that it falls under that section's SHOULDs for the default. This holds for each of
-the four cases above alike (urcl-ezr). A Caller therefore cannot parse standard output of a
-refused `format` as any Format.
+A refused `format` resolves to the Default Format (section 3.3). The CLI MAY write to
+standard output, for example what went wrong and what to do next, or write nothing there;
+what it writes there SHOULD be in the Default Format. This holds for each of the four cases
+above alike (urcl-ezr).
 
 ### 3.3 Standard output
 
-The Resolved Format of a command line is the representation the CLI writes its standard
-output in:
+The Resolved Format of a command line is the Format the CLI writes its standard output in:
 
-- where `format` is given and the CLI accepts it, the Format given;
+- where `format` is given and the CLI accepts it, the Format its value names;
 - where `format` is not given, where `format` is refused (section 3.2), and where the
-  command line does not conform, the default. The default is not a Format, since a Format
-  is a value of `format`; what standard output in it should be is given below.
-
-Standard output is in the Resolved Format when it is, for a reserved value, what section
-3.1 defines that value to be; for a value of the CLI's own, what the CLI says that Format
-holds, which may make empty standard output its result, as an empty `csv` can be; and for
-the default, anything, since URCL defines no form for the default, so empty standard output
-is in it too and nothing in it can be checked. So a stream of several documents, such as
-JSON Lines or a multi-document YAML stream, is not in `json` or `yaml`, and neither is empty
-standard output.
+  command line does not conform, the Default Format, which is given below.
 
 The two rules below, like every rule of this section, reach every command line except one a
 CLI accepts without conforming (the last paragraph of this section):
@@ -122,44 +110,30 @@ CLI accepts without conforming (the last paragraph of this section):
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
 
+Whether empty standard output is in a Format is for that Format to say; it is not in `json`
+or `yaml`, where section 3.1 defines one text or one document.
+
 Where an Action has nothing to report on exit status 0, its standard output is still in the
 Resolved Format. Under a reserved value, which document it writes, such as null, the empty
 object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
 status 0 can describe it. URCL fixes none (urcl-ezr).
 
-TOON version 4.4 encodes an empty object at the root as an empty document, with no lines (its
-section 8), and gives an encoder no other way to write it: an encoder writes no blank line,
-comment line or trailing newline (its sections 5.1 and 12). TOON also decodes an empty
-document to the empty object (its section 5). On exit status 0 standard output is in the
-Resolved Format, so where that is `toon`, empty standard output is the TOON document of the
-empty object, whether or not a Shape is given. On any other exit status, empty standard
-output under `toon` alone does not say whether the CLI wrote no document or wrote the empty
-object.
-Where the CLI's Schema gives a Shape for that Action, `toon` and exit status, standard
-output holds exactly one document ([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard
-output there is the TOON document of the empty object, and it matches or fails the Shape as
-the empty object does. Where no Shape is given, a Caller cannot tell the two apart from the
-output, and a CLI that offers `toon` SHOULD say which it is. Its Schema can say only that it
-is the empty object, by a Shape for that exit status, since an exit status with no Shape
-says nothing about standard output beyond this section; that it is no document can be said
-only in its documentation. URCL gives the empty object no TOON spelling of its own
-(urcl-ezr).
-
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
-section 4). A Schema can describe what standard output holds for each Format and exit status
-([`SCHEMA.md`](SCHEMA.md), section 3.8).
+section 4). A Schema can describe what standard output holds for each value of `format` and
+exit status ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
-Where the Resolved Format is the default, standard output SHOULD be text meant for a person
-to read. URCL defines no form for it, so a Caller cannot parse it as any Format, and a
-Schema, which describes output only per Format, describes none of it. That text SHOULD hold
-the same data as the output under a Format the Action offers: every field and every value
-the CLI would write for the same command line under that Format appears in the text, since
-section 3.1 has `format` choose only how the output is serialised (urcl-ezr).
+The Default Format is no value of `format`: it has no name and cannot be asked for with
+`--format=`. Where the Resolved Format is the Default Format, standard output SHOULD be
+text meant for a person to read. URCL defines no form for the Default Format, so a Caller cannot parse it,
+and a Schema, which describes output only per value of `format`, describes none of it. That
+text SHOULD hold the same data as the output under a value of `format` the Action offers:
+every field and every value the CLI would write for the same command line under that value
+appears in the text, since section 3.1 has `format` choose only how the output is
+serialised (urcl-ezr).
 
 A command line that does not conform has no Parse, so no `format` can be found in it, and
-its Resolved Format is the default. Where a CLI refuses such a command line, what it writes
-to standard output therefore falls under the SHOULDs above for the default. Where a CLI
-accepts one under section 4, item 5 of the Specification, such as `--help`, its Resolved
-Format is the default all the same, but no rule of this section reaches it: not the two
-MUSTs on exit status 0 and the other exit statuses, and not the SHOULDs above for the
-default. Nothing else in this document binds what it writes to standard output either.
+its Resolved Format is the Default Format. Where a CLI refuses such a command line, what it
+writes to standard output therefore falls under the SHOULDs above for the Default Format.
+Where a CLI accepts one under section 4, item 5 of the Specification, such as `--help`, no
+rule of this section reaches it, and nothing else in this document binds what it writes to
+standard output either.

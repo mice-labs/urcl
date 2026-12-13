@@ -10,7 +10,7 @@ parse the result and generate code for it. So an Action node gains two optional 
 lists the Formats the Action offers and, inside each, a Shape by exit status. A Shape is a
 JSON Schema, draft 2020-12, embedded whole.
 
-Shapes are given per Format, as OpenAPI keys response content by media type. The two maps
+Shapes are given per value of `format`, as OpenAPI keys response content by media type. The two maps
 sit side by side on the Action rather than nesting the Format inside the status as OpenAPI
 does, because that makes plain the two things a reader asks first, which statuses the Action
 exits with and which Formats it offers, and gives the Formats one list. Meanings of statuses
@@ -38,7 +38,7 @@ the value a fragment finds there is read as a JSON Schema. OpenAPI 3.1 relies on
 reading for `#/components/schemas/...`, by deferring to RFC 3986, section 5.1 for the base
 when no `$id` is given.
 
-`format` is implied: the field names of `output` are the Formats an Action offers, and a
+`format` is implied: the field names of `output` name the Formats an Action offers, and a
 Schema that lists `format` among an Action's Flags does not conform. Listing `format` as an
 ordinary enum Flag, as first decided for the Reserved Flag, would state the Formats twice
 with nothing to keep them equal. OpenAPI likewise ignores a header parameter named `Accept`.
@@ -47,9 +47,9 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. A refused `format` resolves to the default, so what it
-writes is no document: it falls under the SHOULDs for the default in `RESERVED-FLAGS.md`,
-section 3.3, and a Schema does not describe it
+form and not as a normative rule. A refused `format` resolves to the Default Format, for
+which URCL defines no form (`RESERVED-FLAGS.md`, section 3.3), and which is no value of
+`format` and so has no field in `output`, so a Schema does not describe what it writes
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -97,7 +97,7 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Shapes it moves, since each keeps the base of the file it was written in.
 - A Caller without the Schema learns nothing from a status of 64 to 125.
 - Streams of values (urcl-dxf), Formats such as `csv` and `tsv` (urcl-7pr), a Schema naming
-  a Format as the Resolved Format where `format` is not given (urcl-fgr), and decoupling the
+  a value of `format` that applies where `format` is not given (urcl-fgr), and decoupling the
   Schema format from the Specification (urcl-ad1) are left for later.
 
 ## Amendments
@@ -126,7 +126,14 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   document undescribed rather than allowing none. A Shape still rules out empty standard
   output under `json` and `yaml` on the other exit statuses (urcl-ezr).
 - 2026-12-12: the decision no longer restates what a refused `format` should write; it
-  points to the SHOULDs for the default in `RESERVED-FLAGS.md`, section 3.3, where that is
+  points to the SHOULDs for the Default Format in `RESERVED-FLAGS.md`, section 3.3, where that is
   stated once, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
   rule changed (urcl-ezr).
+- 2026-12-13: the default became the Default Format, a Format with no name, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. It
+  is no value of `format`, so `output`, keyed by values of `format`, still has no field for
+  it and a Schema still describes none of it; `SCHEMA.md` now says `output` is keyed by the
+  value of `format` that names each Format. The `SCHEMA.md` passages on empty standard
+  output under `toon` were removed, leaving one clause that under `toon` it is the document
+  of the empty object, per the TOON specification. No rule changed (urcl-ezr).

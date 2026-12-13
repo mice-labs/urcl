@@ -122,7 +122,7 @@ appear on different branches of the tree.
 | `description` | a string |
 | `flags` | a map of Flag nodes, by Flag name |
 | `statuses` | a JSON object of status entries, by exit status key (section 3.6) |
-| `output` | a JSON object of format entries, by Format |
+| `output` | a JSON object of format entries, by the value of `format` that names the Format |
 
 `statuses` says what some exit statuses of the Action mean. Each of its fields is named by an
 exit status key, and its value is a status entry, a JSON object with one field:
@@ -135,16 +135,16 @@ A status left out of `statuses` is not described: `statuses` is not a complete l
 statuses the Action exits with. A conforming CLI never exits with 7 to 63 (Specification,
 section 4), so an entry under one of them describes nothing yet.
 
-`output` lists the Formats the Action offers. Each of its fields is named by a Format, a
-non-empty string compared with a token (section 3.6), and section 6 compares the value of the
-`format` Flag with that name. Its value is a format entry, a JSON object with these fields:
+`output` lists the Formats the Action offers. Each of its fields is named by the value of
+`format` that names a Format, a non-empty string compared with a token (section 3.6), and
+section 6 compares the value of the `format` Flag with that name. Its value is a format entry, a JSON object with these fields:
 
 | Field | Value |
 |---|---|
 | `description` | a string, what standard output holds in this Format |
 | `shapes` | a JSON object of Shapes (section 3.8), by exit status key (section 3.6) |
 
-The field names of `output` are the Formats the Action offers, and an Action node with no
+The field names of `output` name the Formats the Action offers, and an Action node with no
 `output` offers none. `format` is therefore implied: an Action node's `flags` never lists
 `format` (section 5), and section 6 checks `format` against `output` instead, so `format`
 cannot be marked required (urcl-ezr). This holds for `format` only, not for Reserved Flags in
@@ -159,8 +159,9 @@ give the same reference (urcl-ezr). No conformance rule checks that they agree, 
 whether two JSON Schemas agree cannot be checked in general.
 Nothing ties a Shape to the `retry-after` field of the Specification, section 4. There is
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
-nothing about standard output where the Resolved Format is the default
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3) or about a stream of values, and
+nothing about standard output where the Resolved Format is the Default Format
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), which is not a value of `format`
+and so has no field in `output`, or about a stream of values, and
 has nothing for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
 
 ### 3.5 A Flag node
@@ -267,10 +268,9 @@ document matches the Shape. On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLA
 section 3.3 already has standard output be in the Resolved Format, which under `json`,
 `yaml` and `toon` is exactly one document, so a Shape under 0 says only which document. On
 any other exit status, under `json` and `yaml` a Shape forbids empty standard output for its
-exit status and Format, where that section alone allows it; this is intended (urcl-ezr). On
-those statuses, under `toon` empty standard output is the TOON document of the empty object
-wherever a Shape is given (that section), so there the Shape decides whether it is allowed:
-it is allowed where the empty object matches the Shape.
+exit status and Format, where that section alone allows it; this is intended (urcl-ezr).
+Under `toon`, empty standard output is the document of the empty object, per the TOON
+specification.
 A Shape under 6 has the CLI print a document on every rate limit, and whether that document
 must hold `retry-after` is for the Shape to say, with `required`. An exit status with no key
 in `shapes`, and a format entry with no `shapes`, say nothing about standard output beyond
@@ -281,15 +281,13 @@ A Shape under 2 or 3 covers only the refusals that reach the Action and whose Re
 Format is a Format it offers, such as a missing required Flag or an Id that picks out no
 Member. Where the Path names no Resource by the Schema, where the Action is not one the
 Schema lists, or where `format` itself is refused, no Shape applies. A refused `format`
-resolves to the default, for which [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3
-gives what standard output should be, and a Schema describes none of it.
+resolves to the Default Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3),
+which no field of `output` names, so a Schema describes none of it.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
 carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
-the number it stands for, not as its spelling. Why empty standard output under `toon` is the
-empty object on exit status 0 and where a Shape is given, and ambiguous elsewhere, is given in
-[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3.
+the number it stands for, not as its spelling.
 
 For a Format of the CLI's own, such as `csv`, a Shape means what the CLI says it means; this
 document defines no reading of such a Format as a value.
