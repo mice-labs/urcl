@@ -20,9 +20,8 @@ permit a command line that would be refused without it, so URCL reserves no Flag
 `--dry-run`, whose meaning would be a reason to permit one.
 
 A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
-here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
-Flag selects the format (section 3.1), and that `format` is refused with exit status 2,
-with what the CLI may then write to standard output set out in section 3.2.
+here. Some rules bind a CLI whether or not it offers the Flag; the Flag's own section says
+which.
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -59,7 +58,8 @@ A CLI chooses, for each Action, which values of `format` it offers, possibly non
 not required.
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
-output by any other Flag, such as `--json` or `--output=json`.
+output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whether or
+not it offers `format`.
 
 Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 
@@ -79,7 +79,9 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 
 ### 3.2 When `format` is refused
 
-`format` is never ignored. A CLI MUST refuse each of these with exit status 2:
+`format` is never ignored. This binds every CLI, one that offers `format` on no Action
+included: a `format` the CLI does not accept is refused with exit status 2, never ignored.
+A CLI MUST refuse each of these with exit status 2:
 
 - a value the Action does not offer, which is every value on an Action that offers none;
 - `--format` with no value;
