@@ -201,8 +201,9 @@ itself or exits with 1.
   Format's definition are for a conforming command line, in place of a clause on which
   command lines its rules reach. Its last paragraph says that a command line that does not
   conform has no Parse; where the CLI refuses it, its Resolved Format is the Default Format
-  and the SHOULD that standard output in the Default Format be text meant for a person holds
-  for what the CLI writes, as before; where the CLI accepts it, such as `--help`, it is
-  outside that document, rather than having the Default Format as its Resolved Format. The
+  and the SHOULDs of section 3.3 for the Default Format hold for what the CLI writes, as
+  before; where the CLI accepts it, such as `--help`, it is outside that document, rather
+  than having the Default Format as its Resolved Format, since that document binds only the
+  refusal of such a command line so as to constrain none of the forms a CLI may accept. The
   decision text above and the `GLOSSARY.md` entries Default Format and Resolved Format are
   reworded to match. No rule and no requirement strength changed (urcl-ezr).

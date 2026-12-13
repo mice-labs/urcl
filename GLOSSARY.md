@@ -87,8 +87,9 @@ one, such as `json`; the Default Format is the one with no name.
 _Avoid_: media type, content type, encoding
 
 **Default Format**:
-The Format of standard output where a command line has a Resolved Format and no value of
-`format` selects it. It is described in `RESERVED-FLAGS.md`, section 3.3.
+The Format with no name. Where a command line has a Resolved Format and no accepted value of
+`format` names it, that Resolved Format is the Default Format. It is described in
+`RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: the default, human format, text format, plain output
 
 **Resolved Format**:

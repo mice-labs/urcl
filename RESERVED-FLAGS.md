@@ -133,8 +133,8 @@ in the text, since section 3.1 has `format` choose only how the output is serial
 (urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, its Resolved Format is the Default Format, and the SHOULD above that
-standard output in the Default Format be text meant for a person holds for what the CLI
-writes there. Where the CLI accepts it (Specification, section 4, item 5), such as
-`--help`, it is outside this document, since without a Parse it has no Flags for this
-document to bind.
+the CLI refuses it, its Resolved Format is the Default Format, and the SHOULDs above for the
+Default Format hold for what the CLI writes there. Where the CLI accepts it (Specification,
+section 4, item 5), such as `--help`, it is outside this document. This document binds only
+the refusal of such a command line, so that it constrains none of the forms the
+Specification lets a CLI accept.
