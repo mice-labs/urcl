@@ -26,21 +26,26 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. A refused `format` resolves to the Default Format. So does a
-command line that does not conform where the CLI refuses it, since it has no Parse in which
-to find `format`; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
-How a command line resolves, and what the Default Format is, are stated once, in
-`RESERVED-FLAGS.md`, section 3.3; what either refusal writes SHOULD be in the Default
-Format. URCL defines no form for the Default Format, so a Caller cannot parse that output
-(urcl-ezr).
+how to recover, and need not. A refused `format` resolves to the Action's Default Format,
+and what the CLI writes there SHOULD be in it. A command line that does not conform, where
+the CLI refuses it, resolves to `text`, since it has no Parse in which to find `format` or
+an Action; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`. How a
+command line resolves, and what the Default Format is, are stated once, in
+`RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+
+`text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
+URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
+other value. The Default Format of an Action, the Format of its standard output where
+`format` is not given, is `text` unless the CLI gives the Action another, such as `json` for
+an Action meant for programs; it is `text` where no Action is found. So a Caller that needs
+a particular Format gives `format` (urcl-ezr).
 
 `format` chooses only how the output is serialised, not what it holds. The SHOULDs that
-follow rest on that convention, and so do the SHOULDs for the Default Format in
-`RESERVED-FLAGS.md`, section 3.3. Under every Format a CLI offers for an Action, it SHOULD
-write the same fields and values; where a Format cannot hold an Action's data, the CLI
-SHOULD offer a different Action, or another Flag that chooses the fields, rather than a
-cut-down view under that Format. Such a Flag changes the data alike under every Format, the
-Default Format among them (urcl-ezr).
+follow rest on that convention. Under every Format a CLI offers for an Action, `text`
+included, it SHOULD write the same fields and values; where a Format cannot hold an Action's
+data, the CLI SHOULD offer a different Action, or another Flag that chooses the fields,
+rather than a cut-down view under that Format. Such a Flag changes the data alike under every
+Format (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -90,7 +95,8 @@ itself or exits with 1.
   Go's cobra and Node's commander exit 1 unless the author changes them, so an author has to
   tell refused from failed throughout the CLI.
 - A CLI's own value of `format` may collide with a value a later version reserves; the
-  version bump is where that is handled.
+  version bump is where that is handled. `text` is such a value, reserved in the draft: a
+  CLI that offers a `text` of its own with another meaning does not conform.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
 - How a Schema describes output and what standard output holds on a non-zero status are
@@ -214,3 +220,16 @@ itself or exits with 1.
   describe the earlier form. For the Default Format a Schema now describes the data, though
   still not the form; `RESERVED-FLAGS.md`, section 3.3 says so. No rule and no requirement
   strength of this decision changed (urcl-ezr).
+- 2026-12-13: `text` is reserved as a fourth value of `format`, text meant for a person to
+  read, with no form URCL defines, offered per Action like any other value; `--format=text`
+  on an Action that does not offer it is refused like any value it does not offer. The
+  Default Format is per Action: `text`, unless the CLI gives the Action another, which it MAY,
+  and `text` where no Action is found, as on the refusal of a command line that does not
+  conform. A refused `format` resolves to the Action's Default Format. Every sentence saying
+  the Default Format has no name or cannot be asked for went, and the SHOULDs that standard
+  output in the Default Format be text for a person holding the same data folded into the
+  definition of `text` and the same-data SHOULD of `RESERVED-FLAGS.md`, section 3.1, which
+  now names `text`. A Schema states an Action's Default Format as the `default` of its
+  `format` Flag, as [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records.
+  The amendments above that speak of the Default Format as the Format with no name describe
+  the earlier form (urcl-ezr).

@@ -82,15 +82,14 @@ offer it.
 _Avoid_: standard flag, standardized flag, common flag, global flag, header
 
 **Format**:
-A representation of what a CLI writes to standard output. A value of the `format` Flag names
-one, such as `json`; the Default Format is the one with no name.
+A value of the `format` Flag, naming a representation of what a CLI writes to standard
+output, such as `json` or `text`.
 _Avoid_: media type, content type, encoding
 
 **Default Format**:
-The Format with no name. Where a command line has a Resolved Format and no accepted value of
-`format` names it, that Resolved Format is the Default Format. It is described in
-`RESERVED-FLAGS.md`, section 3.3.
-_Avoid_: the default, human format, text format, plain output
+The Format of an Action's standard output where `format` is not given. Which Format it is,
+is set out in `RESERVED-FLAGS.md`, section 3.3.
+_Avoid_: the default, plain output
 
 **Resolved Format**:
 The Format a CLI writes standard output in for one command line that has one. Which command
