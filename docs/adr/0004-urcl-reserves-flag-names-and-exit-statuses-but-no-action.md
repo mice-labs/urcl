@@ -28,9 +28,11 @@ Resource, a refusal either way, so no Resource is changed. A CLI may write stand
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
 how to recover, and need not. A refused `format` resolves to the default, the Resolved
 Format where `format` is not given, where it is refused and where the command line does not
-conform: text meant for a person, a SHOULD. A Caller cannot parse that output as any Format.
-A command line that does not conform has no Parse in which to find `format`, so its refusal
-falls under the same SHOULD (urcl-ezr).
+conform. What standard output in the default should be is stated once, in
+`RESERVED-FLAGS.md`, section 3.3, and what a refused `format` writes SHOULD be in the
+default. A Caller cannot parse that output as any Format. A command line that does not
+conform has no Parse in which to find `format`, so its refusal falls under the same SHOULD
+(urcl-ezr).
 
 The convention behind this is that text for a person is the place of the default, the
 Resolved Format wherever no Format is given and accepted, and that `format` chooses only how

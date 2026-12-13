@@ -93,9 +93,9 @@ Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a ref
 
 A refused `format` resolves to the default (section 3.3), which is not a Format. The CLI
 MAY write to standard output, for example what went wrong and what to do next, or write
-nothing there; what it writes there SHOULD be text meant for a person to read (section
-3.3). This holds for each of the four cases above alike (urcl-ezr). A Caller therefore
-cannot parse standard output of a refused `format` as any Format.
+nothing there; what it writes there SHOULD be in the default, as section 3.3 gives it. This
+holds for each of the four cases above alike (urcl-ezr). A Caller therefore cannot parse
+standard output of a refused `format` as any Format.
 
 ### 3.3 Standard output
 
@@ -105,8 +105,7 @@ output in:
 - where `format` is given and the CLI accepts it, the Format given;
 - where `format` is not given, where `format` is refused (section 3.2), and where the
   command line does not conform, the default. The default is not a Format, since a Format
-  is a value of `format`; standard output in it SHOULD be text meant for a person to read
-  (below).
+  is a value of `format`; what standard output in it should be is given below.
 
 Standard output is in the Resolved Format when it is, for a reserved value, what section
 3.1 defines that value to be; for a value of the CLI's own, what the CLI says that Format
@@ -158,9 +157,8 @@ section 3.1 has `format` choose only how the output is serialised (urcl-ezr).
 
 A command line that does not conform has no Parse, so no `format` can be found in it, and
 its Resolved Format is the default. Where a CLI refuses such a command line, what it writes
-to standard output SHOULD therefore be text meant for a person to read. Where a CLI accepts
-one under section 4, item 5 of the Specification, such as `--help`, its Resolved Format is
-the default all the same, but no rule of this section reaches it: not the two MUSTs on exit
-status 0 and the other exit statuses, not the SHOULD that standard output in the default be
-text meant for a person, and not the SHOULD that that text hold the same data as under a
-Format. Nothing else in this document binds what it writes to standard output either.
+to standard output therefore falls under the SHOULDs above for the default. Where a CLI
+accepts one under section 4, item 5 of the Specification, such as `--help`, its Resolved
+Format is the default all the same, but no rule of this section reaches it: not the two
+MUSTs on exit status 0 and the other exit statuses, and not the SHOULDs above for the
+default. Nothing else in this document binds what it writes to standard output either.

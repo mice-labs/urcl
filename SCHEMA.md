@@ -281,8 +281,9 @@ A Shape under 2 or 3 covers only the refusals that reach the Action and whose Re
 Format is a Format it offers, such as a missing required Flag or an Id that picks out no
 Member. Where the Path names no Resource by the Schema, where the Action is not one the
 Schema lists, or where `format` itself is refused, no Shape applies; a refused `format`
-resolves to the default, so standard output there SHOULD be text meant for a person
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), and a Schema describes none of it.
+resolves to the default ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), so what
+standard output there should be is what that document's section 3.3 gives for the default,
+and a Schema describes none of it.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
