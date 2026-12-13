@@ -72,11 +72,11 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   the same value that `json` would (above); the SHOULD adds the Formats of the CLI's own.
   Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
   on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
-  that chooses which fields are written (next point). Section 3.3 asks the same data of the
-  text written where the Resolved Format is the default.
+  that chooses which fields are written (next point). Section 3.3 asks the same data of
+  standard output in the default.
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
   that, not a value of `format`. Such a Flag changes the data alike under every Format and
-  in the text written where the Resolved Format is the default.
+  in standard output in the default.
 
 ### 3.2 When `format` is refused
 

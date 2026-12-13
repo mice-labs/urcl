@@ -26,22 +26,19 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. A refused `format` resolves to the default, the Resolved
-Format where `format` is not given, where it is refused and where the command line does not
-conform. What standard output in the default should be is stated once, in
-`RESERVED-FLAGS.md`, section 3.3, and what a refused `format` writes SHOULD be in the
-default. A Caller cannot parse that output as any Format. A command line that does not
-conform has no Parse in which to find `format`, so its refusal falls under the same SHOULD
-(urcl-ezr).
+how to recover, and need not. A refused `format` resolves to the default, which is not a
+Format, and so does a command line that does not conform, since it has no Parse in which to
+find `format`. How a command line resolves, and what standard output in the default should
+be, are stated once, in `RESERVED-FLAGS.md`, section 3.3; what either refusal writes SHOULD
+be in the default. A Caller cannot parse that output as any Format (urcl-ezr).
 
-The convention behind this is that text for a person is the place of the default, the
-Resolved Format wherever no Format is given and accepted, and that `format` chooses only how
-the output is serialised. So that text SHOULD hold the same data as the output under a
-Format: every field and every value. Under every Format a CLI offers for an Action, it SHOULD
-write the same fields and values too; where a Format cannot hold an Action's data, the CLI
-SHOULD offer a different Action, or another Flag that chooses the fields, rather than a
-cut-down view under that Format. Such a Flag changes the data alike under every Format and
-in the text (urcl-ezr).
+The convention behind this is that `format` chooses only how the output is serialised, not
+what it holds; what standard output in the default should be rests on it too, and is given
+in `RESERVED-FLAGS.md`, section 3.3. Under every Format a CLI offers for an Action, it SHOULD
+write the same fields and values; where a Format cannot hold an Action's data, the CLI SHOULD
+offer a different Action, or another Flag that chooses the fields, rather than a cut-down
+view under that Format. Such a Flag changes the data alike under every Format and in
+standard output in the default (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
