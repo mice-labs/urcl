@@ -140,8 +140,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   rule changed (urcl-ezr).
 - 2026-12-13: the default became the Default Format, a Format with no name, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. It
-  is no value of `format`, so `output`, keyed by values of `format`, still has no field for
-  it and a Schema still describes none of it; `SCHEMA.md` now says `output` is keyed by the
+  is no value of `format`, so `output`, keyed by values of `format`, still had no field for
+  it and a Schema then described none of it; `SCHEMA.md` then said `output` is keyed by the
   value of `format` that names each Format. The `SCHEMA.md` passages on empty standard
   output under `toon` were removed, leaving one clause that under `toon` it is the document
   of the empty object, per the TOON specification. No rule changed (urcl-ezr).

@@ -126,11 +126,10 @@ The Default Format is no value of `format`: it has no name and cannot be asked f
 `--format=`. Where the Resolved Format is the Default Format, standard output SHOULD be
 text meant for a person to read. URCL defines no form for the Default Format, so any
 standard output, empty included, is in the Default Format and a Caller cannot parse it; a
-Schema can describe the data it holds, but not its form. That text
-SHOULD hold the same data as the output under a value of `format` the Action offers: every
-field and every value the CLI would write for the same command line under that value appears
-in the text, since section 3.1 has `format` choose only how the output is serialised
-(urcl-ezr).
+Schema can describe the data such output holds, but not its form. That text SHOULD hold the
+same data as the output under a value of `format` the Action offers: every field and every
+value the CLI would write for the same command line under that value appears in the text,
+since section 3.1 has `format` choose only how the output is serialised (urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
 the CLI refuses it, its Resolved Format is the Default Format, and the SHOULDs above for the

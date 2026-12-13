@@ -28,9 +28,9 @@ status a CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 and the meaning of an exit status (section 3.4), and the Shape of the data standard output
-holds on one exit status (section 3.8). It says nothing about standard input or standard error. A Schema does
-not say what an Action does: no Action is marked as leaving Resources unchanged, and none is
-built in, `help` and `version` included.
+holds on one exit status (section 3.8). It says nothing about standard input or standard
+error. A Schema does not say what an Action does: no Action is marked as leaving Resources
+unchanged, and none is built in, `help` and `version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -274,9 +274,10 @@ depends on the Resolved Format:
 - Under a value of the CLI's own, such as `csv`, the Shape describes the data that Format
   holds, and how the Format carries it is for the CLI to say, in the `description` of its
   format entry (section 3.4). This document defines no reading of such a Format as a value.
-- Under the Default Format, the Shape describes the data the text SHOULD hold
-  ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3). That text has no defined form, so
-  nothing in it can be checked against the Shape.
+- Under the Default Format, where `format` is not given (a refused `format` is below), the
+  Shape describes the data the text SHOULD hold ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md),
+  section 3.3). That text has no defined form, so nothing in it can be checked against the
+  Shape.
 
 A Shape for 6 has the CLI print a document on every rate limit under a reserved value, and
 whether that document must hold `retry-after` is for the Shape to say, with `required`. An
@@ -426,8 +427,9 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
    Flag name is not in the Parse.
 
-The Schema describes everything it lists and nothing else: a Collection, an Action, a Flag or
-a Format the Schema does not list is not described, whatever the CLI itself accepts.
+The Schema describes everything it lists and nothing else: a Collection, an Action, a Flag
+or a value of `format` the Schema does not list is not described, whatever the CLI itself
+accepts.
 
 Step 2 is also what the Schema says each Segment of a described command line is: a
 Collection, or an Id with its Label, and never both. A `description`, wherever it is, and
@@ -508,7 +510,9 @@ these describe the same command lines.
           },
           "formats": {
             "json": {},
-            "csv": { "description": "One row per message: id, from, subject." }
+            "csv": {
+              "description": "Rows of id, from, subject; on exit status 6, a retry-after row."
+            }
           }
         }
       },

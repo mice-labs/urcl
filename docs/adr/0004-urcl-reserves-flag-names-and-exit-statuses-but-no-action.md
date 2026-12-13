@@ -183,7 +183,7 @@ itself or exits with 1.
   was widened to any representation of what a CLI writes to standard output, a value of
   `format` naming one and the Default Format being the one with no name. It is still no
   value of `format`, so it cannot be asked for with `--format=`, and a Schema, whose
-  `output` is keyed by values of `format`, still describes none of it. Every sentence saying
+  `output` was keyed by values of `format`, then described none of it. Every sentence saying
   the default is not a Format went; where one was needed, it now says that URCL defines no
   form for the Default Format, so any standard output, empty included, is in it and a
   Caller cannot parse it. The paragraph of `RESERVED-FLAGS.md`, section 3.3 that defined
