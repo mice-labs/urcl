@@ -46,8 +46,9 @@ that can hold named fields gives `retry-after`, a duration in the form RFC 3339,
 gives, which JSON Schema's `duration` format also cites (`SPEC.md`, section 4). That appendix
 calls itself informational, so URCL names it as the source of the form and not as a
 normative rule. What a refused `format` writes is unconstrained
-([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
-details are opt-in.
+([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). Neither
+OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem details are
+opt-in.
 
 An Action carried out only in part gets no exit status of its own; it exits with 1 or with
 one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV defines

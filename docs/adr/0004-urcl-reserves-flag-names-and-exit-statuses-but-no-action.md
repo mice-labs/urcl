@@ -110,11 +110,12 @@ itself or exits with 1.
   URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
   first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
 - 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
-  refused `format` write it in the format asked for, as a SHOULD, wherever that value named a
-  format the CLI knew. It is dropped, and standard output on a refused `format` is again
-  wholly unconstrained: where `format` was refused, the CLI does not know what format to
-  write in. A Caller can parse what a refusal writes only where `format` was accepted, as on
-  exit statuses 3 to 6 (urcl-ezr).
+  refused `format` write it in the format asked for, as a SHOULD, wherever that format was
+  defined: `format` given once, with a reserved value or a value of the CLI's own that the
+  CLI gives a format on some Action, whether or not the Action offers it. It is dropped, and
+  standard output on a refused `format` is again wholly unconstrained: where `format` was
+  refused, the CLI does not know what format to write in. A Caller can parse what a refusal
+  writes only where `format` was accepted (urcl-ezr).
 - 2026-12-12: the SHOULD that output on exit status 6 hold `retry-after` moved from
   `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
   section 4, unchanged, since it is about that exit status rather than about `format`

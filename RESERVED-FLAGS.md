@@ -86,9 +86,8 @@ The Path is judged before `format` (Specification, section 4): where the Path na
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
 Where `format` is refused, a CLI MAY write to standard output, for example what went wrong
-and what to do next, and URCL does not define or constrain what it writes there: a refused
-`format` leaves the CLI with no format to write in (urcl-ezr). A Caller therefore cannot
-parse standard output of a refused `format` as any Format.
+and what to do next, and URCL does not define or constrain what it writes there (urcl-ezr).
+A Caller therefore cannot parse standard output of a refused `format` as any Format.
 
 ### 3.3 Standard output
 
@@ -115,8 +114,8 @@ object, by a Shape for that exit status, since an exit status with no Shape says
 about standard output; that it is no document can be said only in its documentation. URCL
 gives the empty object no TOON spelling of its own (urcl-ezr).
 
-What standard output should hold on exit status 6 is set out with that exit status
-(Specification, section 4). A Schema can describe what standard output holds for each Format and exit status
+The rule for standard output on exit status 6 is stated with that exit status (Specification,
+section 4). A Schema can describe what standard output holds for each Format and exit status
 ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
@@ -124,5 +123,5 @@ form for it.
 
 A command line that does not conform has no Parse, so no `format` can be found in it. Where a
 CLI refuses such a command line, there is no format asked for, and URCL does not define or
-constrain standard output. One it accepts under section 4, item 5 of the Specification is outside this
-document.
+constrain standard output. One it accepts under section 4, item 5 of the Specification is
+outside this document.
