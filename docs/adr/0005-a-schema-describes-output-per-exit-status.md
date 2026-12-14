@@ -63,9 +63,10 @@ is not given, standard output is in the Default Format, one Format for the whole
 `text`, on every Action (`RESERVED-FLAGS.md`, section 3.3), so the `format` node has no
 `default`, and its `required` is `true` exactly where the Default Format is not among its
 `values`, which makes `format` not given there a command line the Schema does not describe
-too (`SCHEMA.md`, sections 3.5 and 5). The order of `values` carries no meaning. A `default` is allowed only on a Flag with a `type`, is a value that
-`type` matches, and is not given with `required: true`, where it would never apply. It takes
-no part in which command lines a Schema describes.
+too (`SCHEMA.md`, sections 3.5 and 5). The order of `values` carries no meaning. A
+`default` is allowed only on a Flag with a `type`, is a value that `type` matches, and is
+not given with `required: true`, where it would never apply. It takes no part in which
+command lines a Schema describes.
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form

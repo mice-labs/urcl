@@ -137,9 +137,9 @@ JSON object with these fields:
 The entry under `default` describes every exit status the Action does not list, 0 included,
 as OpenAPI's `default` response covers every response not declared. An Action that has
 `statuses` SHOULD list 0, so that `default` describes its refusals and failures (urcl-ezr).
-This key is unrelated to the `default` field of a Flag node. Where `statuses` has no
-`default`, a status left out of it is not described: `statuses` is not a complete list of
-the statuses the Action exits with. A conforming CLI never exits with 7 to 63
+This key is unrelated to the `default` field of a Flag node and to the Default Format. Where
+`statuses` has no `default`, a status left out of it is not described: `statuses` is not a
+complete list of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
 (Specification, section 4), so an entry under one of them describes nothing yet.
 
 The values of `format` the Action offers are given by the `format` Flag in its `flags`
@@ -172,7 +172,8 @@ A Flag node has `default` only where it has a `type` and its `required` is not `
 the node's `type` matches, as a value with the octets of its UTF-8 encoding would be: one of
 the `values` of an `enum`, and for `int32` or `int64` an integer spelled as section 3.6
 states, written as a JSON string, such as `"50"`. Where a Flag node has no `default`, the
-Schema does not say what the CLI acts on where the Flag is not given.
+Schema does not say what the CLI acts on where the Flag is not given, except for `format`,
+whose node never has one: without `format`, standard output is in the Default Format (below).
 
 A Schema states no rule that involves two Flags, such as "exactly one of these".
 
@@ -451,9 +452,9 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
    given in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2 fails here: a value not
    among the `values` of `format`; `--format` with no value; `--format=`, since no value of
    `format` is empty (section 5); `format` given more than once, since `format` is not
-   `repeatable`; and any `format` on an Action whose `flags` does not list it. A CLI that refuses by a
-   Schema therefore exits with 2 here, as that section requires of every refusal of
-   `format`.
+   `repeatable`; and any `format` on an Action whose `flags` does not list it. A CLI that
+   refuses by a Schema therefore exits with 2 here, as that section requires of every
+   refusal of `format`.
 5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
    Flag name is not in the Parse. This is where `format` not given on an Action that does
    not offer the Default Format fails, since its node is then `required` (section 5).
@@ -577,16 +578,16 @@ Schemas that differ only in these describe the same command lines.
 }
 ```
 
-The Action `list` offers the values `text`, `json` and `csv` of `format`, and writes the
+The Action `list` offers the values `text`, `json` and `csv` of `format`, and writes in the
 Default Format, `text`, where `format` is not given; the `description` of its `format` says
 how `csv` carries the data. `show` offers `yaml` and `json`, not `text`, so its `format` is
-`required` and has no `default`. For exit status 0, both give the Shape kept under `definitions` as
-`message-summary`, `list` once for each message. On exit status 6, the data `list` writes is
-an object with `retry-after`, as the Specification, section 4 advises; under `json` it is
-that object. Every other exit status of `list` falls under its `default` entry, which gives
-no Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string.
-`outbox alice message create` lists no `format`, so it offers no value of `format` and
-writes the Default Format.
+`required`; like every `format` Flag node, it has no `default`. For exit status 0, both give
+the Shape kept under `definitions` as `message-summary`, `list` once for each message. On
+exit status 6, the data `list` writes is an object with `retry-after`, as the
+Specification, section 4 advises; under `json` it is that object. Every other exit status of
+`list` falls under its `default` entry, which gives no Shape. Where `limit` is not given,
+`list` acts on `50`, written as a JSON string. `outbox alice message create` lists no
+`format`, so it offers no value of `format` and writes in the Default Format.
 
 Described:
 

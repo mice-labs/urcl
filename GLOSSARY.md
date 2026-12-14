@@ -87,8 +87,8 @@ output, such as `json` or `text`.
 _Avoid_: media type, content type, encoding
 
 **Default Format**:
-The Format of standard output where `format` is not given, the same for every Action. Which
-Format it is, is set out in `RESERVED-FLAGS.md`, section 3.3.
+The Format of standard output where `format` is not given, the same for every Action, which
+is `text`, as `RESERVED-FLAGS.md`, section 3.3 states.
 _Avoid_: the default, plain output
 
 **Resolved Format**:

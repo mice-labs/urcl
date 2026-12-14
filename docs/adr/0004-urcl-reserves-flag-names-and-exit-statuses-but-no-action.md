@@ -48,9 +48,9 @@ cannot know a Format of the CLI's own. The exit status is unchanged, never 2 on 
 URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
 other value, and SHOULD offer it on every Action; an Action with no text output MAY offer
 values of `format` without `text`, and `format` is then required there. Where `format` is
-not given, standard output is in the Default Format, one Format for the whole of URCL, which
-is `text`, on every Action and where no Action is found; on an Action that does not offer
-it, the command line is refused with exit status 2. Not giving `format` is the same as
+not given on an Action, standard output is in the Default Format, one Format for the whole
+of URCL and every Action, which is `text`; on an Action that does not offer it, the command
+line is refused with exit status 2. Where no Action is found, it is `text` (above). Not giving `format` is the same as
 asking for the Default Format, though no value of `format` names it. With one rule for every
 Action, a Caller needs no Schema to know what Format it gets without `format`, and the
 Default Format is stated once, in `RESERVED-FLAGS.md`, section 3.3, so a later version of

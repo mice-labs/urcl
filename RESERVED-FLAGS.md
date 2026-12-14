@@ -60,9 +60,9 @@ says what the format is.
 A CLI chooses, for each Action, which values of `format` it offers, possibly none. It SHOULD
 offer `text` on every Action. An Action MAY offer values of `format` without `text` where it
 has no text output; as it then does not offer the Default Format (section 3.3), `format` is
-required on that Action (section 3.2). Neither `json`
-nor `text` is required of a CLI. `--format=text` on an Action that does not offer `text` is
-refused like any other value the Action does not offer (section 3.2).
+required on that Action (section 3.2). Neither `json` nor `text` is required of a CLI.
+`--format=text` on an Action that does not offer `text` is refused like any other value the
+Action does not offer (section 3.2).
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
 output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whether or
@@ -88,7 +88,8 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 ### 3.2 When `format` is refused
 
 `format` is never ignored. Every CLI, including one that offers `format` on no Action, MUST
-refuse with exit status 2 each of these, a `format` it does not accept:
+refuse with exit status 2 each of these, a `format` it does not accept or no `format` where
+the Action requires one:
 
 - a value the Action does not offer, which is every value on an Action that offers none;
 - `--format` with no value;
@@ -144,9 +145,9 @@ section 4). A Schema can list the values of `format` an Action offers and descri
 standard output holds on each exit status ([`SCHEMA.md`](SCHEMA.md), sections 3.4, 3.5 and
 3.8).
 
-Without `format`, a Caller gets standard output in the Default Format, `text`, or, on an
-Action that does not offer it, a refusal with exit status 2 (section 3.2), whichever Action
-it reaches (urcl-ezr).
+Without `format`, a Caller gets standard output in the Default Format or, on an Action that
+does not offer it, a refusal with exit status 2 (section 3.2), whichever Action it reaches
+(urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
 the CLI refuses it, its Resolved Format is `text`. Where the CLI accepts it (Specification,
