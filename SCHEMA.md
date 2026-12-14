@@ -8,8 +8,8 @@ A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPE
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
 knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments of
 a Path are Collections and which are Ids, and, for each Action, which values of `format` it
-offers, what some of its exit statuses mean and what data standard output holds on them. A
-Schema can be used by a CLI, a CLI gateway included, to refuse command lines it does not
+offers, what its exit statuses mean and what data standard output holds on them. A Schema
+can be used by a CLI, a CLI gateway included, to refuse command lines it does not
 describe, to document a CLI, and to generate code that builds or checks its command lines. A
 Schema takes no part in finding the Parse (Specification, section 3.2).
 
@@ -21,10 +21,12 @@ This document defines three things:
   Collections and which Ids (section 6).
 
 It binds no program. A Schema is not bound either: it conforms or it does not, for a given
-state of the documents its references identify (section 5). Who writes a Schema, how a
-program obtains one, and when a program reads or checks one are outside this document. Any
-CLI may refuse a command line, so refusing by a Schema needs no rule of its own; the exit
-status a CLI refuses with is set by the Specification (section 4).
+state of the documents its references identify (section 5). Where this document says a
+Schema SHOULD do something, that is advice to its author, not a rule of section 5: a Schema
+that does not follow it still conforms. Who writes a Schema, how a program obtains one, and
+when a program reads or checks one are outside this document. Any CLI may refuse a command
+line, so refusing by a Schema needs no rule of its own; the exit status a CLI refuses with is
+set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 and its Default Format (section 3.5), the meaning of an exit status (section 3.4), and the
@@ -124,9 +126,9 @@ appear on different branches of the tree.
 | `flags` | a map of Flag nodes, by Flag name |
 | `statuses` | a JSON object of status entries, by exit status key (section 3.6) or `default` |
 
-`statuses` says what some exit statuses of the Action mean. Each of its fields is named by an
-exit status key or by `default`, and its value is a status entry, a JSON object with these
-fields:
+`statuses` says what some or, with `default`, all exit statuses of the Action mean. Each of
+its fields is named by an exit status key or by `default`, and its value is a status entry, a
+JSON object with these fields:
 
 | Field | Value | |
 |---|---|---|
@@ -275,11 +277,11 @@ JSON Schema says, because a Shape is a JSON Schema whole.
 A Shape conforms when it is a valid JSON Schema 2020-12, every `$ref` in it resolves to a
 value that is a JSON Schema, and its `$schema`, where it has one, is as stated above.
 
-A Shape describes the data standard output carries, for a command line that reaches this
-Action, on the exit status of its status entry, or under `default` on each exit status the
-Action does not list, whichever Format is given. What that says
-depends on the Resolved Format, whether `format` names it or it is the Action's Default
-Format:
+A Shape describes the data standard output carries on the exit status of its status entry,
+or under `default` on each exit status the Action does not list, whichever Format is given.
+It covers a command line that reaches this Action and, where the Schema describes them on
+this Action, the refusals given before an Action is found (below). What it says depends on
+the Resolved Format:
 
 - Under `json`, `yaml` or `toon`, standard output on that exit status holds exactly one
   document, and that document matches the Shape. On exit status 0, [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has
@@ -305,18 +307,20 @@ no status entry covers, says nothing about standard output beyond
 holds one document on exit status 0 and may be empty on any other.
 
 A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required Flag
-or an Id that picks out no Member. A CLI can also refuse before it finds an Action: with 3
-where the Path names no Resource, and with 2 where the Resource takes no such Action
-(Specification, section 4). The Schema has no node for these refusals. Where it describes
-them, it does so on its Actions, under that exit status or under `default`, as OpenAPI
-describes shared errors on every operation, and a Shape there covers them too. Describing them
-is optional; where a Caller needs them described, the Schema SHOULD give the same Shape on
-every Action that describes that exit status, since a CLI that has found no Action cannot
-choose one Action's Shape over another's (urcl-ezr).
+or an Id that picks out no Member. A CLI can also refuse a conforming command line before it
+finds an Action: with 3 where the Path names no Resource, and with 2 where the Resource takes
+no such Action (Specification, section 4). The refusal of a command line that does not
+conform is not among them, and no Shape covers it. The Schema has no node for these
+refusals. Where it describes them, it does so on its Actions, under that exit status or under
+`default`, as OpenAPI describes shared errors on every operation, and a Shape there covers
+them too. Describing them is optional; where a Caller needs them described, the Schema SHOULD
+give the same Shape on every Action that describes that exit status, since a CLI that has
+found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
-Where `format` itself is refused, no Shape applies. A refused `format` resolves to the
-Action's Default Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), and the
-Action's Shapes do not describe what the CLI writes there.
+Where `format` itself is refused, which happens only once an Action is found, no Shape
+applies. The refused `format` resolves to that Action's Default Format
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), and the Action's Shapes do not
+describe what the CLI writes there.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would

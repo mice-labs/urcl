@@ -6,7 +6,7 @@ status: accepted
 
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains one optional field,
-`statuses`, which says what some of the Action's exit statuses mean and, in each entry, can
+`statuses`, which says what the Action's exit statuses mean and, in each entry, can
 give a Shape of the data standard output holds on that exit status. A Shape is a JSON
 Schema, draft 2020-12, embedded whole. Which values of `format` the Action offers, and its
 Default Format, the Schema says by listing `format` in the Action's `flags` as an ordinary
@@ -30,7 +30,8 @@ Resource takes no such Action, get no node of their own. As OpenAPI describes sh
 on every operation, they are described on the Actions, under their exit status or under
 `default`, if at all, and a Schema that describes them SHOULD give the same Shape on every
 Action that describes that exit status: a CLI that has found no Action cannot choose one
-Action's Shape over another's (urcl-ezr).
+Action's Shape over another's. A SHOULD on a Schema is advice to its author, not a
+conformance rule, so a Schema that does not follow either SHOULD still conforms (urcl-ezr).
 
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
@@ -74,9 +75,9 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. A refused `format` resolves to the Action's Default Format
-(`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not describe what a CLI writes
-on a refused `format`
+form and not as a normative rule. Where an Action is found, a refused `format` resolves to
+the Action's Default Format (`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not
+describe what a CLI writes on a refused `format`
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.

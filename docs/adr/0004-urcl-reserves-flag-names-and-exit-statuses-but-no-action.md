@@ -26,12 +26,13 @@ second way of choosing it.
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
 Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
 on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. A refused `format` resolves to the Action's Default Format,
-and what the CLI writes there SHOULD be in it. A command line that does not conform, where
-the CLI refuses it, resolves to `text`, since it has no Parse in which to find `format` or
-an Action; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`. How a
-command line resolves, and what the Default Format is, are stated once, in
-`RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+how to recover, and need not. Where an Action is found, a refused `format` resolves to the
+Action's Default Format, and what the CLI writes there is in it. Where none is found, the
+next paragraph gives the Format. A command line that does not conform, where the CLI refuses
+it, resolves to `text`, since it has no Parse in which to find `format` or an Action; one the
+CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`. How a command line resolves,
+and what the Default Format is, are stated once, in `RESERVED-FLAGS.md`, section 3.3
+(urcl-ezr).
 
 Where no Action is found on a conforming command line, as where the Path names no Resource,
 a `format` given once with a reserved value that at least one Action of the CLI offers
@@ -252,4 +253,10 @@ itself or exits with 1.
   above gives, and where the CLI writes in it, it is the Resolved Format. The Default Format
   there stays `text`, the exit status is unchanged, a command line that does not conform
   still resolves to `text`, and the two rules of `RESERVED-FLAGS.md`, section 3.3 on exit
-  status 0 and the other exit statuses now reach this case unchanged (urcl-ezr).
+  status 0 and the other exit statuses now reach this case unchanged. This brings back, for
+  reserved values where no Action is found, the SHOULD of 2026-12-11 to write in the format
+  asked for, withdrawn on 2026-12-12 because a CLI that refuses `format` does not know what
+  format to write in; here `format` is not what is refused. A refused `format` resolves to
+  the Action's Default Format only where an Action is found, and `RESERVED-FLAGS.md`,
+  section 3.2 no longer has its own SHOULD that what a CLI writes there be in it, since the
+  MUST of section 3.3 for a non-zero exit status already holds it there (urcl-ezr).

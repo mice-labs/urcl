@@ -97,24 +97,26 @@ The Path is judged before `format` (Specification, section 4): where the Path na
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
 Where an Action is found, a refused `format` resolves to the Action's Default Format
-(section 3.3), so not always `text`. The CLI MAY write to standard output, for example what
-went wrong and what to do next, or write nothing there; what it writes there SHOULD be in the
-Default Format. This holds for each of the four cases above alike (urcl-ezr). Where no
-Action is found, as where the Path names no Resource, section 3.3 gives the Resolved Format,
-whatever `format` is.
+(section 3.3), which need not be `text`. The CLI MAY write to standard output, for example
+what went wrong and what to do next, or write nothing there; section 3.3 has what it writes
+there be in that Default Format. This holds for each of the four cases above alike
+(urcl-ezr). Where no Action is found, as where the Path names no Resource, there is no
+Action's Default Format, and section 3.3 says which Format standard output is in.
 
 ### 3.3 Standard output
 
 The Resolved Format of a command line is the Format the CLI writes its standard output in:
 
-- where `format` is given and the CLI accepts it, the Format its value names;
-- where `format` is not given, and where `format` is refused (section 3.2), the Action's
-  Default Format, which is given below;
+- where an Action is found and the CLI accepts the `format` given, the Format its value
+  names;
+- where an Action is found and `format` is not given or is refused (section 3.2), the
+  Action's Default Format, which is given below;
 - where no Action is found on a conforming command line, `text`, except that where `format`
   is given once with a reserved value (section 3.1) that at least one Action of the CLI
   offers, the CLI SHOULD write standard output in that Format, and where it does, that
-  Format is the Resolved Format (urcl-ezr). The exit status is still the one the
-  Specification gives for the refusal, never 2 on account of `format` (section 3.2);
+  Format is the Resolved Format (urcl-ezr). It MAY still write nothing there. The exit
+  status is still the one the Specification gives for the refusal, never 2 on account of
+  `format` (section 3.2);
 - where the CLI refuses a command line that does not conform, `text`.
 
 The rules that follow are for a conforming command line. The last paragraph of this section
