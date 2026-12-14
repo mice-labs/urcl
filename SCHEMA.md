@@ -8,10 +8,10 @@ A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPE
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
 knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments of
 a Path are Collections and which are Ids, and, for each Action, which values of `format` it
-offers, what its exit statuses mean and what data standard output holds on them. A Schema
-can be used by a CLI, a CLI gateway included, to refuse command lines it does not
-describe, to document a CLI, and to generate code that builds or checks its command lines. A
-Schema takes no part in finding the Parse (Specification, section 3.2).
+offers, what some or all of its exit statuses mean and what data standard output holds on
+them. A Schema can be used by a CLI, a CLI gateway included, to refuse command lines it does
+not describe, to document a CLI, and to generate code that builds or checks its command
+lines. A Schema takes no part in finding the Parse (Specification, section 3.2).
 
 This document defines three things:
 
@@ -23,10 +23,10 @@ This document defines three things:
 It binds no program. A Schema is not bound either: it conforms or it does not, for a given
 state of the documents its references identify (section 5). Where this document says a
 Schema SHOULD do something, that is advice to its author, not a rule of section 5: a Schema
-that does not follow it still conforms. Who writes a Schema, how a program obtains one, and
-when a program reads or checks one are outside this document. Any CLI may refuse a command
-line, so refusing by a Schema needs no rule of its own; the exit status a CLI refuses with is
-set by the Specification (section 4).
+that does not follow it still conforms (urcl-ezr). Who writes a Schema, how a program
+obtains one, and when a program reads or checks one are outside this document. Any CLI may
+refuse a command line, so refusing by a Schema needs no rule of its own; the exit status a
+CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 and its Default Format (section 3.5), the meaning of an exit status (section 3.4), and the
@@ -137,10 +137,10 @@ JSON object with these fields:
 
 The entry under `default` describes every exit status the Action does not list, 0 included,
 as OpenAPI's `default` response covers every response not declared. An Action that has
-`statuses` SHOULD list 0, so that `default` describes its refusals and failures. This key is
-unrelated to the `default` field of a Flag node and to the Default Format. Where `statuses`
-has no `default`, a status left out of it is not described: `statuses` is not a complete list
-of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
+`statuses` SHOULD list 0, so that `default` describes its refusals and failures (urcl-ezr).
+This key is unrelated to the `default` field of a Flag node and to the Default Format. Where
+`statuses` has no `default`, a status left out of it is not described: `statuses` is not a
+complete list of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
 (Specification, section 4), so an entry under one of them describes nothing yet.
 
 The values of `format` the Action offers, and its Default Format, are given by the `format`
@@ -308,19 +308,19 @@ holds one document on exit status 0 and may be empty on any other.
 
 A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required Flag
 or an Id that picks out no Member. A CLI can also refuse a conforming command line before it
-finds an Action: with 3 where the Path names no Resource, and with 2 where the Resource takes
-no such Action (Specification, section 4). The refusal of a command line that does not
-conform is not among them, and no Shape covers it. The Schema has no node for these
+finds an Action, such as with 3 where the Path names no Resource, or with 2 where the
+Resource takes no such Action (Specification, section 4). The refusal of a command line that
+does not conform is not among them, and no Shape covers it. The Schema has no node for these
 refusals. Where it describes them, it does so on its Actions, under that exit status or under
 `default`, as OpenAPI describes shared errors on every operation, and a Shape there covers
 them too. Describing them is optional; where a Caller needs them described, the Schema SHOULD
 give the same Shape on every Action that describes that exit status, since a CLI that has
 found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
-Where `format` itself is refused, which happens only once an Action is found, no Shape
-applies. The refused `format` resolves to that Action's Default Format
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), and the Action's Shapes do not
-describe what the CLI writes there.
+Where `format` itself is refused, which happens only once an Action is found
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies. The refused
+`format` resolves to that Action's Default Format (section 3.3 there), and the Action's
+Shapes do not describe what the CLI writes there.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -466,9 +466,9 @@ or a value of an `enum` Flag, `format` included, that the Schema does not list i
 described, whatever the CLI itself accepts.
 
 Step 2 is also what the Schema says each Segment of a described command line is: a
-Collection, or an Id with its Label, and never both. A `description`, wherever it is, a
-`default` and `statuses` take no part in the procedure, so two conforming Schemas that differ
-only in these describe the same command lines.
+Collection, or an Id with its Label, and never both. A `description`, wherever it is, the
+`default` of a Flag node and `statuses` take no part in the procedure, so two conforming
+Schemas that differ only in these describe the same command lines.
 
 ## 7. Example
 

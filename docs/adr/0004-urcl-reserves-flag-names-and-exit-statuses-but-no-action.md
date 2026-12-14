@@ -23,24 +23,26 @@ offers the Flag it gives it no other meaning. Whether or not it offers `format`,
 selects the format of standard output by no other Flag, so that a Caller never meets a
 second way of choosing it.
 
-A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
-Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
-on that refusal, such as what went wrong and the next step, so that it can tell the Caller
-how to recover, and need not. Where an Action is found, a refused `format` resolves to the
-Action's Default Format, and what the CLI writes there is in it. Where none is found, the
-next paragraph gives the Format. A command line that does not conform, where the CLI refuses
-it, resolves to `text`, since it has no Parse in which to find `format` or an Action; one the
-CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`. How a command line resolves,
-and what the Default Format is, are stated once, in `RESERVED-FLAGS.md`, section 3.3
+A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
+changed. `format` is judged only once an Action is found, after the Path, so where the Path
+names no Resource the CLI exits with 3 whatever `format` is. A CLI may write standard output
+on a refusal of `format`, such as what went wrong and the next step, so that it can tell the
+Caller how to recover, and need not. A refused `format` resolves to the Action's Default
+Format, and what the CLI writes there is in it. A command line that does not conform, where
+the CLI refuses it, resolves to `text`, since it has no Parse in which to find `format` or an
+Action; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`. When `format`
+is judged is stated once, in `RESERVED-FLAGS.md`, section 3.2, and how a command line
+resolves, where an Action is found or not, and what the Default Format is, in section 3.3
 (urcl-ezr).
 
 Where no Action is found on a conforming command line, as where the Path names no Resource,
 a `format` given once with a reserved value that at least one Action of the CLI offers
 SHOULD be the Format of standard output; in every other such case it is `text`. A Caller
-that asked for a Format on the Action it meant can then parse the refusal. Only reserved
-values count, because a framework or a CLI gateway can always write those, which carry the
-same value, but cannot know a Format of the CLI's own. The exit status is unchanged, never 2
-on account of `format` (urcl-ezr).
+that asked for a Format on the Action it meant, which offers that Format, can then parse the
+refusal; a value no Action offers is not one such a Caller asks for. Only reserved values
+count, because a framework or a CLI gateway knows each of them and can always write it, but
+cannot know a Format of the CLI's own. The exit status is unchanged, never 2 on account of
+`format` (urcl-ezr).
 
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
 URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
@@ -256,7 +258,7 @@ itself or exits with 1.
   status 0 and the other exit statuses now reach this case unchanged. This brings back, for
   reserved values where no Action is found, the SHOULD of 2026-12-11 to write in the format
   asked for, withdrawn on 2026-12-12 because a CLI that refuses `format` does not know what
-  format to write in; here `format` is not what is refused. A refused `format` resolves to
-  the Action's Default Format only where an Action is found, and `RESERVED-FLAGS.md`,
-  section 3.2 no longer has its own SHOULD that what a CLI writes there be in it, since the
+  format to write in; here `format` is not what is refused, and `RESERVED-FLAGS.md`,
+  section 3.2 now says `format` is judged only once an Action is found. A refused `format`
+  resolves to the Action's Default Format, and that section no longer has its own SHOULD that what a CLI writes there be in it, since the
   MUST of section 3.3 for a non-zero exit status already holds it there (urcl-ezr).

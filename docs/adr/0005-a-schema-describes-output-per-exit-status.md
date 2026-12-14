@@ -6,9 +6,9 @@ status: accepted
 
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains one optional field,
-`statuses`, which says what the Action's exit statuses mean and, in each entry, can
-give a Shape of the data standard output holds on that exit status. A Shape is a JSON
-Schema, draft 2020-12, embedded whole. Which values of `format` the Action offers, and its
+`statuses`, which says what some or all of the Action's exit statuses mean and, in each
+entry, can give a Shape of the data standard output holds on that exit status. A Shape is a
+JSON Schema, draft 2020-12, embedded whole. Which values of `format` the Action offers, and its
 Default Format, the Schema says by listing `format` in the Action's `flags` as an ordinary
 `enum` Flag, whose `values` are the values offered and whose `default` is the Default
 Format; a Flag node gains that optional `default` for every Flag that takes a value.
