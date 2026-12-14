@@ -29,11 +29,10 @@ refuse a command line, so refusing by a Schema needs no rule of its own; the exi
 CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
-and its Default Format (section 3.5), the meaning of an exit status (section 3.4), and the
-Shape of the data standard output holds on an exit status (section 3.8). It says nothing
-about standard input or standard error. A Schema does not say what an Action does: no Action
-is marked as leaving Resources unchanged, and none is built in, `help` and `version`
-included.
+(section 3.5), the meaning of an exit status (section 3.4), and the Shape of the data
+standard output holds on an exit status (section 3.8). It says nothing about standard input
+or standard error. A Schema does not say what an Action does: no Action is marked as leaving
+Resources unchanged, and none is built in, `help` and `version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -138,13 +137,13 @@ JSON object with these fields:
 The entry under `default` describes every exit status the Action does not list, 0 included,
 as OpenAPI's `default` response covers every response not declared. An Action that has
 `statuses` SHOULD list 0, so that `default` describes its refusals and failures (urcl-ezr).
-This key is unrelated to the `default` field of a Flag node and to the Default Format. Where
-`statuses` has no `default`, a status left out of it is not described: `statuses` is not a
-complete list of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
+This key is unrelated to the `default` field of a Flag node. Where `statuses` has no
+`default`, a status left out of it is not described: `statuses` is not a complete list of
+the statuses the Action exits with. A conforming CLI never exits with 7 to 63
 (Specification, section 4), so an entry under one of them describes nothing yet.
 
-The values of `format` the Action offers, and its Default Format, are given by the `format`
-Flag in its `flags` (section 3.5).
+The values of `format` the Action offers are given by the `format` Flag in its `flags`
+(section 3.5).
 
 A Schema gives one Shape for an exit status, whichever Format is given. This builds on the
 SHOULD that a CLI write the same fields and values whichever Format is given
@@ -173,8 +172,7 @@ A Flag node has `default` only where it has a `type` and its `required` is not `
 the node's `type` matches, as a value with the octets of its UTF-8 encoding would be: one of
 the `values` of an `enum`, and for `int32` or `int64` an integer spelled as section 3.6
 states, written as a JSON string, such as `"50"`. Where a Flag node has no `default`, the
-Schema does not say what the CLI acts on where the Flag is not given, except for `format`
-(below).
+Schema does not say what the CLI acts on where the Flag is not given.
 
 A Schema states no rule that involves two Flags, such as "exactly one of these".
 
@@ -185,13 +183,12 @@ values of `format` the Action offers, and an Action whose `flags` does not list 
 offers none. The Schema does not say what a value means: a reserved value, such as `json` or
 `text`, means what `RESERVED-FLAGS.md`, section 3.1 says, and for a value of the CLI's own,
 the `description` of the `format` Flag node says what the Format is and how it carries the
-data a Shape describes (section 3.8). The `default` of the `format` Flag node is the
-Action's Default Format. Where the node has no `default`, the Default Format is the first
-of its `values` (section 3.6), so the Default Format of an Action that offers `format` is
-always one of the values it offers, as `RESERVED-FLAGS.md`, section 3.3 says (urcl-ezr).
-`text` need not be among the `values`, and it plays no special part in choosing the
-Default Format. Where the Action's `flags` does not list `format`, the Default Format is
-`text`.
+data a Shape describes (section 3.8).
+
+The `format` Flag node has no `default`: where `format` is not given, standard output is
+in `text` ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), on every Action
+(urcl-ezr). Its `required` is `true` exactly where `text` is not among its `values`, since
+`format` not given is then refused (section 3.2 there). Both are rules of section 5.
 
 ### 3.6 Types
 
@@ -225,10 +222,7 @@ encoding of the string, octet for octet, with no normalisation.
 
 A node has `values` when its `type` is `enum`, and only then. `values` is a JSON array of one
 or more strings compared with a token, no two of them the same. A value matches when it
-equals one of them. The order of `values` carries one meaning, and only for the `format`
-Flag: where its node has no `default`, the first value is the Action's Default Format
-(section 3.5). For any other `enum`, the order carries no meaning, and a Flag node with no
-`default` states none.
+equals one of them.
 
 A Segment is never empty and never starts with `-` (Specification, section 3.1), so as the
 type of an Id node, an integer type matches no negative number and an `enum` matches no such
@@ -319,8 +313,8 @@ found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
 Where `format` itself is refused, which happens only once an Action is found
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies. The refused
-`format` resolves to that Action's Default Format (section 3.3 there), and the Action's
-Shapes do not describe what the CLI writes there.
+`format` resolves to `text` (section 3.3 there), and the Action's Shapes do not describe
+what the CLI writes there.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -409,8 +403,9 @@ A Schema conforms when all of these hold:
    - a Flag node that has `default` has a `type`, its `required` is not `true`, and its
      `default` is a value that `type` matches (section 3.5);
    - where an Action node's `flags` has the Flag name `format`, that Flag node's `type` is
-     `enum`, its `repeatable` is not `true`, and none of its `values` is the empty string
-     (section 3.5);
+     `enum`, its `repeatable` is not `true`, none of its `values` is the empty string, it
+     has no `default`, and its `required` is `true` exactly where `text` is not among its
+     `values` (section 3.5);
 6. The resolved tree is finite: no reference is reached again from inside its own referenced
    value. This limits only the tree. Values under `definitions` that the tree does not use
    can refer to each other in a cycle.
@@ -451,15 +446,16 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
    - where the Flag node has a `type`, fail if any occurrence has no value, or has a value
      that does not match the type.
 
-   This step checks `format` as it checks any `enum` Flag, and each refusal of `format` in
-   [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2 fails here: a value not among the
-   `values` of `format`; `--format` with no value; `--format=`, since no value of `format`
-   is empty (section 5); `format` given more than once, since `format` is not `repeatable`;
-   and any `format` on an Action whose `flags` does not list it. A CLI that refuses by a
+   This step checks `format` as it checks any `enum` Flag, and each refusal of a `format`
+   given in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2 fails here: a value not
+   among the `values` of `format`; `--format` with no value; `--format=`, since no value of
+   `format` is empty (section 5); `format` given more than once, since `format` is not
+   `repeatable`; and any `format` on an Action whose `flags` does not list it. A CLI that refuses by a
    Schema therefore exits with 2 here, as that section requires of every refusal of
    `format`.
 5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
-   Flag name is not in the Parse.
+   Flag name is not in the Parse. This is where `format` not given on an Action that does
+   not offer `text` fails, since its node is then `required` (section 5).
 
 The Schema describes everything it lists and nothing else: a Collection, an Action, a Flag
 or a value of an `enum` Flag, `format` included, that the Schema does not list is not
@@ -555,7 +551,7 @@ Schemas that differ only in these describe the same command lines.
         "actions": {
           "show": {
             "flags": {
-              "format": { "type": "enum", "values": ["yaml", "json"], "default": "json" }
+              "format": { "type": "enum", "values": ["yaml", "json"], "required": true }
             },
             "statuses": {
               "0": {
@@ -580,18 +576,16 @@ Schemas that differ only in these describe the same command lines.
 }
 ```
 
-The Action `list` offers the values `text`, `json` and `csv` of `format`. Its `format` has no
-`default`, so its Default Format is the first of its `values`, `text`, and the `description`
-of its `format` says how `csv` carries the data. `show` offers `yaml` and `json`, not `text`.
-Its `format` has the `default` `json`, which it writes where `format` is not given, though
-`json` is not the first of its `values`; without that `default`, its Default Format would be
-`yaml`. For exit status 0, both give the Shape kept under `definitions` as
+The Action `list` offers the values `text`, `json` and `csv` of `format`, and writes `text`
+where `format` is not given; the `description` of its `format` says how `csv` carries the
+data. `show` offers `yaml` and `json`, not `text`, so its `format` is `required` and has no
+`default`. For exit status 0, both give the Shape kept under `definitions` as
 `message-summary`, `list` once for each message. On exit status 6, the data `list` writes is
 an object with `retry-after`, as the Specification, section 4 advises; under `json` it is
 that object. Every other exit status of `list` falls under its `default` entry, which gives
 no Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string.
-`outbox alice message create` lists no `format`, so it offers no value of `format` and its
-Default Format is `text`.
+`outbox alice message create` lists no `format`, so it offers no value of `format` and
+writes `text`.
 
 Described:
 
@@ -602,7 +596,7 @@ Described:
 | `inbox bob message list --state=unread --limit=5` | Collection, Id `owner`, Collection |
 | `inbox bob message list --state=unread --format=json` | Collection, Id `owner`, Collection |
 | `inbox bob message list --format=csv` | Collection, Id `owner`, Collection |
-| `inbox bob message 3f2a show` | Collection, Id `owner`, Collection, Id `message-id` |
+| `inbox bob message 3f2a show --format=json` | Collection, Id `owner`, Collection, Id `message-id` |
 | `outbox alice message create --to=bob --to=carol --subject=hi --urgent` | Collection, Id `sender`, Collection |
 
 Not described:
@@ -618,6 +612,7 @@ Not described:
 | `inbox bob message list --format=yaml` | `yaml` is not one of the `values` of `format` on `list` |
 | `inbox bob message list --format=json --format=csv` | `format` is not repeatable |
 | `inbox bob message 3f2a show --format=text` | `text` is not one of the `values` of `format` on `show` |
+| `inbox bob message 3f2a show` | `format` is required on `show`, which does not offer `text` |
 | `outbox alice message create --to=bob --format=json` | `create` lists no Flag `format`, so it offers no value of `format` |
 | `outbox alice message create --subject=hi` | `to` is required |
 | `outbox alice message create --to=bob --subject=a --subject=b` | `subject` is not repeatable |

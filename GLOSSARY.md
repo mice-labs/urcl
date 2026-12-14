@@ -86,11 +86,6 @@ A value of the `format` Flag, naming a representation of what a CLI writes to st
 output, such as `json` or `text`.
 _Avoid_: media type, content type, encoding
 
-**Default Format**:
-The Format of an Action's standard output where `format` is not given. Which Format it is,
-is set out in `RESERVED-FLAGS.md`, section 3.3.
-_Avoid_: the default, plain output
-
 **Resolved Format**:
 The Format a CLI writes standard output in for one command line that has one. Which command
 lines have one, and how it is resolved, is set out in `RESERVED-FLAGS.md`, section 3.3.
