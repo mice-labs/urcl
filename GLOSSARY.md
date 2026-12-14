@@ -136,6 +136,6 @@ The word a Schema gives to the Ids at one position in a Path, such as `owner` fo
 _Avoid_: name, parameter, variable
 
 **Shape**:
-A description of the data standard output carries for one exit status, written as a JSON
+A description of the data standard output carries on an exit status, written as a JSON
 Schema.
 _Avoid_: schema (alone), type, model

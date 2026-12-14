@@ -22,6 +22,16 @@ carries it; under `text` the Shape describes the data the text should hold, whic
 form to check against it. Meanings of statuses are stated per Action, as OpenAPI states a
 description per response, not in one map at the root.
 
+The key `default` in `statuses` describes every exit status the Action does not list, 0
+included, as OpenAPI's `default` response covers every response not declared; an Action
+with `statuses` SHOULD list 0, so that `default` describes its refusals and failures. The
+refusals a CLI gives before it finds an Action, where the Path names no Resource or the
+Resource takes no such Action, get no node of their own. As OpenAPI describes shared errors
+on every operation, they are described on the Actions, under their exit status or under
+`default`, if at all, and a Schema that describes them SHOULD give the same Shape on every
+Action that describes that exit status: a CLI that has found no Action cannot choose one
+Action's Shape over another's (urcl-ezr).
+
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
 wants output with a different set of fields SHOULD offer another Flag for it, not a value of
@@ -110,6 +120,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Format a Caller can parse would then decide which data it gets, and the Shapes of two
   Formats of one Action would describe different data. Another Flag selects the fields.
 - **A map of statuses at the root.** Rejected: what a status means depends on the Action.
+- **A node of its own for the refusals given before an Action is found.** Rejected: OpenAPI
+  has none either, and describing them on the Actions puts them where a Caller already reads
+  the Action's other statuses (urcl-ezr).
 - **Shape nodes of URCL's own, built on the types of `SCHEMA.md`, section 3.6; a named
   subset of JSON Schema; Smithy's shape language.** Rejected for JSON Schema whole, which
   Callers, code generators and models already read. Its cost is the first consequence
@@ -191,3 +204,7 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   decision text above was rewritten in place again to this form; the amendments above that
   speak of `formats`, of `output` or of a Default Format with no name describe earlier forms.
   `urcl-schema` stays `"0.1"` (urcl-ezr).
+- 2026-12-13: `statuses` gained the key `default`, and `SCHEMA.md` lost its sentence that a
+  Schema has no catch-all key. The refusals given before an Action is found are described
+  on the Actions, with the SHOULD of the same Shape on every Action that describes their exit
+  status, as the decision above gives. `urcl-schema` stays `"0.1"` (urcl-ezr).

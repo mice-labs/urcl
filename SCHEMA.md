@@ -28,7 +28,7 @@ status a CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 and its Default Format (section 3.5), the meaning of an exit status (section 3.4), and the
-Shape of the data standard output holds on one exit status (section 3.8). It says nothing
+Shape of the data standard output holds on an exit status (section 3.8). It says nothing
 about standard input or standard error. A Schema does not say what an Action does: no Action
 is marked as leaving Resources unchanged, and none is built in, `help` and `version`
 included.
@@ -122,19 +122,24 @@ appear on different branches of the tree.
 |---|---|
 | `description` | a string |
 | `flags` | a map of Flag nodes, by Flag name |
-| `statuses` | a JSON object of status entries, by exit status key (section 3.6) |
+| `statuses` | a JSON object of status entries, by exit status key (section 3.6) or `default` |
 
 `statuses` says what some exit statuses of the Action mean. Each of its fields is named by an
-exit status key, and its value is a status entry, a JSON object with these fields:
+exit status key or by `default`, and its value is a status entry, a JSON object with these
+fields:
 
 | Field | Value | |
 |---|---|---|
 | `description` | a string, what the exit status means for this Action | required |
 | `shape` | a Shape (section 3.8), the data standard output holds on this exit status | |
 
-A status left out of `statuses` is not described: `statuses` is not a complete list of the
-statuses the Action exits with. A conforming CLI never exits with 7 to 63 (Specification,
-section 4), so an entry under one of them describes nothing yet.
+The entry under `default` describes every exit status the Action does not list, 0 included,
+as OpenAPI's `default` response covers every response not declared. An Action that has
+`statuses` SHOULD list 0, so that `default` describes its refusals and failures. This key is
+unrelated to the `default` field of a Flag node and to the Default Format. Where `statuses`
+has no `default`, a status left out of it is not described: `statuses` is not a complete list
+of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
+(Specification, section 4), so an entry under one of them describes nothing yet.
 
 The values of `format` the Action offers, and its Default Format, are given by the `format`
 Flag in its `flags` (section 3.5).
@@ -143,9 +148,8 @@ A Schema gives one Shape for an exit status, whichever Format is given. This bui
 SHOULD that a CLI write the same fields and values whichever Format is given
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1): a CLI whose Formats carry different
 data on one exit status cannot be described exactly by a Schema (urcl-ezr). Nothing ties a
-Shape to the `retry-after` field of the Specification, section 4. There is no catch-all key
-for the statuses not listed, such as OpenAPI's `default`. A Schema says nothing about a
-stream of values.
+Shape to the `retry-after` field of the Specification, section 4. A Schema says nothing
+about a stream of values.
 
 ### 3.5 A Flag node
 
@@ -272,7 +276,8 @@ A Shape conforms when it is a valid JSON Schema 2020-12, every `$ref` in it reso
 value that is a JSON Schema, and its `$schema`, where it has one, is as stated above.
 
 A Shape describes the data standard output carries, for a command line that reaches this
-Action, on the exit status of its status entry, whichever Format is given. What that says
+Action, on the exit status of its status entry, or under `default` on each exit status the
+Action does not list, whichever Format is given. What that says
 depends on the Resolved Format, whether `format` names it or it is the Action's Default
 Format:
 
@@ -294,17 +299,24 @@ Format:
 
 A Shape for 6 has the CLI print a document on every rate limit under `json`, `yaml` or
 `toon`, and whether that document must hold `retry-after` is for the Shape to say, with
-`required`. An
-exit status with no `shape` in its status entry, or with no status entry, says nothing about
-standard output beyond [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`,
-`yaml` and `toon` it holds one document on exit status 0 and may be empty on any other.
+`required`. An exit status whose status entry, its own or `default`, has no `shape`, or that
+no status entry covers, says nothing about standard output beyond
+[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`, `yaml` and `toon` it
+holds one document on exit status 0 and may be empty on any other.
 
-A Shape for 2 or 3 covers only the refusals that reach the Action, such as a missing required
-Flag or an Id that picks out no Member. Where the Path names no Resource by the Schema, where
-the Action is not one the Schema lists, or where `format` itself is refused, no Shape
-applies. A refused `format` resolves to the Action's Default Format
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), and the Action's Shapes do not
-describe what the CLI writes there.
+A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required Flag
+or an Id that picks out no Member. A CLI can also refuse before it finds an Action: with 3
+where the Path names no Resource, and with 2 where the Resource takes no such Action
+(Specification, section 4). The Schema has no node for these refusals. Where it describes
+them, it does so on its Actions, under that exit status or under `default`, as OpenAPI
+describes shared errors on every operation, and a Shape there covers them too. Describing them
+is optional; where a Caller needs them described, the Schema SHOULD give the same Shape on
+every Action that describes that exit status, since a CLI that has found no Action cannot
+choose one Action's Shape over another's (urcl-ezr).
+
+Where `format` itself is refused, no Shape applies. A refused `format` resolves to the
+Action's Default Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), and the
+Action's Shapes do not describe what the CLI writes there.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -400,7 +412,7 @@ A Schema conforms when all of these hold:
    can refer to each other in a cycle.
 7. In the resolved tree, every status entry has the fields section 3.4 requires of it, has no
    other field, and gives each field a value of the form section 3.4 states. Every field name
-   of `statuses` is an exit status key (section 3.6).
+   of `statuses` is an exit status key (section 3.6) or `default`.
 8. Every Shape in the resolved tree conforms as section 3.8 states.
 
 A reference, or a `$ref` in a Shape, can point outside the Schema's own document, so whether
@@ -529,7 +541,8 @@ only in these describe the same command lines.
                 },
                 "required": ["retry-after"]
               }
-            }
+            },
+            "default": { "description": "Refused or failed; the reason is on standard error." }
           }
         }
       },
@@ -571,9 +584,10 @@ Its `format` has the `default` `json`, which it writes where `format` is not giv
 `yaml`. For exit status 0, both give the Shape kept under `definitions` as
 `message-summary`, `list` once for each message. On exit status 6, the data `list` writes is
 an object with `retry-after`, as the Specification, section 4 advises; under `json` it is
-that object. Where `limit` is not given, `list` acts on `50`, written as a JSON
-string. `outbox alice message create` lists no `format`, so it offers no value of `format`
-and its Default Format is `text`.
+that object. Every other exit status of `list` falls under its `default` entry, which gives
+no Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string.
+`outbox alice message create` lists no `format`, so it offers no value of `format` and its
+Default Format is `text`.
 
 Described:
 

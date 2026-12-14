@@ -33,6 +33,14 @@ an Action; one the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`
 command line resolves, and what the Default Format is, are stated once, in
 `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
 
+Where no Action is found on a conforming command line, as where the Path names no Resource,
+a `format` given once with a reserved value that at least one Action of the CLI offers
+SHOULD be the Format of standard output; in every other such case it is `text`. A Caller
+that asked for a Format on the Action it meant can then parse the refusal. Only reserved
+values count, because a framework or a CLI gateway can always write those, which carry the
+same value, but cannot know a Format of the CLI's own. The exit status is unchanged, never 2
+on account of `format` (urcl-ezr).
+
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
 URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
 other value. The Default Format of an Action, the Format of its standard output where
@@ -238,3 +246,10 @@ itself or exits with 1.
   `format` Flag, as [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records.
   The amendments above that speak of the Default Format as the Format with no name, or of
   `formats`, describe the earlier form (urcl-ezr).
+- 2026-12-13: where no Action is found on a conforming command line, the Resolved Format was
+  `text` whatever `format` was. A `format` given once with a reserved value that at least one
+  Action of the CLI offers now SHOULD be the Format of standard output there, as the decision
+  above gives, and where the CLI writes in it, it is the Resolved Format. The Default Format
+  there stays `text`, the exit status is unchanged, a command line that does not conform
+  still resolves to `text`, and the two rules of `RESERVED-FLAGS.md`, section 3.3 on exit
+  status 0 and the other exit statuses now reach this case unchanged (urcl-ezr).
