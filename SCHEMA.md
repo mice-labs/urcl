@@ -186,9 +186,10 @@ the `description` of the `format` Flag node says what the Format is and how it c
 data a Shape describes (section 3.8).
 
 The `format` Flag node has no `default`: where `format` is not given, standard output is
-in `text` ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), on every Action
-(urcl-ezr). Its `required` is `true` exactly where `text` is not among its `values`, since
-`format` not given is then refused (section 3.2 there). Both are rules of section 5.
+in the Default Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), on every
+Action (urcl-ezr). Its `required` is `true` exactly where the Default Format, `text`, is not
+among its `values`, since `format` not given is then refused (section 3.2 there). Both are
+rules of section 5.
 
 ### 3.6 Types
 
@@ -313,8 +314,8 @@ found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
 Where `format` itself is refused, which happens only once an Action is found
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies. The refused
-`format` resolves to `text` (section 3.3 there), and the Action's Shapes do not describe
-what the CLI writes there.
+`format` resolves to the Default Format (section 3.3 there), and the Action's Shapes do not
+describe what the CLI writes there.
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -404,8 +405,8 @@ A Schema conforms when all of these hold:
      `default` is a value that `type` matches (section 3.5);
    - where an Action node's `flags` has the Flag name `format`, that Flag node's `type` is
      `enum`, its `repeatable` is not `true`, none of its `values` is the empty string, it
-     has no `default`, and its `required` is `true` exactly where `text` is not among its
-     `values` (section 3.5);
+     has no `default`, and its `required` is `true` exactly where the Default Format, `text`,
+     is not among its `values` (section 3.5);
 6. The resolved tree is finite: no reference is reached again from inside its own referenced
    value. This limits only the tree. Values under `definitions` that the tree does not use
    can refer to each other in a cycle.
@@ -455,7 +456,7 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
    `format`.
 5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
    Flag name is not in the Parse. This is where `format` not given on an Action that does
-   not offer `text` fails, since its node is then `required` (section 5).
+   not offer the Default Format fails, since its node is then `required` (section 5).
 
 The Schema describes everything it lists and nothing else: a Collection, an Action, a Flag
 or a value of an `enum` Flag, `format` included, that the Schema does not list is not
@@ -576,16 +577,16 @@ Schemas that differ only in these describe the same command lines.
 }
 ```
 
-The Action `list` offers the values `text`, `json` and `csv` of `format`, and writes `text`
-where `format` is not given; the `description` of its `format` says how `csv` carries the
-data. `show` offers `yaml` and `json`, not `text`, so its `format` is `required` and has no
-`default`. For exit status 0, both give the Shape kept under `definitions` as
+The Action `list` offers the values `text`, `json` and `csv` of `format`, and writes the
+Default Format, `text`, where `format` is not given; the `description` of its `format` says
+how `csv` carries the data. `show` offers `yaml` and `json`, not `text`, so its `format` is
+`required` and has no `default`. For exit status 0, both give the Shape kept under `definitions` as
 `message-summary`, `list` once for each message. On exit status 6, the data `list` writes is
 an object with `retry-after`, as the Specification, section 4 advises; under `json` it is
 that object. Every other exit status of `list` falls under its `default` entry, which gives
 no Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string.
 `outbox alice message create` lists no `format`, so it offers no value of `format` and
-writes `text`.
+writes the Default Format.
 
 Described:
 
