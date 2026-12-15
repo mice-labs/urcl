@@ -25,10 +25,10 @@ second way of choosing it.
 
 A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
 changed. `format` is judged only once an Action is found, after the Path, so where the Path
-names no Resource the CLI exits with 3 whatever `format` is. A CLI may write standard output
-on a refusal of `format`, such as what went wrong and the next step, so that it can tell the
-Caller how to recover, and need not. A refused `format` resolves to the Default Format, also
-on an Action that does not offer it, since the refusal is prose, and what the CLI writes
+names no Resource the CLI exits with 3 whatever `format` is. A CLI may, but need not, write
+standard output on a refusal of `format`, such as what went wrong and the next step, so that
+it can tell the Caller how to recover. A refused `format` resolves to the Default Format,
+also on an Action that does not offer it, since the refusal is prose, and what the CLI writes
 there is in it. A command line that does not conform, where the CLI refuses it, resolves to
 `text`, since it has no Parse in which to find `format` or an Action; one the CLI accepts,
 such as `--help`, is outside `RESERVED-FLAGS.md`. When `format` is judged is stated once, in
