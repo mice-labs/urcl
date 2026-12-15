@@ -46,16 +46,16 @@ meanings would confuse a Caller, and a refusal given before an Action is found c
 written in that Format (urcl-ezr).
 
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
-URCL defines no form for it, so a Caller cannot parse it. A CLI offers it per Action like any
-other value, and SHOULD offer it on every Action; an Action with no text output MAY offer
-values of `format` without `text`, and `format` is then required there. Where `format` is
-not given, standard output is in the Default Format, one Format for the whole of URCL and
-every Action, which is `text`, whether an Action is found or not; on an Action that does not
-offer it, the command line is refused with exit status 2. Not giving `format` is the same as
-asking for the Default Format, though no value of `format` names it. With one rule for every
-Action, a Caller needs no Schema to know what Format it gets without `format`, and the
-Default Format is stated once, in `RESERVED-FLAGS.md`, section 3.3, so a later version of
-the Specification can change it in one place (urcl-ezr).
+URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given, the
+CLI acts exactly as if `--format=text` were given: `text` is the Default Format, one Format
+for the whole of URCL and every Action, whether an Action is found or not. An Action for
+which the CLI chooses no value of `format` offers `text` alone. A CLI SHOULD offer `text` on
+every Action; an Action with no text output MAY offer values of `format` without `text`, and
+`format` is then required there, since leaving it out asks for `text`, which that Action
+refuses with exit status 2 like any value it does not offer. With one rule for every Action,
+a Caller needs no Schema to know what Format it gets without `format`, and the Default Format
+is stated once, in `RESERVED-FLAGS.md`, section 3.1, so a later version of the Specification
+can change it in one place (urcl-ezr).
 
 `format` chooses only how the output is serialised, not what it holds. The SHOULDs that
 follow rest on that convention. Under every Format a CLI offers for an Action, `text`
@@ -299,3 +299,19 @@ itself or exits with 1.
   exit statuses are unchanged; `urcl-schema` stays `"0.1"` and no exit status is added. The
   amendments above that have a refused `format` or a refusal resolve to the Default Format
   or `text` describe earlier forms (urcl-ezr).
+- 2026-12-14: leaving `format` out is now exactly the same as `--format=text`, stated once in
+  `RESERVED-FLAGS.md`, section 3.1, the one place that says the Default Format is `text`. An
+  Action for which the CLI chooses no value of `format` offers `text` alone, so
+  `--format=text` is accepted there; the rule that such an Action offers no value and refuses
+  every one, `--format=text` included, was withdrawn. Section 3.2 is back to four refused
+  cases: leaving `format` out on an Action that does not offer `text` falls under the first,
+  a value the Action does not offer, and the fifth refused case of the amendment above that
+  withdrew the per-Action Default Format went. Section 3.3 has no case of its own for
+  `format` not given; such a command line falls under the case of the `format` given, read as
+  `text`, so bare use of an Action that does not offer `text` has empty standard output,
+  where before it was in the Default Format. `SCHEMA.md` reads an Action node that lists no
+  `format` as offering `text` alone, as
+  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The rules of section
+  3.3 on standard output are unchanged; `urcl-schema` stays `"0.1"` and no exit status is
+  added. The amendments above that speak of an Action that offers no value of `format`, or
+  of a fifth refused case, describe earlier forms (urcl-ezr).

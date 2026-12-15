@@ -59,21 +59,24 @@ Formats: with Shapes per exit status, listing it in `flags` states the Formats o
 of `SCHEMA.md` then checks it as any `enum` Flag, and the conformance rules that its node is
 an `enum`, not `repeatable` and has no empty value make every refusal of `format` in
 `RESERVED-FLAGS.md`, section 3.2 a command line the Schema does not describe. Where `format`
-is not given, standard output is in the Default Format, one Format for the whole of URCL,
-`text`, on every Action (`RESERVED-FLAGS.md`, section 3.3), so the `format` node has no
-`default`, and its `required` is `true` exactly where the Default Format is not among its
-`values`, which makes `format` not given there a command line the Schema does not describe
-too (`SCHEMA.md`, sections 3.5 and 5). The order of `values` carries no meaning. A
-`default` is allowed only on a Flag with a `type`, is a value that `type` matches, and is
-not given with `required: true`, where it would never apply. It takes no part in which
-command lines a Schema describes.
+is not given, the CLI acts as if `--format=text` were given, on every Action
+(`RESERVED-FLAGS.md`, section 3.1), so the `format` node has no `default`, and its
+`required` is `true` exactly where `text` is not among its `values`, which makes `format`
+not given there a command line the Schema does not describe too (`SCHEMA.md`, sections 3.5
+and 5). An Action node whose `flags` does not list `format` is read as if it listed one
+whose `values` are `text` alone, since such an Action offers `text` alone: section 6 of
+`SCHEMA.md` passes `--format=text` on it and fails every other `format`. The order of
+`values` carries no meaning. A `default` is allowed only on a Flag with a `type`, is a value
+that `type` matches, and is not given with `required: true`, where it would never apply. It
+takes no part in which command lines a Schema describes.
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. Where an Action is found and a given `format` is refused,
-standard output is empty (`RESERVED-FLAGS.md`, section 3.3), so no Shape applies
+form and not as a normative rule. Where an Action is found and the `format` given, or `text`
+where none is given, is refused, standard output is empty (`RESERVED-FLAGS.md`, section
+3.3), so no Shape applies
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -138,9 +141,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - A tool that copies referenced values into one document has to rewrite the `$ref`s of the
   Shapes it moves, since each keeps the base of the file it was written in.
 - A Caller without the Schema learns nothing from a status of 64 to 125.
-- Without `format`, a Caller gets the Default Format, `text`, on every Action, or a refusal
-  with exit status 2 on one that does not offer it; it needs no Schema to know which Format
-  that is.
+- Without `format`, a Caller gets what `--format=text` gets: the Default Format, `text`, on
+  every Action that offers it, or a refusal with exit status 2 and empty standard output on
+  one that does not; it needs no Schema to know which Format that is.
 - A CLI that offered a value `text` of its own with another meaning no longer conforms.
 - Streams of values (urcl-dxf), Formats such as `csv` and `tsv` (urcl-7pr), and decoupling
   the Schema format from the Specification (urcl-ad1) are left for later.
@@ -223,3 +226,13 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   that say so describe earlier forms. The SHOULD of one Shape on every Action for a refusal
   given before an Action is found now matters more, since such a refusal can now be in a
   Format of the CLI's own as well as a reserved one. `urcl-schema` stays `"0.1"` (urcl-ezr).
+- 2026-12-14: leaving `format` out is exactly the same as `--format=text`, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. An
+  Action node whose `flags` does not list `format` is now read as if it listed
+  `"format": {"type": "enum", "values": ["text"]}`, so it offers `text` alone, where before
+  it offered no value of `format` and every `format` on it failed section 6 of `SCHEMA.md`.
+  That section now passes `--format=text` on such an Action and fails every other `format`
+  there, and its example shows `outbox alice message create --to=bob --format=text` as
+  described. The rules that a `format` node has no `default` and has `required: true`
+  exactly where `text` is not among its `values` are unchanged. The decision text above was
+  reworded to match. `urcl-schema` stays `"0.1"` and no exit status is added (urcl-ezr).
