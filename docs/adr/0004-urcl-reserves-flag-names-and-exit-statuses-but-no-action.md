@@ -24,22 +24,23 @@ values of `format` it offers, a CLI selects the format of standard output by no 
 so that a Caller never meets a second way of choosing it.
 
 A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
-changed. Where no Action is found, as where the Path names no Resource, `format` is not
-refused, and the CLI exits with the status the Specification gives, such as 3, whatever
-`format` is.
+changed. Where the CLI refuses a conforming command line without having found an Action,
+because there is none, as where the Path names no Resource, or because it refuses before it
+looks for one, `format` is not refused, and the CLI exits with the status the Specification
+gives, such as 3, whatever `format` is.
 
 One rule holds for a Caller: standard output is either empty or exactly what it asked for,
 the Format `format` names, or the Default Format where `format` is not given. A `format`
 that is given never falls back to the Default Format. So on a refused `format` standard
-output is empty; where no Action is found, it is empty or in the Format the value of
-`format` names, a reserved value and a value of the CLI's own alike, or in `text` where
-`format` is not given; and where a CLI refuses a command line that does not conform, it is
-empty, since there is no Parse in which to find `format`. One the CLI accepts, such as
-`--help`, is outside `RESERVED-FLAGS.md`. The exit status does not say why a command line
-was refused, so a Caller could not trust standard output on any refusal if some refusals
-wrote it in another Format than the one asked for. What went wrong goes to standard error,
-in a form URCL does not define. The cases are stated once, in `RESERVED-FLAGS.md`, section
-3.3 (urcl-ezr).
+output is empty; where the CLI refuses a conforming command line without having found an
+Action, it is empty or in the Format the value of `format` names, a reserved value and a
+value of the CLI's own alike, or in `text` where `format` is not given; and where a CLI
+refuses a command line that does not conform, it is empty, since there is no Parse in which
+to find `format`. One the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
+The exit status does not say why a command line was refused, so a Caller could not trust
+standard output on any refusal if some refusals wrote it in another Format than the one
+asked for. What went wrong goes to standard error, in a form URCL does not define. The
+cases are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
 
 A value of `format` means one Format across the CLI, a CLI gateway included: which Formats
 an Action offers can differ from Action to Action, but the same value never means two
@@ -331,3 +332,16 @@ itself or exits with 1.
   CLI's own matter, and a CLI that cannot writes nothing. The decision text above is
   unchanged, since it never carried that condition and `RESERVED-FLAGS.md` now matches it;
   the exit status is unchanged (urcl-ezr).
+- 2026-12-15: "no Action is found" read as "no such Action exists", which left unclear a
+  CLI gateway that refuses, as with a rate limit (exit status 6), before it looks the Action
+  up. `RESERVED-FLAGS.md`, section 3.3 now words its cases by what the CLI has done: case 1
+  is where the CLI finds an Action that offers the Format asked for, and case 2 is where the
+  CLI refuses a conforming command line without having found an Action, because there is
+  none or because it refuses before it looks for one, and can write the Format asked for.
+  Such a refusal falls under case 2 whether or not an Action exists, so where `format`
+  names a Format the Action does not offer and the CLI refuses for another reason before
+  finding the Action and can write that Format, the refusal may be in that Format. The
+  bullets of the situations with no Resolved Format, the paragraph of section 3.2 on a
+  refusal without an Action, whose exit status is still the Specification's for that refusal
+  and never 2 on account of `format`, and the decision text above use the same wording. No
+  other rule and no requirement strength changed (urcl-ezr).

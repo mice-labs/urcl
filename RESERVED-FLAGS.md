@@ -105,9 +105,10 @@ Leaving `format` out on an Action that does not offer `text` falls under the fir
 since it asks for `text` (section 3.1). What standard output holds on each of these
 refusals, and also where no Action is found at all, is set out in section 3.3.
 
-Where no Action is found on a conforming command line, as where the Path names no Resource,
-`format` is not refused: the CLI exits with the status the Specification gives for that
-refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
+Where the CLI refuses a conforming command line without having found an Action, because
+there is none, as where the Path names no Resource, or because it refuses before it looks
+for one, `format` is not refused: the CLI exits with the status the Specification gives for
+that refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 
 ### 3.3 Standard output
 
@@ -118,16 +119,18 @@ and names no Format.
 
 The Resolved Format of a command line is the Format asked for, where the CLI accepts it:
 
-1. An Action is found and offers the Format asked for: that Format.
-2. No Action is found on a conforming command line, and the CLI can write the Format asked
-   for: that Format. The exit status is as section 3.2 gives.
+1. The CLI finds an Action, and it offers the Format asked for: that Format.
+2. The CLI refuses a conforming command line without having found an Action, because there
+   is none or because it refuses before it looks for one, as a CLI gateway that rate limits
+   first does, and the CLI can write the Format asked for: that Format. The exit status is
+   as section 3.2 gives.
 
 A command line has no Resolved Format where:
 
 - `format` is malformed.
-- An Action is found and does not offer the Format asked for. This includes bare use of an
-  Action that does not offer `text`.
-- No Action is found and the CLI cannot write the Format asked for.
+- The CLI finds an Action and it does not offer the Format asked for. This includes bare use
+  of an Action that does not offer `text`.
+- The CLI has found no Action and cannot write the Format asked for.
 - The command line does not conform and the CLI refuses it, since with no Parse the CLI
   cannot tell whether `format` was given.
 
