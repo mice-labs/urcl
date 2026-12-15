@@ -156,9 +156,7 @@ Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such 
 empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
 
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
-section 4). A Schema can list the values of `format` an Action offers and describe the data
-standard output holds on each exit status ([`SCHEMA.md`](SCHEMA.md), sections 3.4, 3.5 and
-3.8).
+section 4).
 
 Without `format`, a Caller gets what it would get with `--format=text`: standard output in
 `text` or, on an Action that does not offer `text`, a refusal with exit status 2 and empty
