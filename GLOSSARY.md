@@ -140,3 +140,8 @@ _Avoid_: name, parameter, variable
 A description of the data standard output carries on an exit status, written as a JSON
 Schema.
 _Avoid_: schema (alone), type, model
+
+**Status node**:
+The part of a Schema that says what one exit status of an Action means, and can give its
+Shape; a reference can give one on many Actions.
+_Avoid_: response, status code

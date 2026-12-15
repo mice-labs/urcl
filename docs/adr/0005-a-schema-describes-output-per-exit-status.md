@@ -6,9 +6,10 @@ status: accepted
 
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains one optional field,
-`statuses`, which says what some or all of the Action's exit statuses mean and, in each
-entry, can give a Shape of the data standard output holds on that exit status. A Shape is a
-JSON Schema, draft 2020-12, embedded whole. Which values of `format` the Action offers, the
+`statuses`, a map of Status nodes, a sixth kind of node, which says what some or all of the
+Action's exit statuses mean; each Status node can give a Shape of the data standard output
+holds on that exit status. A Shape is a JSON Schema, draft 2020-12, embedded whole, and not
+a node. Which values of `format` the Action offers, the
 Schema says by listing `format` in the Action's `flags` as an ordinary `enum` Flag, whose
 `values` are the values offered; a Flag node gains an optional `default` for every Flag that
 takes a value, `format` excepted.
@@ -31,7 +32,9 @@ limit (exit status 6), get no node of their own. As OpenAPI describes shared err
 operation, they are described on the Actions, under their exit status or under `default`,
 if at all, and a Schema that describes them SHOULD give the same Shape on every Action that
 describes that exit status: a CLI that has found no Action cannot choose one Action's Shape
-over another's. A SHOULD on a Schema is advice to its author, not a conformance rule, so a
+over another's. A Status node is a node so that a reference can give one on many Actions, as
+OpenAPI shares a response by `$ref`, each Action able to word its meaning in the reference's
+`description`. A SHOULD on a Schema is advice to its author, not a conformance rule, so a
 Schema that does not follow either SHOULD still conforms (urcl-ezr).
 
 `format` chooses only how output is serialised, not what it holds: whichever values of
@@ -131,8 +134,10 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   `retry-after` SHOULD covers the case at hand.
 - **An exit status for a partly carried out Action, after HTTP's 207.** Rejected for the
   reason above.
-- **A reference node for a status entry.** Rejected: a status entry holds a description and
-  a Shape, and a Shape can already be shared through its own `$ref`.
+- **What a status means given in place on each Action, not as a node, so that only its
+  Shape can be shared, through the Shape's own `$ref`.** This was the form of this decision
+  until 2026-12-15. Dropped: a refusal described on many Actions then repeated its
+  description on each, where a reference to one Status node states it once (urcl-ezr).
 
 ## Consequences
 
@@ -250,3 +255,14 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   (exit status 6), is one too, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
   rule changed (urcl-ezr).
+- 2026-12-15: a status entry became a Status node, a sixth kind of node with a required
+  `description` and an optional `shape`, and `statuses` became a map of them. The reason is
+  sharing by reference: a reference (`SCHEMA.md`, section 4) can now give one Status node on
+  many Actions, as OpenAPI shares a response by `$ref`, its `description` replaced where an
+  Action words the meaning for itself, so a Schema can follow the SHOULD of the same Shape
+  on every Action for a refusal given before an Action is found by stating it once. A Shape
+  is still not a node. The rule of `SCHEMA.md`, section 5 for status entries was folded into
+  its rules for nodes, and the rule after it renumbered. The decision text above was
+  reworded to match, and the option of a reference node for a status entry, rejected
+  before, became the decision; the considered options now record the earlier form.
+  `urcl-schema` stays `"0.1"` (urcl-ezr).

@@ -42,13 +42,12 @@ name and value pair of a JSON object.
 A Schema is a JSON text (RFC 8259) encoded in UTF-8. A Schema can be written in another
 notation, such as YAML, and converted; this document defines only the JSON form.
 
-The Schema is a tree of nodes, each a JSON object. There are five kinds of node: a Collection
-node, a Member node, an Id node, an Action node and a Flag node. The root of the tree is a
-Collection node. Section 3 gives the fields each kind can have. A node has no field that says
-which kind it is: its position in the tree decides.
+The Schema is a tree of nodes, each a JSON object. There are six kinds of node: a Collection
+node, a Member node, an Id node, an Action node, a Flag node and a Status node. The root of
+the tree is a Collection node. Section 3 gives the fields each kind can have. A node has no
+field that says which kind it is: its position in the tree decides.
 
-A status entry (section 3.4) and a Shape (section 3.8) are not nodes, though an Action node
-holds them.
+A Shape (section 3.8) is not a node, though a Status node holds one.
 
 Where this document compares two strings of a Schema, or calls two field names the same, it
 compares them after JSON unescaping, code point by code point.
@@ -56,9 +55,8 @@ compares them after JSON unescaping, code point by code point.
 ## 3. The tree
 
 In the tables below, a map is a JSON object whose field names are chosen by the Schema's
-author and whose values are nodes of one kind. `statuses` (section 3.4) is not a map in this
-sense: its values are not nodes. A field marked required is present in every node of that
-kind; any other field can be left out.
+author, within section 3.4 for `statuses`, and whose values are nodes of one kind. A field
+marked required is present in every node of that kind; any other field can be left out.
 
 ### 3.1 The root
 
@@ -117,30 +115,33 @@ An Id node stands for the Segment that picks the Member out.
 From the root down to any node, no two Id nodes have the same `label`. The same `label` can
 appear on different branches of the tree.
 
-### 3.4 An Action node
+### 3.4 An Action node and its Status nodes
 
 | Field | Value |
 |---|---|
 | `description` | a string |
 | `flags` | a map of Flag nodes, by Flag name |
-| `statuses` | a JSON object of status entries, by exit status key (section 3.6) or `default` |
+| `statuses` | a map of Status nodes, by exit status key (section 3.6) or `default` |
 
 `statuses` says what some or, with `default`, all exit statuses of the Action mean. Each of
-its fields is named by an exit status key or by `default`, and its value is a status entry, a
-JSON object with these fields:
+its fields is named by an exit status key or by `default`, and its value is a Status node.
+
+A Status node stands for one exit status of its Action, or under `default` for each it does
+not list.
 
 | Field | Value | |
 |---|---|---|
 | `description` | a string, what the exit status means for this Action | required |
 | `shape` | a Shape (section 3.8), the data standard output holds on this exit status | |
 
-The entry under `default` describes every exit status the Action does not list, 0 included,
-as OpenAPI's `default` response covers every response not declared. An Action that has
-`statuses` SHOULD list 0, so that `default` describes its refusals and failures (urcl-ezr).
-This key is unrelated to the `default` field of a Flag node and to the Default Format. Where
-`statuses` has no `default`, a status left out of it is not described: `statuses` is not a
-complete list of the statuses the Action exits with. A conforming CLI never exits with 7 to 63
-(Specification, section 4), so an entry under one of them describes nothing yet.
+The Status node under `default` describes every exit status the Action does not list, 0
+included, as OpenAPI's `default` response covers every response not declared. An Action that
+has `statuses` SHOULD list 0, so that `default` describes its refusals and failures
+(urcl-ezr). This key is unrelated to the `default` field of a Flag node and to the Default
+Format. Where `statuses` has no `default`, a status left out of it is not described:
+`statuses` is not a complete list of the statuses the Action exits with. A conforming CLI
+never exits with 7 to 63 (Specification, section 4), so a Status node under one of them
+describes nothing yet.
 
 The values of `format` the Action offers are given by the `format` Flag in its `flags`, and
 are `text` alone where its `flags` does not list `format` (section 3.5).
@@ -246,12 +247,12 @@ string.
 
 ### 3.8 A Shape
 
-A Shape is the value of `shape` in a status entry (section 3.4). It is a JSON Schema,
+A Shape is the value of `shape` in a Status node (section 3.4). It is a JSON Schema,
 draft 2020-12, embedded whole: a JSON object or a boolean. Nothing in sections 3 to 6 looks
 inside a Shape except this section and rule 1 of section 5, which covers every document a
 Shape's `$ref` identifies. A Shape is not part of the tree, so rule 6 of section 5 does not
-limit it, and a reference (section 4) cannot stand for one; an Action node that holds Shapes
-can still be given by a reference.
+limit it, and a reference (section 4) cannot stand for one; the Status node that holds a
+Shape can still be given by a reference.
 
 A Shape is read as JSON Schema 2020-12 whether or not it says so. JSON Schema allows
 `$schema` only in the root of a schema resource, and a Shape with no `$id` is not one, so
@@ -280,7 +281,7 @@ JSON Schema says, because a Shape is a JSON Schema whole.
 A Shape conforms when it is a valid JSON Schema 2020-12, every `$ref` in it resolves to a
 value that is a JSON Schema, and its `$schema`, where it has one, is as stated above.
 
-A Shape describes the data standard output carries on the exit status of its status entry,
+A Shape describes the data standard output carries on the exit status of its Status node,
 or under `default` on each exit status the Action does not list, whichever Format is given.
 It covers a command line that reaches this Action and, where the Schema describes them on
 this Action, the refusals given before an Action is found (below). What it says depends on
@@ -306,8 +307,8 @@ the Resolved Format:
 
 A Shape for 6 has the CLI print a document on every rate limit under `json`, `yaml` or
 `toon`, and whether that document must hold `retry-after` is for the Shape to say, with
-`required`. An exit status whose status entry, its own or `default`, has no `shape`, or that
-no status entry covers, says nothing about standard output beyond
+`required`. An exit status whose Status node, its own or `default`, has no `shape`, or that
+no Status node covers, says nothing about standard output beyond
 [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`, `yaml` and `toon` it
 holds one document on exit status 0 and may be empty on any other.
 
@@ -320,7 +321,8 @@ refusals. Where it describes them, it does so on its Actions, under that exit st
 `default`, as OpenAPI describes shared errors on every operation, and a Shape there covers
 them too. Describing them is optional; where a Caller needs them described, the Schema SHOULD
 give the same Shape on every Action that describes that exit status, since a CLI that has
-found no Action cannot choose one Action's Shape over another's (urcl-ezr).
+found no Action cannot choose one Action's Shape over another's (urcl-ezr). A reference
+(section 4) to one Status node, given on each of those Actions, is how a Schema does this.
 
 Where `format` is refused ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no
 Shape applies: there is no Resolved Format, and standard output is empty (section 3.3
@@ -383,8 +385,10 @@ The resolved tree is the Schema's tree with every reference replaced by its refe
 Where the reference has a `description`, it replaces the `description` of the referenced
 value. Nothing else about a referenced value can be changed where it is used.
 
-A reference cannot stand for the root, for a map, or for anything that is not a node. A
-`$ref` inside a Shape is not a reference in this sense (section 3.8).
+A reference cannot stand for the root, for a map, or for anything that is not a node. It can
+stand for a Status node, so Actions can share one Shape and each word its meaning in the
+reference's `description`. A `$ref` inside a Shape is not a reference in this sense
+(section 3.8).
 
 A document that a reference identifies need not be a Schema. Only the referenced values, and
 what they contain, become part of the resolved tree.
@@ -416,13 +420,11 @@ A Schema conforms when all of these hold:
      `enum`, its `repeatable` is not `true`, none of its `values` is the empty string, it
      has no `default`, and its `required` is `true` exactly where `text` is not among its
      `values` (section 3.5);
+   - every field name of `statuses` is an exit status key (section 3.6) or `default`.
 6. The resolved tree is finite: no reference is reached again from inside its own referenced
    value. This limits only the tree. Values under `definitions` that the tree does not use
    can refer to each other in a cycle.
-7. In the resolved tree, every status entry has the fields section 3.4 requires of it, has no
-   other field, and gives each field a value of the form section 3.4 states. Every field name
-   of `statuses` is an exit status key (section 3.6) or `default`.
-8. Every Shape in the resolved tree conforms as section 3.8 states.
+7. Every Shape in the resolved tree conforms as section 3.8 states.
 
 A reference, or a `$ref` in a Shape, can point outside the Schema's own document, so whether
 a Schema conforms depends on the documents these identify as they are when they are
@@ -545,14 +547,8 @@ Schemas that differ only in these describe the same command lines.
               }
             },
             "6": {
-              "description": "Too many lists in the last minute.",
-              "shape": {
-                "type": "object",
-                "properties": {
-                  "retry-after": { "type": "string", "format": "duration" }
-                },
-                "required": ["retry-after"]
-              }
+              "$ref": "#/definitions/rate-limited",
+              "description": "Too many lists in the last minute."
             },
             "default": { "description": "Refused or failed; the reason is on standard error." }
           }
@@ -569,10 +565,21 @@ Schemas that differ only in these describe the same command lines.
               "0": {
                 "description": "The message was shown.",
                 "shape": { "$ref": "#/definitions/message-summary" }
-              }
+              },
+              "6": { "$ref": "#/definitions/rate-limited" }
             }
           }
         }
+      }
+    },
+    "rate-limited": {
+      "description": "Too many requests in the last minute.",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "retry-after": { "type": "string", "format": "duration" }
+        },
+        "required": ["retry-after"]
       }
     },
     "message-summary": {
@@ -592,10 +599,12 @@ The Action `list` offers the values `text`, `json` and `csv` of `format`, and wr
 Default Format where `format` is not given; the `description` of its `format` says how `csv`
 carries the data. `show` offers `yaml` and `json`, not `text`, so its `format` is
 `required`; like every `format` Flag node, it has no `default`. For exit status 0, both give
-the Shape kept under `definitions` as `message-summary`, `list` once for each message. On
-exit status 6, the data `list` writes is an object with `retry-after`, as the Specification,
-section 4 advises; under `json` it is that object. Every other exit status of `list` falls
-under its `default` entry, which gives no Shape. Where `limit` is not given, `list` acts on
+the Shape kept under `definitions` as `message-summary`, `list` once for each message. For
+exit status 6, both give by reference the Status node kept under `definitions` as
+`rate-limited`, `list` with a `description` of its own that replaces the node's: the data
+each writes is an object with `retry-after`, as the Specification, section 4 advises; under
+`json` it is that object. Every other exit status of `list` falls under its `default` Status
+node, which gives no Shape. Where `limit` is not given, `list` acts on
 `50`, written as a JSON string. `outbox alice message create` lists no `format`, so it
 offers `text` alone (section 3.5).
 
@@ -662,5 +671,5 @@ where the CLI reads that Segment the same way, as section 6.3 of the Specificati
 the CLI's other duties.
 
 The same holds for what a Schema says an Action prints. A Caller cannot rely on a Shape or on
-the `description` of a status entry more than on the rest of the Schema. A CLI gateway may
+the `description` of a Status node more than on the rest of the Schema. A CLI gateway may
 check what the CLI behind it prints against a Shape, but nothing requires it to.
