@@ -121,11 +121,14 @@ The Resolved Format of a command line is the Format asked for, where the CLI acc
 1. An Action is found and offers the Format asked for: that Format.
 2. No Action is found on a conforming command line, and the CLI can write the Format asked
    for: that Format. The exit status is as section 3.2 gives.
-3. Every other command line the CLI refuses has no Resolved Format: `format` is refused
-   (section 3.2), which includes bare use of an Action that does not offer `text`; no Action
-   is found and case 2 does not hold, as where `format` is one that is never accepted
-   (above); or the command line does not conform, since with no Parse the CLI cannot tell
-   whether `format` was given.
+3. In every other case there is none: `format` is refused (section 3.2), which includes bare
+   use of an Action that does not offer `text`; no Action is found and the CLI cannot write
+   the Format asked for, or `format` is one that is never accepted (above); or the command
+   line does not conform and is refused, since with no Parse the CLI cannot tell whether
+   `format` was given.
+
+A refusal for any other reason, such as a rate limit (exit status 6), keeps the Resolved
+Format of case 1 or 2, so its standard output is empty or in that Format.
 
 The rules on standard output are these:
 
