@@ -103,7 +103,7 @@ with exit status 2 each of these, a `format` it does not accept:
 
 Leaving `format` out on an Action that does not offer `text` falls under the first case,
 since it asks for `text` (section 3.1). What standard output holds on each of these
-refusals, and where no Action is found, is set out in section 3.3.
+refusals, and also where no Action is found at all, is set out in section 3.3.
 
 Where no Action is found on a conforming command line, as where the Path names no Resource,
 `format` is not refused: the CLI exits with the status the Specification gives for that
