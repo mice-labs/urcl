@@ -341,7 +341,7 @@ itself or exits with 1.
   Such a refusal falls under case 2 whether or not an Action exists, so where `format`
   names a Format the Action does not offer and the CLI refuses for another reason before
   finding the Action and can write that Format, the refusal may be in that Format. The
-  bullets of the situations with no Resolved Format, the paragraph of section 3.2 on a
-  refusal without an Action, whose exit status is still the Specification's for that refusal
-  and never 2 on account of `format`, and the decision text above use the same wording. No
-  other rule and no requirement strength changed (urcl-ezr).
+  second and third bullets of the situations with no Resolved Format, the paragraph of
+  section 3.2 on a refusal without an Action, whose exit status is still the Specification's
+  for that refusal and never 2 on account of `format`, and the decision text above use the
+  same wording. No other rule and no requirement strength changed (urcl-ezr).

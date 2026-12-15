@@ -25,13 +25,14 @@ description per response, not in one map at the root.
 The key `default` in `statuses` describes every exit status the Action does not list, 0
 included, as OpenAPI's `default` response covers every response not declared; an Action
 with `statuses` SHOULD list 0, so that `default` describes its refusals and failures. The
-refusals a CLI gives before it finds an Action, where the Path names no Resource or the
-Resource takes no such Action, get no node of their own. As OpenAPI describes shared errors
-on every operation, they are described on the Actions, under their exit status or under
-`default`, if at all, and a Schema that describes them SHOULD give the same Shape on every
-Action that describes that exit status: a CLI that has found no Action cannot choose one
-Action's Shape over another's. A SHOULD on a Schema is advice to its author, not a
-conformance rule, so a Schema that does not follow either SHOULD still conforms (urcl-ezr).
+refusals a CLI gives before it finds an Action, as where the Path names no Resource, the
+Resource takes no such Action or the CLI refuses before it looks for one, such as on a rate
+limit (exit status 6), get no node of their own. As OpenAPI describes shared errors on every
+operation, they are described on the Actions, under their exit status or under `default`,
+if at all, and a Schema that describes them SHOULD give the same Shape on every Action that
+describes that exit status: a CLI that has found no Action cannot choose one Action's Shape
+over another's. A SHOULD on a Schema is advice to its author, not a conformance rule, so a
+Schema that does not follow either SHOULD still conforms (urcl-ezr).
 
 `format` chooses only how output is serialised, not what it holds: whichever values of
 `format` a CLI offers, it SHOULD write the same fields and values whichever Format is given;
@@ -241,5 +242,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   as the reason for reading an Action node that lists no `format` Flag as offering `text`
   alone: every Action offers at least one value of `format`, and that reading is the
   Schema's own, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
+  rule changed (urcl-ezr).
+- 2026-12-15: the decision text above no longer reads as listing every refusal given before
+  an Action is found as one where the Path names no Resource or the Resource takes no such
+  Action; a refusal the CLI gives before it looks for an Action, such as on a rate limit
+  (exit status 6), is one too, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
   rule changed (urcl-ezr).
