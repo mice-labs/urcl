@@ -320,9 +320,9 @@ them too. Describing them is optional; where a Caller needs them described, the 
 give the same Shape on every Action that describes that exit status, since a CLI that has
 found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
-Where an Action is found and the `format` given, or `text` where none is given, is refused
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies: there is no
-Resolved Format, and standard output is empty (section 3.3 there).
+Where `format` is refused ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no
+Shape applies: there is no Resolved Format, and standard output is empty (section 3.3
+there).
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
