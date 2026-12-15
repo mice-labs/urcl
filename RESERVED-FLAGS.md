@@ -95,8 +95,9 @@ the Action requires one:
 - `--format` with no value;
 - `--format=`, with an empty value;
 - `format` given more than once;
-- `format` not given, on an Action that offers values of `format` but not the Default Format
-  (section 3.3).
+- no `format` at all, on an Action that offers values of `format` but not `text`. Leaving
+  `format` out asks for the Default Format (section 3.3), which is `text`, and that Action
+  cannot write it, so `format` is required there.
 
 `format` is judged only once an Action is found, since the Path is judged before it
 (Specification, section 4). Where no Action is found, as where the Path names no Resource,
