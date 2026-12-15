@@ -291,10 +291,10 @@ the Resolved Format:
   [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard output be in the
   Resolved Format, which under these values is exactly one document, so a Shape for 0 says
   only which document. A Shape for 0 also covers the document an Action with nothing to
-  report writes, which the CLI chooses. On any other exit status, under `json` and `yaml` a
-  Shape forbids empty standard output, where that section alone allows it; this is intended
-  (urcl-ezr). Under `toon`, empty standard output is the document of the empty object, per
-  version 4.4 of the TOON specification.
+  report writes. On any other exit status, under `json` and `yaml` a Shape forbids empty
+  standard output, where that section alone allows it; this is intended (urcl-ezr). Under
+  `toon`, empty standard output is the document of the empty object, per version 4.4 of the
+  TOON specification.
 - Under a value of the CLI's own, such as `csv`, the Shape describes the data that Format
   holds, and how the Format carries it is for the CLI to say, in the `description` of the
   `format` Flag node (section 3.5). This document defines no reading of such a Format as a
