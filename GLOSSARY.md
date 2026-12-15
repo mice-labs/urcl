@@ -77,9 +77,25 @@ A token after the Action that carries what a command line says beyond its Path a
 _Avoid_: option, switch, argument, parameter
 
 **Reserved Flag**:
-A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI need not
-offer it.
+A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI chooses
+which of its values it offers on each Action; the rules that bind every CLI whatever it
+chooses are named in the Flag's own section of `RESERVED-FLAGS.md`.
 _Avoid_: standard flag, standardized flag, common flag, global flag, header
+
+**Format**:
+A value of the `format` Flag, naming a representation of what a CLI writes to standard
+output, such as `json` or `text`.
+_Avoid_: media type, content type, encoding
+
+**Default Format**:
+The Format of standard output where `format` is not given, the same for every Action.
+`RESERVED-FLAGS.md`, section 3.1 says which Format it is.
+_Avoid_: the default, plain output
+
+**Resolved Format**:
+The Format a CLI writes standard output in for one command line that has one. Which command
+lines have one, and how it is resolved, is set out in `RESERVED-FLAGS.md`, section 3.3.
+_Avoid_: effective format, negotiated format, output format
 
 ### Deciding who may run one
 
@@ -111,10 +127,22 @@ The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:
-A description of command lines for one CLI, in the format `SCHEMA.md` defines.
+A description of command lines for one CLI and of what their Actions print, in the format
+`SCHEMA.md` defines.
 _Avoid_: manifest, grammar, API, interface
 
 **Label**:
 The word a Schema gives to the Ids at one position in a Path, such as `owner` for `bob` in
 `inbox bob`.
 _Avoid_: name, parameter, variable
+
+**Shape**:
+A description of the data standard output carries on an exit status, written as a JSON
+Schema.
+_Avoid_: schema (alone), type, model
+
+**Status node**:
+The part of a Schema that says what one exit status of an Action means, or under `default`
+what every status the Action does not list means, and can give a Shape; a reference can give
+one on many Actions.
+_Avoid_: response, status code
