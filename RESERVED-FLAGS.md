@@ -112,9 +112,9 @@ refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 ### 3.3 Standard output
 
 Standard output is either empty or exactly what the Caller asked for (urcl-ezr). The Format
-asked for is the one the value of `format` names where `format` is given once with a value
-that is not empty, or `text` where `format` is not given (section 3.1). A command line where
-`format` has no value, an empty value or is given more than once asks for no Format.
+asked for is the one the value of `format` names, or `text` where `format` is not given
+(section 3.1). A `format` with no value, an empty value or given more than once is never
+accepted, so such a command line has no Resolved Format.
 
 The Resolved Format of a command line is the Format asked for, where the CLI accepts it:
 
@@ -124,9 +124,9 @@ The Resolved Format of a command line is the Format asked for, where the CLI acc
    gives.
 3. Every other command line the CLI refuses has no Resolved Format: `format` is refused
    (section 3.2), which includes bare use of an Action that does not offer `text`; no Action
-   is found and case 2 does not hold, as where the command line asks for no Format; or the
-   command line does not conform, since with no Parse the CLI cannot tell whether `format`
-   was given.
+   is found and case 2 does not hold, as where `format` is one that is never accepted
+   (above); or the command line does not conform, since with no Parse the CLI cannot tell
+   whether `format` was given.
 
 The rules on standard output are these:
 
