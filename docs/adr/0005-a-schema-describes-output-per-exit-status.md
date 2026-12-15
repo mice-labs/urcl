@@ -33,16 +33,16 @@ Action that describes that exit status: a CLI that has found no Action cannot ch
 Action's Shape over another's. A SHOULD on a Schema is advice to its author, not a
 conformance rule, so a Schema that does not follow either SHOULD still conforms (urcl-ezr).
 
-`format` chooses only how output is serialised, not what it holds: where a CLI offers
-`format`, it SHOULD write the same fields and values whichever Format is given; a CLI that
-wants output with a different set of fields SHOULD offer another Flag for it, not a value of
-`format`; and where a Format cannot hold an Action's data, the CLI SHOULD offer a different
-Action or another Flag that chooses the fields, not a cut-down view under that Format
-(`RESERVED-FLAGS.md`, section 3.1). A Caller picks a Format for the parser it has, not for
-the data it wants, so the data should not depend on that choice; a different set of fields
-is a different request, which another Flag states. One Shape per exit status builds on that
-SHOULD: a CLI whose Formats carry different data on one exit status cannot be described
-exactly by a Schema (urcl-ezr).
+`format` chooses only how output is serialised, not what it holds: whichever values of
+`format` a CLI offers, it SHOULD write the same fields and values whichever Format is given;
+a CLI that wants output with a different set of fields SHOULD offer another Flag for it, not
+a value of `format`; and where a Format cannot hold an Action's data, the CLI SHOULD offer a
+different Action or another Flag that chooses the fields, not a cut-down view under that
+Format (`RESERVED-FLAGS.md`, section 3.1). A Caller picks a Format for the parser it has,
+not for the data it wants, so the data should not depend on that choice; a different set of
+fields is a different request, which another Flag states. One Shape per exit status builds
+on that SHOULD: a CLI whose Formats carry different data on one exit status cannot be
+described exactly by a Schema (urcl-ezr).
 
 A Shape is JSON Schema whole because Callers, code generators and models already read it;
 MCP's `outputSchema` is one. Its `$ref` is JSON Schema's own, starting from the document

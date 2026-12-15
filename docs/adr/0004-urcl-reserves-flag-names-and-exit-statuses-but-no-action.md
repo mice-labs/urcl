@@ -31,14 +31,15 @@ refused, and the CLI exits with the status the Specification gives, such as 3, w
 One rule holds for a Caller: standard output is either empty or exactly what it asked for,
 the Format `format` names, or the Default Format where `format` is not given. A `format`
 that is given never falls back to the Default Format. So on a refused `format` standard
-output is empty; where no Action is found and `format` is given, it is empty or in the
-Format the value names, a reserved value and a value of the CLI's own alike; and where a CLI
-refuses a command line that does not conform, it is empty, since there is no Parse in which
-to find `format`. One the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
-The exit status does not say why a command line was refused, so a Caller could not trust
-standard output on any refusal if some refusals wrote it in another Format than the one
-asked for. What went wrong goes to standard error, in a form URCL does not define. The
-cases are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+output is empty; where no Action is found, it is empty or in the Format the value of
+`format` names, a reserved value and a value of the CLI's own alike, or in `text` where
+`format` is not given; and where a CLI refuses a command line that does not conform, it is
+empty, since there is no Parse in which to find `format`. One the CLI accepts, such as
+`--help`, is outside `RESERVED-FLAGS.md`. The exit status does not say why a command line
+was refused, so a Caller could not trust standard output on any refusal if some refusals
+wrote it in another Format than the one asked for. What went wrong goes to standard error,
+in a form URCL does not define. The cases are stated once, in `RESERVED-FLAGS.md`, section
+3.3 (urcl-ezr).
 
 A value of the CLI's own names the same Format on every Action that offers it, a CLI
 gateway's included; the fields differ with the data, the layout does not. One name with two
