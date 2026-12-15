@@ -153,8 +153,7 @@ or `yaml`, where section 3.1 defines one text or one document.
 
 Where an Action has nothing to report on exit status 0, its standard output is still in the
 Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
-empty object or the Member it acted on, is the CLI's choice, and its Schema's Shape for exit
-status 0 can describe it. URCL fixes none (urcl-ezr).
+empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
 
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
 section 4). A Schema can list the values of `format` an Action offers and describe the data
