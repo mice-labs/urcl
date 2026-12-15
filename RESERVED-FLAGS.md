@@ -113,8 +113,8 @@ refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 
 Standard output is either empty or exactly what the Caller asked for (urcl-ezr). The Format
 asked for is the one the value of `format` names, or `text` where `format` is not given
-(section 3.1). A `format` with no value, an empty value or given more than once is never
-accepted, so such a command line has no Resolved Format.
+(section 3.1). A `format` with no value, an empty value or given more than once is malformed
+and names no Format.
 
 The Resolved Format of a command line is the Format asked for, where the CLI accepts it:
 
@@ -122,12 +122,12 @@ The Resolved Format of a command line is the Format asked for, where the CLI acc
 2. No Action is found on a conforming command line, and the CLI can write the Format asked
    for: that Format. The exit status is as section 3.2 gives.
 
-A command line has no Resolved Format in three situations only:
+A command line has no Resolved Format where:
 
-- `format` is refused (section 3.2), which includes bare use of an Action that does not
-  offer `text`.
-- No Action is found, and either the CLI cannot write the Format asked for or `format` is
-  one that is never accepted (above).
+- `format` is malformed.
+- An Action is found and does not offer the Format asked for. This includes bare use of an
+  Action that does not offer `text`.
+- No Action is found and the CLI cannot write the Format asked for.
 - The command line does not conform and the CLI refuses it, since with no Parse the CLI
   cannot tell whether `format` was given.
 
@@ -163,7 +163,7 @@ Without `format`, a Caller gets what it would get with `--format=text`: standard
 standard output (section 3.2), whichever Action it reaches (urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, it has no Resolved Format (the third situation above). Where the CLI
+the CLI refuses it, it has no Resolved Format (the last situation above). Where the CLI
 accepts it (Specification, section 4, item 5), such as `--help`, it is outside this
 document. This document binds only the refusal of such a command line, so that it constrains
 none of the forms the Specification lets a CLI accept.
