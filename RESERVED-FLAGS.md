@@ -111,32 +111,28 @@ refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 
 ### 3.3 Standard output
 
-Standard output is either empty or exactly what the Caller asked for: the Format `format`
-names, or the Default Format (section 3.1) where `format` is not given. A `format` that is
-given never falls back to the Default Format (urcl-ezr). By case:
+Standard output is either empty or exactly what the Caller asked for (urcl-ezr). The Format
+asked for is the one the value of `format` names, or `text` where `format` is not given
+(section 3.1).
 
-1. An Action is found and the `format` given, or `text` where none is given, is accepted:
-   standard output is in that Format.
-2. An Action is found and the `format` given, or `text` where none is given, is refused
-   (section 3.2): standard output MUST be empty. This includes bare use of an Action that
-   does not offer `text`.
-3. No Action is found on a conforming command line: the exit status is as section 3.2
-   gives, and standard output MUST be empty or in the Format the value of `format` names, a
-   reserved value and a value of the CLI's own alike, or in `text` where `format` is not
-   given. A CLI that offers the value given, or `text` where none is given, on no Action or
-   cannot write it, or that finds `--format` with no value, `--format=` or `format` given
-   more than once, MUST write nothing there.
-4. The CLI refuses a command line that does not conform: standard output MUST be empty,
-   since with no Parse the CLI cannot tell whether `format` was given.
+The Resolved Format of a command line is the Format asked for, where the CLI accepts it:
 
-The Resolved Format of a command line is the Format its case names: in case 1 the Format
-accepted, and in case 3 the Format the value of `format` names where `format` is given once
-with a value that names one, or `text` where `format` is not given. Every other command line
-has none, cases 2 and 4 included. The rules on standard output are these:
+1. An Action is found and offers the Format asked for: that Format.
+2. No Action is found on a conforming command line, and the CLI offers the Format asked for
+   on at least one Action and can write it: that Format. The exit status is as section 3.2
+   gives.
+3. Every other command line the CLI refuses has no Resolved Format: `format` is refused
+   (section 3.2), which includes bare use of an Action that does not offer `text`; no Action
+   is found and case 2 does not hold, as where `format` has no value, an empty value or is
+   given more than once; or the command line does not conform, since with no Parse the CLI
+   cannot tell whether `format` was given.
+
+The rules on standard output are these:
 
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
-- Where a command line has no Resolved Format, standard output MUST be empty.
+- Where a command line has no Resolved Format, standard output MUST be empty. A `format`
+  that is given never falls back to `text`.
 
 What went wrong can go to standard error, where the Specification, section 4 has a CLI give
 the reason for a non-zero exit status, in a form URCL does not define (urcl-ezr).
@@ -159,7 +155,7 @@ Without `format`, a Caller gets what it would get with `--format=text`: standard
 standard output (section 3.2), whichever Action it reaches (urcl-ezr).
 
 A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, it has no Resolved Format (case 4). Where the CLI accepts it
+the CLI refuses it, it has no Resolved Format (case 3). Where the CLI accepts it
 (Specification, section 4, item 5), such as `--help`, it is outside this document. This
 document binds only the refusal of such a command line, so that it constrains none of the
 forms the Specification lets a CLI accept.
