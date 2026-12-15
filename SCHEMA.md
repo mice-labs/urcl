@@ -184,7 +184,9 @@ values of `format` the Action offers, and an Action whose `flags` does not list 
 offers none. The Schema does not say what a value means: a reserved value, such as `json` or
 `text`, means what `RESERVED-FLAGS.md`, section 3.1 says, and for a value of the CLI's own,
 the `description` of the `format` Flag node says what the Format is and how it carries the
-data a Shape describes (section 3.8).
+data a Shape describes (section 3.8). Such a value names one Format on every Action that
+offers it (`RESERVED-FLAGS.md`, section 3.1), so these descriptions describe one Format
+across the Schema (urcl-ezr).
 
 The `format` Flag node has no `default`: where `format` is not given, standard output is
 in the Default Format ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), on every
@@ -313,10 +315,9 @@ them too. Describing them is optional; where a Caller needs them described, the 
 give the same Shape on every Action that describes that exit status, since a CLI that has
 found no Action cannot choose one Action's Shape over another's (urcl-ezr).
 
-Where `format` itself is refused, which happens only once an Action is found
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies. The refused
-`format` resolves to the Default Format (section 3.3 there), and the Action's Shapes do not
-describe what the CLI writes there.
+Where an Action is found and a `format` that was given is refused
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no Shape applies: there is no
+Resolved Format, and standard output is empty (section 3.3 there).
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would

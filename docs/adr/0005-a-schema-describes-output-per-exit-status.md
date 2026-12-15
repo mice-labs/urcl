@@ -72,9 +72,8 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. Where an Action is found, a refused `format` resolves to
-the Default Format (`RESERVED-FLAGS.md`, section 3.3), and an Action's Shapes do not
-describe what a CLI writes on a refused `format`
+form and not as a normative rule. Where an Action is found and a given `format` is refused,
+standard output is empty (`RESERVED-FLAGS.md`, section 3.3), so no Shape applies
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -216,3 +215,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   then needs no Schema to know what Format it gets without `format`. The decision text
   above was rewritten in place to this form; the amendments above that speak of an Action's
   Default Format describe earlier forms. `urcl-schema` stays `"0.1"` (urcl-ezr).
+- 2026-12-14: a given `format` never falls back to the Default Format, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records: on a
+  refused `format` standard output is empty, and where no Action is found it is empty or in
+  the Format the value of `format` names. The decision text above no longer says a refused
+  `format` resolves to the Default Format, and the amendments above that say so describe
+  earlier forms. The SHOULD of one Shape on every Action for a refusal given before an
+  Action is found now matters more, since such a refusal can be in `json`. `urcl-schema`
+  stays `"0.1"` (urcl-ezr).
