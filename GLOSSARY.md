@@ -142,6 +142,7 @@ Schema.
 _Avoid_: schema (alone), type, model
 
 **Status node**:
-The part of a Schema that says what one exit status of an Action means, and can give its
-Shape; a reference can give one on many Actions.
+The part of a Schema that says what one exit status of an Action means, or under `default`
+what every status the Action does not list means, and can give a Shape; a reference can give
+one on many Actions.
 _Avoid_: response, status code

@@ -55,7 +55,7 @@ compares them after JSON unescaping, code point by code point.
 ## 3. The tree
 
 In the tables below, a map is a JSON object whose field names are chosen by the Schema's
-author, within section 3.4 for `statuses`, and whose values are nodes of one kind. A field
+author, or for `statuses` by section 3.4, and whose values are nodes of one kind. A field
 marked required is present in every node of that kind; any other field can be left out.
 
 ### 3.1 The root
@@ -316,13 +316,14 @@ A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing 
 or an Id that picks out no Member. A CLI can also refuse a conforming command line before it
 finds an Action, such as with 3 where the Path names no Resource, or with 2 where the
 Resource takes no such Action (Specification, section 4). The refusal of a command line that
-does not conform is not among them, and no Shape covers it. The Schema has no node for these
-refusals. Where it describes them, it does so on its Actions, under that exit status or under
-`default`, as OpenAPI describes shared errors on every operation, and a Shape there covers
-them too. Describing them is optional; where a Caller needs them described, the Schema SHOULD
-give the same Shape on every Action that describes that exit status, since a CLI that has
-found no Action cannot choose one Action's Shape over another's (urcl-ezr). A reference
-(section 4) to one Status node, given on each of those Actions, is how a Schema does this.
+does not conform is not among them, and no Shape covers it. The Schema has no node of its own
+for these refusals. Where it describes them, it does so on its Actions, under that exit
+status or under `default`, as OpenAPI describes shared errors on every operation, and a Shape
+there covers them too. Describing them is optional; where a Caller needs them described, the
+Schema SHOULD give the same Shape on every Action that describes that exit status, since a
+CLI that has found no Action cannot choose one Action's Shape over another's (urcl-ezr). A
+reference (section 4) to one Status node, given on each of those Actions, is one way a
+Schema does this.
 
 Where `format` is refused ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no
 Shape applies: there is no Resolved Format, and standard output is empty (section 3.3
@@ -604,9 +605,9 @@ exit status 6, both give by reference the Status node kept under `definitions` a
 `rate-limited`, `list` with a `description` of its own that replaces the node's: the data
 each writes is an object with `retry-after`, as the Specification, section 4 advises; under
 `json` it is that object. Every other exit status of `list` falls under its `default` Status
-node, which gives no Shape. Where `limit` is not given, `list` acts on
-`50`, written as a JSON string. `outbox alice message create` lists no `format`, so it
-offers `text` alone (section 3.5).
+node, which gives no Shape. Where `limit` is not given, `list` acts on `50`, written as a
+JSON string. `outbox alice message create` lists no `format`, so it offers `text` alone
+(section 3.5).
 
 Described:
 

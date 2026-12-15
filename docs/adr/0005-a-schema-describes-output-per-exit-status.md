@@ -9,10 +9,9 @@ parse the result and generate code for it. So an Action node gains one optional 
 `statuses`, a map of Status nodes, a sixth kind of node, which says what some or all of the
 Action's exit statuses mean; each Status node can give a Shape of the data standard output
 holds on that exit status. A Shape is a JSON Schema, draft 2020-12, embedded whole, and not
-a node. Which values of `format` the Action offers, the
-Schema says by listing `format` in the Action's `flags` as an ordinary `enum` Flag, whose
-`values` are the values offered; a Flag node gains an optional `default` for every Flag that
-takes a value, `format` excepted.
+a node. Which values of `format` the Action offers, the Schema says by listing `format` in
+the Action's `flags` as an ordinary `enum` Flag, whose `values` are the values offered; a
+Flag node gains an optional `default` for every Flag that takes a value, `format` excepted.
 
 A Shape is given per exit status, not per Format, because `format` chooses only the
 serialisation: every Format of an Action carries the same data, so one Shape describes it
