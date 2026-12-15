@@ -67,9 +67,9 @@ and 5). Every Action offers at least one value of `format` (`RESERVED-FLAGS.md`,
 3.1), and a Schema reads an Action node whose `flags` does not list `format` as if it listed
 one whose `values` are `text` alone, a reading of the Schema's own: section 6 of `SCHEMA.md`
 passes `--format=text` on it and fails every other `format`. The order of `values` carries
-no meaning. A `default` is allowed only on a Flag with a `type`, is a value
-that `type` matches, and is not given with `required: true`, where it would never apply. It
-takes no part in which command lines a Schema describes.
+no meaning. A `default` is allowed only on a Flag with a `type`, is a value that `type`
+matches, and is not given with `required: true`, where it would never apply. It takes no part
+in which command lines a Schema describes.
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
@@ -238,3 +238,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   described. The rules that a `format` node has no `default` and has `required: true`
   exactly where `text` is not among its `values` are unchanged. The decision text above was
   reworded to match. `urcl-schema` stays `"0.1"` and no exit status is added (urcl-ezr).
+- 2026-12-14: the decision text above no longer gives "such an Action offers `text` alone"
+  as the reason for reading an Action node that lists no `format` Flag as offering `text`
+  alone: every Action offers at least one value of `format`, and that reading is the
+  Schema's own, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records. No
+  rule changed (urcl-ezr).

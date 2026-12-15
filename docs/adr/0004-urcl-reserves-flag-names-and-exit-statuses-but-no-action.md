@@ -316,3 +316,9 @@ itself or exits with 1.
   3.3 on standard output are unchanged; `urcl-schema` stays `"0.1"` and no exit status is
   added. The amendments above that speak of an Action that offers no value of `format`, or
   of a fifth refused case, describe earlier forms (urcl-ezr).
+- 2026-12-14: the wording of an Action for which the CLI chooses no value of `format` went:
+  every Action offers at least one value of `format`, and which ones is the CLI's choice for
+  each Action (`RESERVED-FLAGS.md`, section 3.1). Reading an Action node that lists no
+  `format` Flag as offering `text` alone is now the Schema's own, stated only in `SCHEMA.md`,
+  section 3.5. No rule changed; the amendment above that speaks of an Action for which the
+  CLI chooses no value of `format` uses the earlier wording (urcl-ezr).
