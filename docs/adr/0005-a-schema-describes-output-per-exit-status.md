@@ -63,10 +63,11 @@ is not given, the CLI acts as if `--format=text` were given, on every Action
 (`RESERVED-FLAGS.md`, section 3.1), so the `format` node has no `default`, and its
 `required` is `true` exactly where `text` is not among its `values`, which makes `format`
 not given there a command line the Schema does not describe too (`SCHEMA.md`, sections 3.5
-and 5). An Action node whose `flags` does not list `format` is read as if it listed one
-whose `values` are `text` alone, since such an Action offers `text` alone: section 6 of
-`SCHEMA.md` passes `--format=text` on it and fails every other `format`. The order of
-`values` carries no meaning. A `default` is allowed only on a Flag with a `type`, is a value
+and 5). Every Action offers at least one value of `format` (`RESERVED-FLAGS.md`, section
+3.1), and a Schema reads an Action node whose `flags` does not list `format` as if it listed
+one whose `values` are `text` alone, a reading of the Schema's own: section 6 of `SCHEMA.md`
+passes `--format=text` on it and fails every other `format`. The order of `values` carries
+no meaning. A `default` is allowed only on a Flag with a `type`, is a value
 that `type` matches, and is not given with `required: true`, where it would never apply. It
 takes no part in which command lines a Schema describes.
 

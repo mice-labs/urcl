@@ -181,14 +181,16 @@ A Schema states no rule that involves two Flags, such as "exactly one of these".
 `format`, the Reserved Flag ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md)), is listed in an
 Action node's `flags` like any other Flag. Where it is listed, its node has the `type` `enum`
 and is not `repeatable`, and none of its `values` is empty (section 5). Its `values` are the
-values of `format` the Action offers. An Action node whose `flags` does not list `format` is
-read as if it listed `"format": {"type": "enum", "values": ["text"]}`: it offers `text`
-alone, as `RESERVED-FLAGS.md`, section 3.1 has it (urcl-ezr). The Schema does not say what
-a value means: a reserved value, such as `json` or `text`, means what `RESERVED-FLAGS.md`,
-section 3.1 says, and for a value of the CLI's own, the `description` of the `format` Flag
-node says what the Format is and how it carries the data a Shape describes (section 3.8).
-A value of `format` means one Format across the CLI (`RESERVED-FLAGS.md`, section 3.1), so
-these descriptions describe one Format across the Schema (urcl-ezr).
+values of `format` the Action offers. Every Action offers at least one value of `format`
+(`RESERVED-FLAGS.md`, section 3.1), and this document reads an Action node whose `flags`
+does not list `format` as if it listed `"format": {"type": "enum", "values": ["text"]}`:
+that Action offers `text` alone. This reading is the Schema's own, not a rule of
+`RESERVED-FLAGS.md` (urcl-ezr). The Schema does not say what a value means: a reserved
+value, such as `json` or `text`, means what `RESERVED-FLAGS.md`, section 3.1 says, and for
+a value of the CLI's own, the `description` of the `format` Flag node says what the Format
+is and how it carries the data a Shape describes (section 3.8). A value of `format` means
+one Format across the CLI (`RESERVED-FLAGS.md`, section 3.1), so these descriptions
+describe one Format across the Schema (urcl-ezr).
 
 The `format` Flag node has no `default`: where `format` is not given, the CLI acts as if
 `--format=text` were given ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so

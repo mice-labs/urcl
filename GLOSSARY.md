@@ -78,7 +78,8 @@ _Avoid_: option, switch, argument, parameter
 
 **Reserved Flag**:
 A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI chooses
-which of its values it offers, and may choose none.
+which of its values it offers on each Action; the rules that bind every CLI whatever it
+chooses are named in the Flag's own section of `RESERVED-FLAGS.md`.
 _Avoid_: standard flag, standardized flag, common flag, global flag, header
 
 **Format**:

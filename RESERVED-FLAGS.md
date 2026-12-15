@@ -19,9 +19,9 @@ A Reserved Flag serves the Caller, not a Decision. A reserved meaning is never a
 permit a command line that would be refused without it, so URCL reserves no Flag such as
 `--dry-run`, whose meaning would be a reason to permit one.
 
-A CLI chooses which values of a Reserved Flag it offers, and may choose none. Whatever it
-offers has the meaning given here. Some rules bind a CLI whichever values it chooses, none
-included; the Flag's own section says which.
+A CLI chooses which values of a Reserved Flag it offers on each Action. Whatever it offers
+has the meaning given here. Some rules bind every CLI whatever it chooses; the Flag's own
+section says which.
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -64,16 +64,15 @@ an Action is found can then be written in that Format (section 3.3, urcl-ezr).
 Where `format` is not given, the CLI acts exactly as if `--format=text` were given: `text`
 is the Default Format (urcl-ezr).
 
-A CLI chooses, for each Action, which values of `format` it offers. An Action for which the
-CLI chooses no value offers `text` alone, so `--format=text` is accepted there and every
-other value is refused (section 3.2). A CLI SHOULD offer `text` on every Action. An Action
-MAY offer values of `format` without `text` where it has no text output; `format` is then
-required on that Action, since leaving it out asks for `text` (section 3.2). Neither `json`
-nor `text` is required of a CLI.
+Every Action offers at least one value of `format`, and which ones is the CLI's choice for
+each Action. A CLI SHOULD offer `text` on every Action. An Action MAY offer values of
+`format` without `text` where it has no text output; `format` is then required on that
+Action, since leaving it out asks for `text` (section 3.2). Neither `json` nor `text` is
+required of a CLI.
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
-output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whichever
-values of `format` it chooses, none included.
+output by any other Flag, such as `--json` or `--output=json`. This binds every CLI,
+whichever values of `format` it offers.
 
 Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is for
 (urcl-ezr):
@@ -94,8 +93,8 @@ Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is fo
 
 ### 3.2 When `format` is refused
 
-`format` is never ignored. Every CLI, including one that chooses no value of `format` on any
-Action, MUST refuse with exit status 2 each of these, a `format` it does not accept:
+`format` is never ignored. Every CLI, whichever values of `format` it offers, MUST refuse
+with exit status 2 each of these, a `format` it does not accept:
 
 - a value the Action does not offer;
 - `--format` with no value;
