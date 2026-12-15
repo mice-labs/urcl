@@ -158,12 +158,5 @@ empty object or the Member it acted on, is the CLI's choice. URCL fixes none (ur
 The rule for standard output on exit status 6 is stated with that exit status (Specification,
 section 4).
 
-Without `format`, a Caller gets what it would get with `--format=text`: standard output in
-`text` or, on an Action that does not offer `text`, a refusal with exit status 2 and empty
-standard output (section 3.2), whichever Action it reaches (urcl-ezr).
-
-A command line that does not conform has no Parse. So no `format` can be found in it. Where
-the CLI refuses it, it has no Resolved Format (the last situation above). Where the CLI
-accepts it (Specification, section 4, item 5), such as `--help`, it is outside this
-document. This document binds only the refusal of such a command line, so that it constrains
-none of the forms the Specification lets a CLI accept.
+A command line that does not conform and that the CLI accepts (Specification, section 4, item
+5), such as `--help`, is outside this document.
