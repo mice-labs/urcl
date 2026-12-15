@@ -322,3 +322,11 @@ itself or exits with 1.
   `format` Flag as offering `text` alone is now the Schema's own, stated only in `SCHEMA.md`,
   section 3.5. No rule changed; the amendment above that speaks of an Action for which the
   CLI chooses no value of `format` uses the earlier wording (urcl-ezr).
+- 2026-12-15: where no Action is found on a conforming command line, the Format asked for
+  is the Resolved Format wherever the CLI can write it; the condition that the CLI offer
+  that Format on at least one Action was dropped from `RESERVED-FLAGS.md`, section 3.3,
+  case 2. A CLI, such as one a framework generates, may be able to write `json` for its own
+  refusals although no Action offers `json`, and may then do so; the Caller still gets
+  exactly what it asked for or nothing. Whether the CLI can write a Format there is the
+  CLI's own matter, and a CLI that cannot writes nothing. The exit status is unchanged
+  (urcl-ezr).
