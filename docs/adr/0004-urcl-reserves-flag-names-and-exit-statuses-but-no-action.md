@@ -37,8 +37,8 @@ refuses a command line that does not conform, it is empty, since there is no Par
 to find `format`. One the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
 The exit status does not say why a command line was refused, so a Caller could not trust
 standard output on any refusal if some refusals wrote it in another Format than the one
-asked for. What went wrong goes to standard error, which URCL does not constrain. The cases
-are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+asked for. What went wrong goes to standard error, in a form URCL does not define. The
+cases are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
 
 A value of the CLI's own names the same Format on every Action that offers it, a CLI
 gateway's included; the fields differ with the data, the layout does not. One name with two
@@ -281,10 +281,11 @@ itself or exits with 1.
 - 2026-12-14: standard output is either empty or exactly what the Caller asked for, the
   Format `format` names or the Default Format where `format` is not given, and a `format`
   that is given never falls back to the Default Format. On a refused `format` standard
-  output MUST be empty; this withdraws the 2026-12-12 rule, kept since as "a CLI may, but
-  need not, write standard output on a refusal of `format`", that let a CLI write what went
-  wrong there in the Default Format. The exit status does not say why a command line was
-  refused, so a Caller could not otherwise trust standard output on any refusal. Where no
+  output MUST be empty; this restores the requirement the 2026-12-10 amendment dropped, and
+  withdraws the 2026-12-12 rule, kept since as "a CLI may, but need not, write standard
+  output on a refusal of `format`", that let a CLI write what went wrong there in the
+  Default Format. The exit status does not say why a command line was refused, so a Caller
+  could not otherwise trust standard output on any refusal. Where no
   Action is found and `format` is given, standard output MUST be empty or in the Format the
   value names, a reserved value and a value of the CLI's own alike: the 2026-12-13 SHOULD
   limited to reserved values that at least one Action offers, and `text` in every other such

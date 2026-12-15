@@ -58,8 +58,8 @@ A CLI MAY offer values of its own, with no prefix and no registry. For such a va
 says what the format is. A value of the CLI's own MUST name the same Format on every Action
 of the CLI that offers it: the fields can differ from Action to Action, since Actions carry
 different data, but how the data is laid out does not. This binds a CLI gateway like any
-CLI, and lets a refusal given before an Action is found be written in that Format (section
-3.3) (urcl-ezr).
+CLI. A refusal given before an Action is found can then be written in that Format (section
+3.3, urcl-ezr).
 
 A CLI chooses, for each Action, which values of `format` it offers, possibly none. It SHOULD
 offer `text` on every Action. An Action MAY offer values of `format` without `text` where it
@@ -127,14 +127,14 @@ falls back to the Default Format (urcl-ezr). By case:
    is as section 3.2 gives, and standard output MUST be empty or in the Format the value of
    `format` names, a reserved value and a value of the CLI's own alike. A CLI that offers
    that value on no Action or cannot write it, or that finds `--format` with no value,
-   `--format=` or `format` given more than once, writes nothing there.
+   `--format=` or `format` given more than once, MUST write nothing there.
 5. The CLI refuses a command line that does not conform: standard output MUST be empty,
    since with no Parse the CLI cannot tell whether `format` was given.
 
-The Resolved Format of a command line is the Format its case names: in cases 1 and 4 the
-Format the value of `format` names, where `format` is given once with a value that names
-one, and in case 2 the Default Format. Every other command line has none, cases 3 and 5
-included. The rules on standard output are these:
+The Resolved Format of a command line is the Format its case names: in case 1 the Format
+the value of `format` names, in case 4 the same where `format` is given once with a value
+that names one, and in case 2 the Default Format. Every other command line has none, cases 3
+and 5 included. The rules on standard output are these:
 
 - On exit status 0, standard output MUST be in the Resolved Format.
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.

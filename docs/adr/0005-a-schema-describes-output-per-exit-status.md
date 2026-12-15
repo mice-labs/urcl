@@ -217,9 +217,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Default Format describe earlier forms. `urcl-schema` stays `"0.1"` (urcl-ezr).
 - 2026-12-14: a given `format` never falls back to the Default Format, as
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records: on a
-  refused `format` standard output is empty, and where no Action is found it is empty or in
-  the Format the value of `format` names. The decision text above no longer says a refused
-  `format` resolves to the Default Format, and the amendments above that say so describe
-  earlier forms. The SHOULD of one Shape on every Action for a refusal given before an
-  Action is found now matters more, since such a refusal can be in `json`. `urcl-schema`
-  stays `"0.1"` (urcl-ezr).
+  refused `format` standard output is empty, and where no Action is found and `format` is
+  given it is empty or in the Format the value of `format` names. The decision text above
+  no longer says a refused `format` resolves to the Default Format, and the amendments above
+  that say so describe earlier forms. The SHOULD of one Shape on every Action for a refusal
+  given before an Action is found now matters more, since such a refusal can now be in a
+  Format of the CLI's own as well as a reserved one. `urcl-schema` stays `"0.1"` (urcl-ezr).
