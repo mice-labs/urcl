@@ -328,5 +328,6 @@ itself or exits with 1.
   case 2. A CLI, such as one a framework generates, may be able to write `json` for its own
   refusals although no Action offers `json`, and may then do so; the Caller still gets
   exactly what it asked for or nothing. Whether the CLI can write a Format there is the
-  CLI's own matter, and a CLI that cannot writes nothing. The exit status is unchanged
-  (urcl-ezr).
+  CLI's own matter, and a CLI that cannot writes nothing. The decision text above is
+  unchanged, since it never carried that condition and `RESERVED-FLAGS.md` now matches it;
+  the exit status is unchanged (urcl-ezr).
