@@ -19,9 +19,9 @@ A Reserved Flag serves the Caller, not a Decision. A reserved meaning is never a
 permit a command line that would be refused without it, so URCL reserves no Flag such as
 `--dry-run`, whose meaning would be a reason to permit one.
 
-A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
-here. Some rules bind a CLI whether or not it offers the Flag; the Flag's own section says
-which.
+A CLI chooses which values of a Reserved Flag it offers, and may choose none. Whatever it
+offers has the meaning given here. Some rules bind a CLI whichever values it chooses, none
+included; the Flag's own section says which.
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -72,10 +72,11 @@ required on that Action, since leaving it out asks for `text` (section 3.2). Nei
 nor `text` is required of a CLI.
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
-output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whether or
-not it offers `format`.
+output by any other Flag, such as `--json` or `--output=json`. This binds a CLI whichever
+values of `format` it chooses, none included.
 
-Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
+Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is for
+(urcl-ezr):
 
 - `format` SHOULD choose only how the output is serialised; it is not a way to choose what
   the output holds.
@@ -93,8 +94,8 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
 
 ### 3.2 When `format` is refused
 
-`format` is never ignored. Every CLI, including one that offers `format` on no Action, MUST
-refuse with exit status 2 each of these, a `format` it does not accept:
+`format` is never ignored. Every CLI, including one that chooses no value of `format` on any
+Action, MUST refuse with exit status 2 each of these, a `format` it does not accept:
 
 - a value the Action does not offer;
 - `--format` with no value;
@@ -123,9 +124,9 @@ given never falls back to the Default Format (urcl-ezr). By case:
 3. No Action is found on a conforming command line: the exit status is as section 3.2
    gives, and standard output MUST be empty or in the Format the value of `format` names, a
    reserved value and a value of the CLI's own alike, or in `text` where `format` is not
-   given. A CLI that offers the value given on no Action or cannot write it, or that finds
-   `--format` with no value, `--format=` or `format` given more than once, MUST write
-   nothing there.
+   given. A CLI that offers the value given, or `text` where none is given, on no Action or
+   cannot write it, or that finds `--format` with no value, `--format=` or `format` given
+   more than once, MUST write nothing there.
 4. The CLI refuses a command line that does not conform: standard output MUST be empty,
    since with no Parse the CLI cannot tell whether `format` was given.
 

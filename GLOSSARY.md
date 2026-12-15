@@ -77,8 +77,8 @@ A token after the Action that carries what a command line says beyond its Path a
 _Avoid_: option, switch, argument, parameter
 
 **Reserved Flag**:
-A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI need not
-offer it.
+A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI chooses
+which of its values it offers, and may choose none.
 _Avoid_: standard flag, standardized flag, common flag, global flag, header
 
 **Format**:

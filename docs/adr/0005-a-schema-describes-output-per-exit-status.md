@@ -141,9 +141,10 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - A tool that copies referenced values into one document has to rewrite the `$ref`s of the
   Shapes it moves, since each keeps the base of the file it was written in.
 - A Caller without the Schema learns nothing from a status of 64 to 125.
-- Without `format`, a Caller gets what `--format=text` gets: the Default Format, `text`, on
-  every Action that offers it, or a refusal with exit status 2 and empty standard output on
-  one that does not; it needs no Schema to know which Format that is.
+- Without `format`, a Caller gets what `--format=text` gets (`RESERVED-FLAGS.md`, section
+  3.1): standard output in `text` on every Action that offers it, or a refusal with exit
+  status 2 and empty standard output on one that does not; it needs no Schema to know which
+  Format that is.
 - A CLI that offered a value `text` of its own with another meaning no longer conforms.
 - Streams of values (urcl-dxf), Formats such as `csv` and `tsv` (urcl-7pr), and decoupling
   the Schema format from the Specification (urcl-ad1) are left for later.

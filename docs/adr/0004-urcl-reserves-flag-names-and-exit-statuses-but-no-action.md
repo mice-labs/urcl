@@ -18,10 +18,10 @@ permit a command line that would be refused without it. That rules out Flags suc
 every CLI meaning it, and a CLI that did not would change Resources under it.
 
 `format` takes a value, `--format=json`, so that one Flag covers every format, and a CLI may
-offer values of its own. A CLI need not offer `format`, or any one value of it, but where it
-offers the Flag it gives it no other meaning. Whether or not it offers `format`, a CLI
-selects the format of standard output by no other Flag, so that a Caller never meets a
-second way of choosing it.
+offer values of its own. A CLI need not choose any value of `format`, but it gives `format`
+no other meaning. Whichever values of `format` it chooses, none included, a CLI selects the
+format of standard output by no other Flag, so that a Caller never meets a second way of
+choosing it.
 
 A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
 changed. Where no Action is found, as where the Path names no Resource, `format` is not
@@ -47,15 +47,15 @@ written in that Format (urcl-ezr).
 
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
 URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given, the
-CLI acts exactly as if `--format=text` were given: `text` is the Default Format, one Format
-for the whole of URCL and every Action, whether an Action is found or not. An Action for
-which the CLI chooses no value of `format` offers `text` alone. A CLI SHOULD offer `text` on
-every Action; an Action with no text output MAY offer values of `format` without `text`, and
-`format` is then required there, since leaving it out asks for `text`, which that Action
-refuses with exit status 2 like any value it does not offer. With one rule for every Action,
-a Caller needs no Schema to know what Format it gets without `format`, and the Default Format
-is stated once, in `RESERVED-FLAGS.md`, section 3.1, so a later version of the Specification
-can change it in one place (urcl-ezr).
+CLI acts exactly as if `--format=text` were given, which makes `text` the Default Format of
+`RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and every Action, whether
+an Action is found or not. An Action for which the CLI chooses no value of `format` offers
+`text` alone. A CLI SHOULD offer `text` on every Action; an Action with no text output MAY
+offer values of `format` without `text`, and `format` is then required there, since leaving
+it out asks for `text`, which that Action refuses with exit status 2 like any value it does
+not offer. With one rule for every Action, a Caller needs no Schema to know what Format it
+gets without `format`, and the Default Format is stated once, in `RESERVED-FLAGS.md`, section
+3.1, so a later version of the Specification can change it in one place (urcl-ezr).
 
 `format` chooses only how the output is serialised, not what it holds. The SHOULDs that
 follow rest on that convention. Under every Format a CLI offers for an Action, `text`
@@ -91,7 +91,7 @@ itself or exits with 1.
 - **`--accept`, after HTTP's `Accept` header.** Rejected because it names media types and a
   preference order, which a command line does not need, and `format` reads plainly.
 - **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
-  has no single JSON document to give. Whether offering `format` becomes a MUST is left for
+  has no single JSON document to give. Whether offering `json` becomes a MUST is left for
   later, with streams of values (urcl-dxf).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
