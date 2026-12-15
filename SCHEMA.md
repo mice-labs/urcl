@@ -187,8 +187,8 @@ alone, as `RESERVED-FLAGS.md`, section 3.1 has it (urcl-ezr). The Schema does no
 a value means: a reserved value, such as `json` or `text`, means what `RESERVED-FLAGS.md`,
 section 3.1 says, and for a value of the CLI's own, the `description` of the `format` Flag
 node says what the Format is and how it carries the data a Shape describes (section 3.8).
-Such a value names one Format on every Action that offers it (`RESERVED-FLAGS.md`, section
-3.1), so these descriptions describe one Format across the Schema (urcl-ezr).
+A value of `format` means one Format across the CLI (`RESERVED-FLAGS.md`, section 3.1), so
+these descriptions describe one Format across the Schema (urcl-ezr).
 
 The `format` Flag node has no `default`: where `format` is not given, the CLI acts as if
 `--format=text` were given ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so

@@ -54,12 +54,12 @@ These values are reserved:
 - `text`: text meant for a person to read. URCL defines no form for it, so any standard
   output, empty included, is in `text`, and a Caller cannot parse it (urcl-ezr).
 
-A CLI MAY offer values of its own, with no prefix and no registry. For such a value, the CLI
-says what the format is. A value of the CLI's own MUST name the same Format on every Action
-of the CLI that offers it: the fields can differ from Action to Action, since Actions carry
-different data, but how the data is laid out does not. This binds a CLI gateway like any
-CLI. A refusal given before an Action is found can then be written in that Format (section
-3.3, urcl-ezr).
+A CLI MAY offer values of its own, with no prefix and no registry. A value of `format` MUST
+mean one Format across the CLI. Which Formats an Action offers can differ from Action to
+Action (below), but the same value never means two things: where two Actions both offer
+`csv`, it is the same `csv` on both. For a reserved value URCL says what the Format is; for
+any other value the CLI does. This binds a CLI gateway like any CLI. A refusal given before
+an Action is found can then be written in that Format (section 3.3, urcl-ezr).
 
 Where `format` is not given, the CLI acts exactly as if `--format=text` were given: `text`
 is the Default Format (urcl-ezr).

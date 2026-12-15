@@ -41,10 +41,10 @@ wrote it in another Format than the one asked for. What went wrong goes to stand
 in a form URCL does not define. The cases are stated once, in `RESERVED-FLAGS.md`, section
 3.3 (urcl-ezr).
 
-A value of the CLI's own names the same Format on every Action that offers it, a CLI
-gateway's included; the fields differ with the data, the layout does not. One name with two
-meanings would confuse a Caller, and a refusal given before an Action is found can then be
-written in that Format (urcl-ezr).
+A value of `format` means one Format across the CLI, a CLI gateway included: which Formats
+an Action offers can differ from Action to Action, but the same value never means two
+things. One name with two meanings would confuse a Caller, and a refusal given before an
+Action is found can then be written in that Format (urcl-ezr).
 
 `text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
 URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given, the
