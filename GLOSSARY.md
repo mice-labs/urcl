@@ -30,7 +30,12 @@ _Avoid_: tool, command, binary, app
 
 **Refuse**:
 Of a CLI or a CLI gateway: to decline a command line without changing any Resource.
-_Avoid_: reject, deny, block, fail
+_Avoid_: reject, deny, block
+
+**Failed**:
+Of a command line a CLI ran: ended with exit status 1, or with one of 64 to 125. Unlike a
+refused command line, a failed one promises nothing about whether a Resource changed.
+_Avoid_: error, crash
 
 **Command line**:
 The tokens given to a CLI, not counting the one that names the program.
