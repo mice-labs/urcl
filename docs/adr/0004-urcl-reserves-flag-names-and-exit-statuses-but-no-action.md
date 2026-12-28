@@ -355,3 +355,13 @@ itself or exits with 1.
   exit status 6 in `SPEC.md`, section 4 says so; the amendment of 2026-12-12 above on where
   that SHOULD lives speaks of the field alone. No exit status is added and `urcl-schema`
   stays `"0.1"` (urcl-kdf).
+- 2026-12-28: `RESERVED-FLAGS.md` no longer refers to the Schema. Its pointer to
+  `SCHEMA.md` went, and the clause that a Shape for exit status 0 can describe the
+  document an Action with nothing to report writes went from `RESERVED-FLAGS.md`, section
+  3.3. Under `json`, `yaml` or `toon`, `SCHEMA.md`, section 3.8 now states that a Shape for
+  exit status 0 covers that document. This lets a reader take the Reserved Flags apart
+  from the Schema format (urcl-ad1). The Specification, section 4, still ties exit statuses
+  2 and 3 to that format, and `RESERVED-FLAGS.md` still defers to it for exit status 6, so
+  the independence is from the Schema format alone. The change is design item 45
+  (urcl-ezr), and this entry records it in the ADR history (urcl-7dh). No rule and no
+  requirement strength changed.
