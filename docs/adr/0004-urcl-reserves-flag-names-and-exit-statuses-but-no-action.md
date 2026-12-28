@@ -18,16 +18,53 @@ permit a command line that would be refused without it. That rules out Flags suc
 every CLI meaning it, and a CLI that did not would change Resources under it.
 
 `format` takes a value, `--format=json`, so that one Flag covers every format, and a CLI may
-offer values of its own. A CLI need not offer `format`, or any one value of it, but where it
-offers the Flag it gives it no other meaning. Whether or not it offers `format`, a CLI
-selects the format of standard output by no other Flag, so that a Caller never meets a
-second way of choosing it.
+offer values of its own. Every Action offers at least one value of `format`, and which ones
+is the CLI's choice for each Action, but a CLI gives `format` no other meaning. Whichever
+values of `format` it offers, a CLI selects the format of standard output by no other Flag,
+so that a Caller never meets a second way of choosing it.
 
-A command line that does not conform has no Parse in which to find `format`, so the design
-first said that such a line writes nothing to standard output. That would forbid output for
-the other forms a CLI MAY accept (Specification, section 4, item 5), such as `--help`, which
-are outside the Reserved Flags. So the rule binds refusals only: a CLI that refuses a
-command line that does not conform writes nothing to standard output.
+A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
+changed. Where the CLI refuses a conforming command line without having found an Action,
+because there is none, as where the Path names no Resource, or because it refuses before it
+looks for one, `format` is not refused, and the CLI exits with the status the Specification
+gives, such as 3, whatever `format` is.
+
+One rule holds for a Caller: standard output is either empty or exactly what it asked for,
+the Format `format` names, or the Default Format where `format` is not given. A `format`
+that is given never falls back to the Default Format. So on a refused `format` standard
+output is empty; where the CLI refuses a conforming command line without having found an
+Action, it is empty or in the Format the value of `format` names, a reserved value and a
+value of the CLI's own alike, or in `text` where `format` is not given; and where a CLI
+refuses a command line that does not conform, it is empty, since there is no Parse in which
+to find `format`. One the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
+The exit status does not say why a command line was refused, so a Caller could not trust
+standard output on any refusal if some refusals wrote it in another Format than the one
+asked for. What went wrong goes to standard error, in a form URCL does not define. The
+cases are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+
+A value of `format` means one Format across the CLI, a CLI gateway included: which Formats
+an Action offers can differ from Action to Action, but the same value never means two
+things. One name with two meanings would confuse a Caller, and a refusal given before an
+Action is found can then be written in that Format (urcl-ezr).
+
+`text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
+URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given, the
+CLI acts exactly as if `--format=text` were given, which makes `text` the Default Format of
+`RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and every Action, whether
+an Action is found or not. A CLI SHOULD offer `text` on every Action; an Action with no
+text output MAY offer values of `format` without `text`, and `format` is then required
+there, since leaving it out asks for `text`, which that Action refuses with exit status 2
+like any value it does not offer. With one rule for every Action, a Caller needs no Schema
+to know what Format it gets without `format`, and the Default Format is stated once, in
+`RESERVED-FLAGS.md`, section 3.1, so a later version of the Specification can change it in
+one place (urcl-ezr).
+
+`format` chooses only how the output is serialised, not what it holds. The SHOULDs that
+follow rest on that convention. Under every Format a CLI offers for an Action, `text`
+included, it SHOULD write the same fields and values; where a Format cannot hold an Action's
+data, the CLI SHOULD offer a different Action, or another Flag that chooses the fields,
+rather than a cut-down view under that Format. Such a Flag changes the data alike under every
+Format (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -56,8 +93,8 @@ itself or exits with 1.
 - **`--accept`, after HTTP's `Accept` header.** Rejected because it names media types and a
   preference order, which a command line does not need, and `format` reads plainly.
 - **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
-  has no single JSON document to give. Whether offering `format` becomes a MUST is left for
-  later (urcl-ezr).
+  has no single JSON document to give. Whether offering `json` becomes a MUST is left for
+  later, with streams of values (urcl-dxf).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
   the ones such CLIs already use. 64 to 125 stay with the CLI, so a CLI that uses
@@ -77,8 +114,234 @@ itself or exits with 1.
   Go's cobra and Node's commander exit 1 unless the author changes them, so an author has to
   tell refused from failed throughout the CLI.
 - A CLI's own value of `format` may collide with a value a later version reserves; the
-  version bump is where that is handled.
+  version bump is where that is handled. `text` is such a value, reserved in the draft: a
+  CLI that offers a `text` of its own with another meaning does not conform.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
-- How a Schema describes output, streams of values, what standard output holds on a non-zero
-  status, and a status for a partly completed Action are left for later (urcl-ezr).
+- How a Schema describes output and what standard output holds on a non-zero status are
+  settled by [ADR 0005](0005-a-schema-describes-output-per-exit-status.md),
+  which also gives a partly completed Action no status of its own. Streams of values are
+  left for later (urcl-dxf).
+
+## Amendments
+
+- 2026-12-10: the decision first required nothing on standard output where `format` is
+  refused, and where a CLI refuses a command line that does not conform (a rule narrowed to
+  refusals so as not to forbid `--help` and the other forms a CLI MAY accept under the
+  Specification, section 4, item 5). Both requirements were dropped: a CLI should be able to
+  tell the Caller what went wrong and the next step, and the Specification's entry for exit
+  status 2 asked nothing of standard output. The refusal with exit status 2 stays. The
+  amendment of 2026-12-12 below on text for a person as what the Default Format should be
+  later asked, as a SHOULD, for text meant for a person on standard output where `format` is
+  refused and where a command line that does not conform is refused (urcl-ezr).
+- 2026-12-10, revised 2026-12-11, its SHOULD withdrawn 2026-12-13: `toon` is reserved
+  beside `json` and `yaml`, as a TOON document of version 4.4 of the TOON specification
+  carrying the same value `json` would. It is a compact Format for a Caller that is a
+  language model, which pays per token. The Specification has no released version, so the
+  reservation comes as a change to its draft. One rule still covers the three reserved
+  values: standard output is empty or exactly one document. Under `json` and `yaml` empty
+  standard output is no document, but TOON writes the empty object at the root as an empty
+  document, so under `toon` empty standard output was taken to be ambiguous. Where the CLI's
+  Schema gave a Shape for that Action, value of `format` and exit status, it was the empty
+  object; elsewhere a CLI that offered `toon` SHOULD have said which it was. A Schema could
+  say only that it was the empty object, by a Shape, so that it was no document was to be
+  said in the CLI's documentation. So a CLI could give the empty object as a result under
+  `toon`, and URCL still gave it no TOON spelling of its own. The revision of 2026-12-11
+  replaced a first rule that empty standard output under `toon` is never the empty object
+  (urcl-ezr). The amendment of 2026-12-12 below on exit status 0 kept the
+  empty-or-one-document rule and the `toon` ambiguity with its SHOULD for exit statuses
+  other than 0 only.
+- 2026-12-11, withdrawn 2026-12-12: an amendment had a CLI that writes standard output on a
+  refused `format` write it in the format asked for, as a SHOULD, wherever that format was
+  defined: `format` given once, with a reserved value or a value of the CLI's own that the
+  CLI gives a format on some Action, whether or not the Action offers it. It is dropped:
+  where `format` was refused, the CLI does not know what format to write in. A Caller can
+  parse what a refusal writes only where `format` was accepted (urcl-ezr).
+- 2026-12-12: the SHOULD that output on exit status 6 hold `retry-after` moved from
+  `RESERVED-FLAGS.md`, section 3.3 to the entry for exit status 6 in the Specification,
+  section 4, unchanged, since it is about that exit status rather than about `format`
+  (urcl-ezr).
+- 2026-12-12: text for a person became what the Default Format SHOULD be. Without `format`,
+  standard output SHOULD be text meant for a person, holding the same data as the output
+  under a Format, every field and every value. Where `format` is refused, what a CLI writes
+  to standard output SHOULD be that text, as without `format`, for each of the four refused
+  cases alike, and writing nothing stays allowed. A command line that does not conform falls
+  under the same SHOULD. This fallback replaced both the SHOULD of 2026-12-11 to write in the
+  format asked for and the wording that followed it, which left standard output on a refused
+  `format`, and on the refusal of a command line that does not conform, unconstrained. The
+  same-data SHOULD between Formats lost its qualifier "as far as that Format can hold them":
+  where a Format cannot hold an Action's data, the CLI SHOULD offer a different Action or
+  another Flag that chooses the fields (urcl-ezr).
+- 2026-12-12, its `toon` SHOULD withdrawn 2026-12-13: on exit status 0, a `format` of
+  `json`, `yaml` or `toon` that is not refused always yields a document: standard output
+  MUST be exactly one document in that format, never empty as no document. A Caller that
+  asked for a Format it can parse should find a result there on success; output that may be
+  absent belongs to the other exit statuses. An Action with nothing to report still writes
+  one document, and which one, such as null, the empty object or the Member it acted on, is
+  the CLI's choice, which a Shape for exit status 0 can describe. On any other exit status
+  the rule stays a MUST that standard output is empty or exactly one document in that
+  format. Under `toon`, empty standard output on exit status 0 is therefore the empty
+  object, with or without a Shape, and the ambiguity and its SHOULD remained only for other
+  exit statuses. A value of the CLI's own is unchanged: the CLI says what standard output
+  holds, on exit status 0 too (urcl-ezr).
+- 2026-12-12: the term Resolved Format names the representation a CLI writes standard
+  output in for one command line: the Format given, where `format` is given and accepted,
+  and otherwise the Default Format, in which standard output SHOULD be text meant for a
+  person.
+  The rules on standard output are stated once over it: on exit status 0 standard output
+  MUST be in the Resolved Format, and on any other it MUST be empty or in the Resolved
+  Format, where being in a reserved value means being what `RESERVED-FLAGS.md`, section 3.1
+  defines it to be. This replaced wording per group of Formats and the "falls back" of a
+  refused `format`. A command line that does not conform and that a CLI accepts, such as
+  `--help`, was given the Default Format as its Resolved Format too, but no rule of
+  `RESERVED-FLAGS.md` on standard output bound it, as none did before; the rule for a command
+  line that does not conform stays narrowed to its refusal. No rule and no requirement
+  strength changed (urcl-ezr).
+- 2026-12-12: what standard output in the Default Format should be is stated once, in
+  `RESERVED-FLAGS.md`, section 3.3. The sentences that restated it refer instead to the
+  SHOULDs of section 3.3 for the Default Format: in `RESERVED-FLAGS.md`, sections 3.1 and
+  3.2, the bullet of section 3.3 on the Resolved Format and its closing paragraph on a
+  command line that does not conform; in `SCHEMA.md`, section 3.8; in the `GLOSSARY.md`
+  entry Resolved Format; in this decision; and in the decision of ADR 0005. No rule and no
+  requirement strength changed (urcl-ezr).
+- 2026-12-13: the default became the Default Format, and it is a Format: the term Format
+  was widened to any representation of what a CLI writes to standard output, a value of
+  `format` naming one and the Default Format being the one with no name. It is still no
+  value of `format`, so it cannot be asked for with `--format=`, and a Schema, whose
+  `output` was keyed by values of `format`, then described none of it. Every sentence saying
+  the default is not a Format went; where one was needed, it now says that URCL defines no
+  form for the Default Format, so any standard output, empty included, is in it and a
+  Caller cannot parse it. The paragraph of `RESERVED-FLAGS.md`, section 3.3 that defined
+  being in the Resolved Format case by case was removed, with its `csv` example: the two
+  rules on exit status 0 and the other exit statuses stand on their own, and whether empty
+  standard output is in a Format is for that Format to say. The `toon` note on empty
+  standard output, and its SHOULD that a CLI offering `toon` say whether empty output on an
+  exit status other than 0 is no document or the empty object, were removed, with the
+  matching passages of `SCHEMA.md`, as implied by the rules and the TOON specification:
+  under `toon`, empty standard output is the TOON document of the empty object. This
+  withdraws that SHOULD from the amendments of 2026-12-10 and 2026-12-12 above. No other
+  rule and no other requirement strength changed (urcl-ezr).
+- 2026-12-13: `RESERVED-FLAGS.md`, section 3.3 speaks plainly of a conforming command line
+  and a command line that does not conform. It says once that the rules after the Resolved
+  Format's definition are for a conforming command line, in place of a clause on which
+  command lines its rules reach. Its last paragraph says that a command line that does not
+  conform has no Parse; where the CLI refuses it, its Resolved Format is the Default Format
+  and the SHOULDs of section 3.3 for the Default Format hold for what the CLI writes, as
+  before; where the CLI accepts it, such as `--help`, it is outside that document, rather
+  than having the Default Format as its Resolved Format, since that document binds only the
+  refusal of such a command line so as to constrain none of the forms a CLI may accept. The
+  decision text above and the `GLOSSARY.md` entries Default Format and Resolved Format are
+  reworded to match. No rule and no requirement strength changed (urcl-ezr).
+- 2026-12-13: a Schema gives a Shape per exit status, not per value of `format`, and lists
+  the values of `format` an Action offers in `formats`, as
+  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The amendments above
+  that speak of a Shape for a value of `format`, or of `output` keyed by values of `format`,
+  describe the earlier form. For the Default Format a Schema now describes the data, though
+  still not the form; `RESERVED-FLAGS.md`, section 3.3 says so. No rule and no requirement
+  strength of this decision changed (urcl-ezr).
+- 2026-12-13: `text` is reserved as a fourth value of `format`, text meant for a person to
+  read, with no form URCL defines, offered per Action like any other value; `--format=text`
+  on an Action that does not offer it is refused like any value it does not offer. The
+  Default Format is per Action: for an Action that offers `format`, one of the values it
+  offers, by the CLI's choice; `text` for an Action that offers no value of `format`, and
+  where no Action is found, as on the refusal of a command line that does not conform. A
+  Schema that lists `format` without a `default` gives the first of its `values` as the
+  Default Format. A refused `format` resolves to the Action's Default Format. Every sentence
+  saying the Default Format has no name or cannot be asked for went, and the SHOULDs that
+  standard output in the Default Format be text for a person holding the same data folded
+  into the definition of `text` and the same-data SHOULD of `RESERVED-FLAGS.md`, section
+  3.1, which now names `text`. A Schema states an Action's Default Format as the `default`
+  of its `format` Flag, as [ADR 0005](0005-a-schema-describes-output-per-exit-status.md)
+  records.
+  The amendments above that speak of the Default Format as the Format with no name, or of
+  `formats`, describe the earlier form (urcl-ezr).
+- 2026-12-13: where no Action is found on a conforming command line, the Resolved Format was
+  `text` whatever `format` was. A `format` given once with a reserved value that at least one
+  Action of the CLI offers now SHOULD be the Format of standard output there, as the decision
+  above gives, and where the CLI writes in it, it is the Resolved Format. The Default Format
+  there stays `text`, the exit status is unchanged, a command line that does not conform
+  still resolves to `text`, and the two rules of `RESERVED-FLAGS.md`, section 3.3 on exit
+  status 0 and the other exit statuses now reach this case unchanged. This brings back, for
+  reserved values where no Action is found, the SHOULD of 2026-12-11 to write in the format
+  asked for, withdrawn on 2026-12-12 because a CLI that refuses `format` does not know what
+  format to write in; here `format` is not what is refused, and `RESERVED-FLAGS.md`,
+  section 3.2 now says `format` is judged only once an Action is found. A refused `format`
+  resolves to the Action's Default Format, and that section no longer has its own SHOULD
+  that what a CLI writes there be in it, since the MUST of section 3.3 for a non-zero exit
+  status already holds it there (urcl-ezr).
+- 2026-12-14: the per-Action Default Format was withdrawn, with the `default` on a Schema's
+  `format` Flag node and the rule that its first value is the Default Format. One rule now
+  holds for every Action: where `format` is not given or is refused, standard output is in
+  the Default Format, kept as one Format for the whole of URCL, `text`, stated once in
+  `RESERVED-FLAGS.md`, section 3.3. A CLI SHOULD offer `text` on every Action; an Action
+  with no text output MAY offer values of `format` without it, and `format` not given there
+  is refused with exit status 2, a fifth refused case in `RESERVED-FLAGS.md`, section 3.2.
+  No value of `format` names the Default Format. The reason: a Caller then needs no Schema
+  to know what Format it gets without `format`. The rule where no Action is found and the
+  two rules of section 3.3 on exit statuses are unchanged. The amendments above that speak
+  of an Action's Default Format describe the earlier form (urcl-ezr).
+- 2026-12-14: standard output is either empty or exactly what the Caller asked for, the
+  Format `format` names or the Default Format where `format` is not given, and a `format`
+  that is given never falls back to the Default Format. On a refused `format` standard
+  output MUST be empty; this restores the requirement the 2026-12-10 amendment dropped, and
+  withdraws the 2026-12-12 rule, kept since as "a CLI may, but need not, write standard
+  output on a refusal of `format`", that let a CLI write what went wrong there in the
+  Default Format. The exit status does not say why a command line was refused, so a Caller
+  could not otherwise trust standard output on any refusal. Where no
+  Action is found and `format` is given, standard output MUST be empty or in the Format the
+  value names, a reserved value and a value of the CLI's own alike: the 2026-12-13 SHOULD
+  limited to reserved values that at least one Action offers, and `text` in every other such
+  case, were withdrawn. A refused command line that does not conform has empty standard
+  output, not `text`. `RESERVED-FLAGS.md`, section 3.3 lists the cases, a command line with
+  no Resolved Format has empty standard output, and section 3.2 no longer says `format` is
+  judged only once an Action is found. A value of the CLI's own MUST name the same Format on
+  every Action that offers it (section 3.1 there). What went wrong goes to standard error.
+  The Default Format, `default` in a Schema's `statuses`, the SHOULD of one Shape per exit
+  status for refusals given before an Action is found, and the two rules of section 3.3 on
+  exit statuses are unchanged; `urcl-schema` stays `"0.1"` and no exit status is added. The
+  amendments above that have a refused `format` or a refusal resolve to the Default Format
+  or `text` describe earlier forms (urcl-ezr).
+- 2026-12-14: leaving `format` out is now exactly the same as `--format=text`, stated once in
+  `RESERVED-FLAGS.md`, section 3.1, the one place that says the Default Format is `text`. An
+  Action for which the CLI chooses no value of `format` offers `text` alone, so
+  `--format=text` is accepted there; the rule that such an Action offers no value and refuses
+  every one, `--format=text` included, was withdrawn. Section 3.2 is back to four refused
+  cases: leaving `format` out on an Action that does not offer `text` falls under the first,
+  a value the Action does not offer, and the fifth refused case of the amendment above that
+  withdrew the per-Action Default Format went. Section 3.3 has no case of its own for
+  `format` not given; such a command line falls under the case of the `format` given, read as
+  `text`, so bare use of an Action that does not offer `text` has empty standard output,
+  where before it was in the Default Format. `SCHEMA.md` reads an Action node that lists no
+  `format` as offering `text` alone, as
+  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The rules of section
+  3.3 on standard output are unchanged; `urcl-schema` stays `"0.1"` and no exit status is
+  added. The amendments above that speak of an Action that offers no value of `format`, or
+  of a fifth refused case, describe earlier forms (urcl-ezr).
+- 2026-12-14: the wording of an Action for which the CLI chooses no value of `format` went:
+  every Action offers at least one value of `format`, and which ones is the CLI's choice for
+  each Action (`RESERVED-FLAGS.md`, section 3.1). Reading an Action node that lists no
+  `format` Flag as offering `text` alone is now the Schema's own, stated only in `SCHEMA.md`,
+  section 3.5. No rule changed; the amendment above that speaks of an Action for which the
+  CLI chooses no value of `format` uses the earlier wording (urcl-ezr).
+- 2026-12-15: where no Action is found on a conforming command line, the Format asked for
+  is the Resolved Format wherever the CLI can write it; the condition that the CLI offer
+  that Format on at least one Action was dropped from `RESERVED-FLAGS.md`, section 3.3,
+  case 2. A CLI, such as one a framework generates, may be able to write `json` for its own
+  refusals although no Action offers `json`, and may then do so; the Caller still gets
+  exactly what it asked for or nothing. Whether the CLI can write a Format there is the
+  CLI's own matter, and a CLI that cannot writes nothing. The decision text above is
+  unchanged, since it never carried that condition and `RESERVED-FLAGS.md` now matches it;
+  the exit status is unchanged (urcl-ezr).
+- 2026-12-15: "no Action is found" read as "no such Action exists", which left unclear a
+  CLI gateway that refuses, as with a rate limit (exit status 6), before it looks the Action
+  up. `RESERVED-FLAGS.md`, section 3.3 now words its cases by what the CLI has done: case 1
+  is where the CLI finds an Action that offers the Format asked for, and case 2 is where the
+  CLI refuses a conforming command line without having found an Action, because there is
+  none or because it refuses before it looks for one, and can write the Format asked for.
+  Such a refusal falls under case 2 whether or not an Action exists, so where `format`
+  names a Format the Action does not offer and the CLI refuses for another reason before
+  finding the Action and can write that Format, the refusal may be in that Format. The
+  second and third bullets of the situations with no Resolved Format, the paragraph of
+  section 3.2 on a refusal without an Action, whose exit status is still the Specification's
+  for that refusal and never 2 on account of `format`, and the decision text above use the
+  same wording. No other rule and no requirement strength changed (urcl-ezr).
