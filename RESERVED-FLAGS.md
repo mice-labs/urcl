@@ -114,11 +114,12 @@ that refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 
 Standard output is either empty or exactly what the Caller asked for (urcl-ezr). The Format
 asked for is the one the value of `format` names, or `text` where `format` is not given
-(section 3.1). A `format` is malformed where section 3.2 refuses it for any reason other
-than a value the Action does not offer; a malformed `format` names no Format.
+(section 3.1). A `format` is malformed where it has a form section 3.2 refuses other than
+a value the Action does not offer, whether or not the CLI finds an Action; a malformed
+`format` names no Format.
 
-The Resolved Format of a command line is the Format asked for, where the CLI accepts that
-Format:
+The Resolved Format of a command line is the Format asked for, in whichever of these two
+cases the command line falls under:
 
 1. The CLI finds an Action, and it offers the Format asked for: that Format.
 2. The CLI refuses a conforming command line without having found an Action, because there
