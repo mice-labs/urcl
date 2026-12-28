@@ -26,8 +26,11 @@ requirement through that document.
 
 This Specification defines the format of a command line, what a CLI must do for that format
 to be relied on, and the exit statuses a CLI answers with; a CLI gateway is a CLI
-(section 5). The Reserved Flags are defined in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), and
-the format of a Schema separately, in [`SCHEMA.md`](SCHEMA.md).
+(section 5). The Reserved Flags are defined in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md).
+
+A Schema can describe the command lines of a CLI, as an OpenAPI or a Smithy document can
+describe an HTTP API. This Specification defines no format for one and places no requirement
+through one.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -76,16 +79,16 @@ value         = *OCTET
 
 ### 3.2 Parsing
 
-This procedure finds the Parse of a command line that matches the grammar, and fails on one
-that does not:
+This procedure finds the Parse of a command line that matches the grammar, and finds that
+one that does not match has none:
 
 1. Take the longest run of leading tokens that do not start with `-`. These are the
    positional tokens.
-2. Fail if there is no positional token, or if the last one does not match `name`. The last
-   one is the Action.
-3. The positional tokens before the Action are the Segments of the Path. Fail if any is
-   empty.
-4. Fail if any token after the positional tokens does not match `flag`.
+2. There is no Parse if there is no positional token, or if the last one does not match
+   `name`. The last one is the Action.
+3. The positional tokens before the Action are the Segments of the Path. There is no Parse
+   if any is empty.
+4. There is no Parse if any token after the positional tokens does not match `flag`.
 
 A conforming command line has exactly one Parse, and any other command line has none.
 Finding it needs nothing but the tokens: no knowledge of the CLI, and no Schema.
@@ -172,17 +175,17 @@ The exit statuses:
 
 - **0**: succeeded.
 - **1**: failed, with nothing more said.
-- **2**: refused: the command line does not conform, or its Action or Flags are not ones the
-  Resource its Path names takes, such as an unknown Action, an unknown Flag, or a Flag value
-  that is of the wrong form or missing, and every refusal of `format`
-  ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2). This holds whether or not the CLI
-  refuses by a Schema.
+- **2**: refused: the CLI does not recognise the command line as a valid one. It does not
+  conform, or its Action or Flags are not ones the CLI takes on the Path given, such as an
+  unknown Action, an unknown Flag, or a Flag value that is of the wrong form or missing, and
+  every refusal of `format` ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2).
 - **3**: refused: the Path names no Resource, as with an unknown Collection, an Id of the
   wrong form, or an Id that picks out no Member. A CLI MAY exit with 3 where it would exit
   with 4 or 5, to hide that a Resource exists from a Caller that may not know of it, as HTTP
   allows 404 in place of 403. 3 then means the Path names no Resource that this Caller may
-  know about. A CLI that hides a Resource this way MUST exit with 3 for it whatever the
-  Action and Flags are, and MUST NOT give the Resource away on standard error.
+  know about. A CLI that hides a Resource this way MUST answer a command line whose Path
+  names it as it would if the Resource did not exist, with the same exit status, and MUST
+  NOT give the Resource away on standard output or standard error.
 - **4**: refused: the Caller is not identified.
 - **5**: refused: the Caller is not permitted.
 - **6**: refused: the Caller is rate limited. URCL defines no document for a
@@ -206,19 +209,13 @@ The rules:
 - A CLI MUST NOT exit with 2 to 6 unless it is sure that no Resource was changed. 1 and 64
   to 125 promise nothing about whether a Resource was changed. An Action carried out only in
   part has no exit status of its own: it exits with 1 or with one of 64 to 125 (urcl-ezr).
-- A CLI MAY refuse a conforming command line with 4, 5 or 6 before it knows whether the
-  Path names a Resource, as where it identifies the Caller or counts command lines first.
-  A command line that does not conform is still refused with 2 (item 5). A refusal that
-  would give away a Resource the CLI hides is not an early one: the rule for a CLI that
-  hides a Resource, under 3, holds as written. A refusal made the same way whether or not
-  the Path names a hidden Resource gives nothing away, and is allowed.
-- Otherwise the Path is judged first: where it names no Resource, the exit status is 3
-  whatever the Action and Flags are. So 2 on a conforming command line means that the Path
-  names a Resource.
-- A CLI that refuses by a Schema follows the same split. Where the procedure of
-  [`SCHEMA.md`](SCHEMA.md), section 6 fails at step 2, the exit status is 3; where it fails
-  at step 3, 4 or 5, it is 2. A 3 then means that the Path names no Resource through this
-  CLI.
+- Where more than one of 2 to 6 applies to a conforming command line, this Specification
+  does not say which of them the CLI exits with, and the CLI need not find out whether
+  another applies. It can refuse with 6 before it looks at the Path, or refuse `inbox nobody
+  message archive` with 2 because it has no such Action, without finding out that `inbox`
+  has no Member `nobody`. So 2, 4, 5 and 6 do not show that the Path names a Resource. A
+  command line that does not conform is always refused with 2 (item 5), and a CLI that hides
+  a Resource keeps to the rule under 3.
 - No exit status stands for a refusal other than those of 2 to 6.
 - For every exit status other than 0, a CLI SHOULD give the reason in words on standard
   error, in a form this Specification does not define.
@@ -237,9 +234,7 @@ Path and the Action. Guidance for CLI authors:
   `outbox alice message create --to=bob`, not `message create --from=alice --to=bob`. A
   program that reads only the Path then sees it.
 - At any one position in a Path a CLI SHOULD accept either Collections or Ids, not both, so
-  that `user admin show` cannot mean both the Member `admin` and a Collection `admin`. A
-  conforming Schema reads each position one way ([`SCHEMA.md`](SCHEMA.md), section 3.2), so
-  for a CLI that accepts both, no conforming Schema describes both readings.
+  that `user admin show` cannot mean both the Member `admin` and a Collection `admin`.
 - A Collection SHOULD be named with a singular noun.
 - A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a program outside
   the CLI is expected to name that Member, in a Path or in a Flag value: such a program has

@@ -69,7 +69,7 @@ not given there a command line the Schema does not describe too (`SCHEMA.md`, se
 and 5). Every Action offers at least one value of `format` (`RESERVED-FLAGS.md`, section
 3.1), and a Schema reads an Action node whose `flags` does not list `format` as if it listed
 one whose `values` are `text` alone, a reading of the Schema's own: section 6 of `SCHEMA.md`
-passes `--format=text` on it and fails every other `format`. The order of `values` carries
+describes `--format=text` on it and no other `format`. The order of `values` carries
 no meaning. A `default` is allowed only on a Flag with a `type`, is a value that `type`
 matches, and is not given with `required: true`, where it would never apply. It takes no part
 in which command lines a Schema describes.
@@ -272,3 +272,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   the considered option on a URCL-defined error document now names the exit 6 SHOULD, not
   the `retry-after` SHOULD alone. The `retry-after` rule for a Resolved Format that can
   hold named fields is unchanged, and `urcl-schema` stays `"0.1"` (urcl-kdf).
+- 2026-12-28: a Schema can now be in any format, and this decision is about one in the URCL
+  Schema format, which `SCHEMA.md` defines. The consequence above that decoupling that
+  format from the Specification is left for later no longer holds (urcl-ad1). See [ADR
+  0008](0008-a-schema-can-be-in-any-format.md). Section 6 of `SCHEMA.md` now ends in named
+  outcomes, and the decision text above was reworded to match; which command lines a Schema
+  describes is unchanged, and `urcl-schema` stays `"0.1"` (urcl-bxz).

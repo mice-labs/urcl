@@ -37,3 +37,10 @@ Collections or Ids at one position (section 4).
   such as the administrators among users, is its own Collection or its own Action.
 - Loosening this later would bring the ambiguity back, so it would need one of the rejected
   options' rules with it.
+
+## Amendments
+
+- 2026-12-28: a Schema can now be in any format, and this decision is about one in the URCL
+  Schema format, which `SCHEMA.md` defines. Another format decides for itself whether a
+  Collection can hold both (urcl-ad1). See
+  [ADR 0008](0008-a-schema-can-be-in-any-format.md).

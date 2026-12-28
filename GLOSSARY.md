@@ -21,7 +21,7 @@ _Avoid_: standard, RFC
 Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
 every MUST the Specification places on it. Of a CLI to URCL Authorization: meeting every
 MUST `AUTHORIZATION.md` places on it, which is separate from conforming to URCL. Of a
-Schema: meeting every rule of the Schema format.
+Schema in the URCL Schema format: meeting every rule of that format.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -115,24 +115,29 @@ given for it.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
 
 **Schema**:
-A description of command lines for one CLI and of what their Actions print, in the format
-`SCHEMA.md` defines.
+A description of command lines for one CLI, in any format. The Specification defines no
+format for one.
 _Avoid_: manifest, grammar, API, interface
 
+**URCL Schema format**:
+The format for a Schema that `SCHEMA.md` defines, which also describes what Actions print.
+It is one format among any number.
+_Avoid_: the Schema format
+
 **Label**:
-The word a Schema gives to the Ids at one position in a Path, such as `owner` for `bob` in
-`inbox bob`.
+The word a Schema in the URCL Schema format gives to the Ids at one position in a Path, such
+as `owner` for `bob` in `inbox bob`.
 _Avoid_: name, parameter, variable
 
 **Shape**:
-A description of the data standard output carries on an exit status, written as a JSON
-Schema.
+In the URCL Schema format, a description of the data standard output carries on an exit
+status, written as a JSON Schema.
 _Avoid_: schema (alone), type, model
 
 **Status node**:
-The part of a Schema that says what one exit status of an Action means, or under `default`
-what every status the Action does not list means, and can give a Shape; a reference can give
-one on many Actions.
+The part of a Schema in the URCL Schema format that says what one exit status of an Action
+means, or under `default` what every status the Action does not list means, and can give a
+Shape; a reference can give one on many Actions.
 _Avoid_: response, status code
 
 ### Deciding who may run one

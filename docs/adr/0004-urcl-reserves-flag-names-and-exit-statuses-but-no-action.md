@@ -379,3 +379,15 @@ itself or exits with 1.
   unchanged: a refusal that would give a hidden Resource away is not an early one. The
   decision that 3 may stand in for 4 or 5 stands. No exit status is added (urcl-qf7). See
   [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).
+- 2026-12-28: the Specification, section 4 no longer ties exit statuses 2 and 3 to the
+  Schema format, so the sentence of the 2026-12-28 amendment above that it still does no
+  longer holds (urcl-ad1). See [ADR 0008](0008-a-schema-can-be-in-any-format.md).
+- 2026-12-28: where more than one of 2 to 6 applies to a conforming command line, the
+  Specification no longer says which the CLI exits with. This withdraws the rule that the
+  Path is judged first, which the amendment above left ordering 3 against 2. A CLI can find
+  an Action without knowing whether the Path names a Resource, so it can refuse `format`
+  with 2 where the Path names none; the decision text above gives such a Path as a case
+  where no Action is found, which now holds only where the CLI has found none. A refused
+  `format` can also get another status where another refusal applies too. A CLI that hides a
+  Resource answers as if it did not exist, not always with 3 (urcl-ad1). See [ADR
+  0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).
