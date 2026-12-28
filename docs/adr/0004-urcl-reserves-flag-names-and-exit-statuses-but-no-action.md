@@ -349,7 +349,8 @@ itself or exits with 1.
   output and knows how long the Caller has to wait, the `retry-after` rule for a Resolved
   Format that can hold named fields is unchanged, and under `text` the output SHOULD say how
   long to wait, in a form URCL does not define, since `text` has no form a Caller can parse
-  and the Caller may be a person using the CLI. Before, the SHOULD did not apply under
-  `text`. The entry for exit status 6 in `SPEC.md`, section 4 says so; the amendment of
+  and the Caller may be a person using the CLI. Before, the exit 6 SHOULD did not itself
+  apply under `text`, though the same-data SHOULD of `RESERVED-FLAGS.md`, section 3.1
+  already carried the wait into `text` where another offered Format held it. The entry for exit status 6 in `SPEC.md`, section 4 says so; the amendment of
   2026-12-12 above on where that SHOULD lives speaks of the field alone. No exit status is
   added and `urcl-schema` stays `"0.1"` (urcl-kdf).
