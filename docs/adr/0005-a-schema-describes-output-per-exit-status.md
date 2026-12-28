@@ -77,10 +77,10 @@ in which command lines a Schema describes.
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
-section 4). Under `text` the SHOULD is to say how long to wait, in no form URCL defines.
-That appendix calls itself informational, so URCL names it as the source of the form and
-not as a normative rule. Where `format` is refused (`RESERVED-FLAGS.md`, section
-3.2), standard output is empty (section 3.3 there), so no Shape applies
+section 4). That appendix calls itself informational, so URCL names it as the source of the
+form and not as a normative rule. Under `text` the SHOULD is to say how long to wait, in no
+form URCL defines. Where `format` is refused (`RESERVED-FLAGS.md`, section 3.2), standard
+output is empty (section 3.3 there), so no Shape applies
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
