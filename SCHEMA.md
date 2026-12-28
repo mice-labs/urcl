@@ -6,9 +6,9 @@ Status: draft. No tool has been built against this format yet.
 
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPEC.md)) gives
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
-knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments of
-a Path are Collections and which are Ids, and, for each Action, which values of `format` it
-offers, what some or all of its exit statuses mean and what data standard output holds on
+knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments
+of a Path are Collections and which are Ids, and, for each Action, which values of `format`
+it offers, what some or all of its exit statuses mean and what data standard output holds on
 them. A Schema can be used by a CLI, a CLI gateway included, to refuse command lines it does
 not describe, to document a CLI, and to generate code that builds or checks its command
 lines. A Schema takes no part in finding the Parse (Specification, section 3.2).
@@ -34,8 +34,8 @@ standard output holds on an exit status (section 3.8). It says nothing about sta
 or standard error. A Schema does not say what an Action does: no Action is marked as leaving
 Resources unchanged, and none is built in, `help` and `version` included.
 
-Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
-name and value pair of a JSON object.
+Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is
+one name and value pair of a JSON object.
 
 ## 2. The document
 
@@ -62,8 +62,8 @@ marked required is present in every node of that kind; any other field can be le
 
 The root is a Collection node (section 3.2). It stands for the CLI itself, the outermost
 Collection and the Resource an empty Path names. Its `actions` are those taken on the CLI
-itself, and its `collections` or `member` say what the first Segment of a Path is. Beside the
-fields of a Collection node, the root has these:
+itself, and its `collections` or `member` say what the first Segment of a Path is. Beside
+the fields of a Collection node, the root has these:
 
 | Field | Value | |
 |---|---|---|
@@ -88,8 +88,8 @@ in the tree brings it in, or where a `$ref` in a Shape reaches it (section 3.8).
 | `collections` | a map of Collection nodes, by Collection name, for the Collections directly inside this one |
 | `member` | a Member node |
 
-A Collection node has `collections` or `member` or neither, and never both. The Segment after
-a Collection is therefore a Collection name or an Id, decided by the Schema alone
+A Collection node has `collections` or `member` or neither, and never both. The Segment
+after a Collection is therefore a Collection name or an Id, decided by the Schema alone
 ([ADR 0002](docs/adr/0002-a-collection-holds-collections-or-members.md)).
 
 ### 3.3 A Member node and its Id node
@@ -180,18 +180,19 @@ whose node never has one: without `format`, the CLI acts as if `--format=text` w
 A Schema states no rule that involves two Flags, such as "exactly one of these".
 
 `format`, the Reserved Flag ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md)), is listed in an
-Action node's `flags` like any other Flag. Where it is listed, its node has the `type` `enum`
-and is not `repeatable`, and none of its `values` is empty (section 5). Its `values` are the
-values of `format` the Action offers. Every Action offers at least one value of `format`
-(`RESERVED-FLAGS.md`, section 3.1), and this document reads an Action node whose `flags`
-does not list `format` as if it listed `"format": {"type": "enum", "values": ["text"]}`:
-that Action offers `text` alone. This reading is the Schema's own, not a rule of
-`RESERVED-FLAGS.md` (urcl-ezr). The Schema does not say what a value means: a reserved
-value, such as `json` or `text`, means what `RESERVED-FLAGS.md`, section 3.1 says, and for
-a value of the CLI's own, the `description` of the `format` Flag node says what the Format
-is and how it carries the data a Shape describes (section 3.8). A value of `format` means
-one Format across the CLI (`RESERVED-FLAGS.md`, section 3.1), so these descriptions
-describe one Format across the Schema (urcl-ezr).
+Action node's `flags` like any other Flag. Where it is listed, its node has the `type`
+`enum` and is not `repeatable`, and none of its `values` is empty (section 5). Its `values`
+are the values of `format` the Action offers. Every Action offers at least one value of
+`format` (`RESERVED-FLAGS.md`, section 3.1), and this document reads an Action node whose
+`flags` does not list `format` as if it listed
+`"format": {"type": "enum", "values": ["text"]}`: that Action offers `text` alone. This
+reading is the Schema's own, not a rule of `RESERVED-FLAGS.md` (urcl-ezr). The Schema does
+not say what a value means: a reserved value, such as `json` or `text`, means what
+`RESERVED-FLAGS.md`, section 3.1 says, and for a value of the CLI's own, the `description`
+of the `format` Flag node says what the Format is and how it carries the data a Shape
+describes (section 3.8). A value of `format` means one Format across the CLI
+(`RESERVED-FLAGS.md`, section 3.1), so these descriptions describe one Format across the
+Schema (urcl-ezr).
 
 The `format` Flag node has no `default`: where `format` is not given, the CLI acts as if
 `--format=text` were given ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so
@@ -230,8 +231,8 @@ A string compared with a token holds no unpaired surrogate, which a JSON string 
 which has no UTF-8 encoding. A token or a value equals it when its octets equal the UTF-8
 encoding of the string, octet for octet, with no normalisation.
 
-A node has `values` when its `type` is `enum`, and only then. `values` is a JSON array of one
-or more strings compared with a token, no two of them the same. A value matches when it
+A node has `values` when its `type` is `enum`, and only then. `values` is a JSON array of
+one or more strings compared with a token, no two of them the same. A value matches when it
 equals one of them.
 
 A Segment is never empty and never starts with `-` (Specification, section 3.1), so as the
@@ -259,16 +260,17 @@ A Shape is read as JSON Schema 2020-12 whether or not it says so. JSON Schema al
 `$schema` can appear in a Shape only beside an `$id`. There, any value other than
 `https://json-schema.org/draft/2020-12/schema` makes the Schema not conform.
 
-A `$ref` inside a Shape is JSON Schema's own, not a reference of section 4, and is resolved by
-JSON Schema's rules. Its starting base URI is the URI of the document that holds the Shape,
-as section 4 resolves a reference against the document that holds it. A Shape's `$ref` and a
-reference in the tree written in the same file therefore point into the same document, and
-`{ "$ref": "#/definitions/message-summary" }` gives Shapes a shared or recursive part. A
-fragment in a Shape's `$ref` is a JSON Pointer evaluated from the root of the document that
-holds the Shape, not from the Shape, as OpenAPI 3.1 resolves `#/components/schemas/...` in
-its own document. That document need not be a JSON Schema, and JSON Schema does not define a
-reference into a place it does not know to hold a schema, so this document defines it: the
-value the pointer finds is read as a JSON Schema wherever it sits, `definitions` included.
+A `$ref` inside a Shape is JSON Schema's own, not a reference of section 4, and is resolved
+by JSON Schema's rules. Its starting base URI is the URI of the document that holds the
+Shape, as section 4 resolves a reference against the document that holds it. A Shape's
+`$ref` and a reference in the tree written in the same file therefore point into the same
+document, and `{ "$ref": "#/definitions/message-summary" }` gives Shapes a shared or
+recursive part. A fragment in a Shape's `$ref` is a JSON Pointer evaluated from the root of
+the document that holds the Shape, not from the Shape, as OpenAPI 3.1 resolves
+`#/components/schemas/...` in its own document. That document need not be a JSON Schema,
+and JSON Schema does not define a reference into a place it does not know to hold a schema,
+so this document defines it: the value the pointer finds is read as a JSON Schema wherever
+it sits, `definitions` included.
 
 A Shape that reaches the resolved tree through a reference keeps the base URI of the file it
 was written in. A tool that copies referenced values into one document has to rewrite the
@@ -289,9 +291,9 @@ the Resolved Format:
 
 - Under `json`, `yaml` or `toon`, standard output on that exit status holds exactly one
   document, and that document matches the Shape. On exit status 0,
-  [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard output be in the
-  Resolved Format, which under these values is exactly one document, so a Shape for 0 says
-  only which document. A Shape for 0 also covers the document an Action with nothing to
+  [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard output be in
+  the Resolved Format, which under these values is exactly one document, so a Shape for 0
+  says only which document. A Shape for 0 also covers the document an Action with nothing to
   report writes. On any other exit status, under `json` and `yaml` a Shape forbids empty
   standard output, where that section alone allows it; this is intended (urcl-ezr). Under
   `toon`, empty standard output is the document of the empty object, per version 4.4 of the
@@ -312,18 +314,18 @@ no Status node covers, says nothing about standard output beyond
 [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`, `yaml` and `toon` it
 holds one document on exit status 0 and may be empty on any other.
 
-A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required Flag
-or an Id that picks out no Member. A CLI can also refuse a conforming command line before it
-finds an Action, such as with 3 where the Path names no Resource, or with 2 where the
-Resource takes no such Action (Specification, section 4). The refusal of a command line that
-does not conform is not among them, and no Shape covers it. The Schema has no node of its own
-for these refusals. Where it describes them, it does so on its Actions, under that exit
-status or under `default`, as OpenAPI describes shared errors on every operation, and a Shape
-there covers them too. Describing them is optional; where a Caller needs them described, the
-Schema SHOULD give the same Shape on every Action that describes that exit status, since a
-CLI that has found no Action cannot choose one Action's Shape over another's (urcl-ezr). A
-reference (section 4) to one Status node, given on each of those Actions, is one way a
-Schema does this.
+A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required
+Flag or an Id that picks out no Member. A CLI can also refuse a conforming command line
+before it finds an Action, such as with 3 where the Path names no Resource, or with 2 where
+the Resource takes no such Action (Specification, section 4). The refusal of a command line
+that does not conform is not among them, and no Shape covers it. The Schema has no node of
+its own for these refusals. Where it describes them, it does so on its Actions, under that
+exit status or under `default`, as OpenAPI describes shared errors on every operation, and a
+Shape there covers them too. Describing them is optional; where a Caller needs them
+described, the Schema SHOULD give the same Shape on every Action that describes that exit
+status, since a CLI that has found no Action cannot choose one Action's Shape over another's
+(urcl-ezr). A reference (section 4) to one Status node, given on each of those Actions, is
+one way a Schema does this.
 
 Where `format` is refused ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no
 Shape applies: there is no Resolved Format, and standard output is empty (section 3.3
@@ -331,8 +333,8 @@ there).
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
-carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
-the number it stands for, not as its spelling.
+carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched
+as the number it stands for, not as its spelling.
 
 This document binds no program, so what follows is an expectation, not a rule. Where an
 Action writes, on some exit status, a document a Caller is meant to parse, its Schema is
@@ -354,10 +356,10 @@ reference when it has a `$ref` field. A reference has these fields and no other:
 | `$ref` | a string, a URI reference (RFC 3986) | required |
 | `description` | a string; absent where the tree expects a Member node | |
 
-`$ref` is resolved against the URI the document holding it was read from. It identifies a JSON
-document: the same one, another file, or one at a URL. Its fragment, when it has one, is
-percent-decoded as UTF-8 and is then a JSON Pointer in its string form (RFC 6901) to a value
-inside that document; with no fragment, `$ref` identifies the whole document.
+`$ref` is resolved against the URI the document holding it was read from. It identifies a
+JSON document: the same one, another file, or one at a URL. Its fragment, when it has one,
+is percent-decoded as UTF-8 and is then a JSON Pointer in its string form (RFC 6901) to a
+value inside that document; with no fragment, `$ref` identifies the whole document.
 
 ```
 { "$ref": "#/definitions/message" }
@@ -366,10 +368,10 @@ inside that document; with no fragment, `$ref` identifies the whole document.
 { "$ref": "https://example.com/urcl/message.json" }
 ```
 
-A reference resolves when its URI identifies a JSON document and its pointer finds a value in
-it. That value is the referenced value. A referenced value can itself be a reference, which
-is resolved in turn, against the URI of the document that holds it. A reference does not
-resolve when:
+A reference resolves when its URI identifies a JSON document and its pointer finds a value
+in it. That value is the referenced value. A referenced value can itself be a reference,
+which is resolved in turn, against the URI of the document that holds it. A reference does
+not resolve when:
 
 - its fragment, once decoded, is not a JSON Pointer;
 - its `$ref` is not a same-document reference and the document holding it was not read from
@@ -382,9 +384,9 @@ resolve when:
   "b": { "$ref": "#/definitions/a" }
   ```
 
-The resolved tree is the Schema's tree with every reference replaced by its referenced value.
-Where the reference has a `description`, it replaces the `description` of the referenced
-value. Nothing else about a referenced value can be changed where it is used.
+The resolved tree is the Schema's tree with every reference replaced by its referenced
+value. Where the reference has a `description`, it replaces the `description` of the
+referenced value. Nothing else about a referenced value can be changed where it is used.
 
 A reference cannot stand for the root, for a map, or for anything that is not a node. It can
 stand for a Status node, so Actions can share one Shape and each word its meaning in the
@@ -398,17 +400,17 @@ what they contain, become part of the resolved tree.
 
 A Schema conforms when all of these hold:
 
-1. It is a JSON text encoded in UTF-8, and so is every document that a reference in its tree,
-   or a `$ref` in one of its Shapes, identifies. In none of them does an object have two
-   fields with the same name.
+1. It is a JSON text encoded in UTF-8, and so is every document that a reference in its
+   tree, or a `$ref` in one of its Shapes, identifies. In none of them does an object have
+   two fields with the same name.
 2. Every reference in its tree, and every reference reached through a referenced value, has
    the form section 4 gives: a `$ref` that is a string, a `description` only where section 4
    allows one and only as a string, and no other field.
 3. Every such reference resolves (section 4).
 4. In the resolved tree, every node has the fields section 3 requires of its kind, has no
    field section 3 does not list for its kind, and gives each field a value of the form
-   section 3 states. The kind is the one its position expects, whether the node was written in
-   place or came from a reference.
+   section 3 states. The kind is the one its position expects, whether the node was written
+   in place or came from a reference.
 5. In the resolved tree:
    - every Action, Flag name, Label and Collection name follows section 3.7;
    - no Collection node has both `collections` and `member` (section 3.2);
@@ -434,10 +436,10 @@ nothing else.
 
 ## 6. What a Schema describes
 
-A conforming Schema describes a conforming command line exactly when the procedure below, run
-on the Parse of that command line (Specification, section 3.3), does not fail. A Schema that
-does not conform describes nothing, and a command line that does not conform is described by
-no Schema.
+A conforming Schema describes a conforming command line exactly when the procedure below,
+run on the Parse of that command line (Specification, section 3.3), does not fail. A Schema
+that does not conform describes nothing, and a command line that does not conform is
+described by no Schema.
 
 The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 `collections` or `flags` and the node has no such field, it finds nothing there.
@@ -445,8 +447,8 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 1. Start at the root.
 2. Take the Segments of the Path in order. For each:
    - at a Member node, or at a Collection node whose fields include `collections`, fail
-     unless the node's `collections` has a Collection name equal to the Segment; move to that
-     Collection node. The Segment is a Collection;
+     unless the node's `collections` has a Collection name equal to the Segment; move to
+     that Collection node. The Segment is a Collection;
    - at a Collection node whose fields include `member`, fail unless the Segment matches the
      `type` of the Member node's Id node; move to the Member node. The Segment is an Id, and
      its Label is that Id node's `label`;
@@ -473,8 +475,8 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 
 The Schema describes everything it lists, together with the `text` that section 3.5 reads
 into an Action node whose `flags` does not list `format`, and nothing else: a Collection, an
-Action, a Flag or a value of an `enum` Flag, `format` included, that the Schema neither lists
-nor implies that way is not described, whatever the CLI itself accepts.
+Action, a Flag or a value of an `enum` Flag, `format` included, that the Schema neither
+lists nor implies that way is not described, whatever the CLI itself accepts.
 
 Step 2 is also what the Schema says each Segment of a described command line is: a
 Collection, or an Id with its Label, and never both. A `description`, wherever it is, the
@@ -604,10 +606,10 @@ the Shape kept under `definitions` as `message-summary`, `list` once for each me
 exit status 6, both give by reference the Status node kept under `definitions` as
 `rate-limited`, `list` with a `description` of its own that replaces the node's: the data
 each writes is an object with `retry-after`, as the Specification, section 4 advises, under
-`json`; under `text` it says how long to wait, in no form URCL defines. Every other exit status of `list` falls under its `default` Status
-node, which gives no Shape. Where `limit` is not given, `list` acts on `50`, written as a
-JSON string. `outbox alice message create` lists no `format`, so it offers `text` alone
-(section 3.5).
+`json`; under `text` it says how long to wait, in no form URCL defines. Every other exit
+status of `list` falls under its `default` Status node, which gives no Shape. Where `limit`
+is not given, `list` acts on `50`, written as a JSON string. `outbox alice message create`
+lists no `format`, so it offers `text` alone (section 3.5).
 
 Described:
 
@@ -651,8 +653,8 @@ This section gives advice and adds no rule.
 A reference can name a file or a URL (section 4). Whatever program resolves it reads that
 file or fetches that URL with its own rights, which the author of the Schema may lack: a
 Schema can point a reference at a file only the program can read, or at an address only the
-program can reach. And whoever controls a document that a Schema refers to controls that part
-of the Schema.
+program can reach. And whoever controls a document that a Schema refers to controls that
+part of the Schema.
 
 A program avoids both by resolving a Schema's references ahead of time, from locations its
 operator chose, and not while it handles command lines: for a CLI gateway, when it is built
@@ -671,6 +673,6 @@ command line the way the Schema does. What a Schema says a Segment is holds only
 where the CLI reads that Segment the same way, as section 6.3 of the Specification says of
 the CLI's other duties.
 
-The same holds for what a Schema says an Action prints. A Caller cannot rely on a Shape or on
-the `description` of a Status node more than on the rest of the Schema. A CLI gateway may
+The same holds for what a Schema says an Action prints. A Caller cannot rely on a Shape or
+on the `description` of a Status node more than on the rest of the Schema. A CLI gateway may
 check what the CLI behind it prints against a Shape, but nothing requires it to.
