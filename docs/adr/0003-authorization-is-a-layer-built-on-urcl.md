@@ -49,5 +49,5 @@ meets them itself or relies on the CLI behind it.
   `--help`: it is a CLI, and a conforming CLI refuses every command line that does not
   conform. This replaces the consequence above that it may, and the sentence amending ADR
   0001. A conforming CLI gateway can still stand in front of a CLI that does not conform, by
-  refusing those forms itself. See
+  refusing those forms itself (urcl-1gj). See
   [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).

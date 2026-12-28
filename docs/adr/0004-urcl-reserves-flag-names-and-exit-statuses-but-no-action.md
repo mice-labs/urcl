@@ -369,5 +369,6 @@ itself or exits with 1.
   the statement of the decision that one a CLI accepts, such as `--help`, is outside
   `RESERVED-FLAGS.md` no longer holds, and nor does the 2026-12-10 reference to forms a CLI
   MAY accept under the Specification, section 4, item 5. The amendments of 2026-12-12 and
-  2026-12-13 that speak of such an accepted command line describe the earlier form. See
+  2026-12-13 that speak of such an accepted command line describe the earlier form
+  (urcl-1gj). See
   [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).

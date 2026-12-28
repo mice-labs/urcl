@@ -46,8 +46,8 @@ more command lines and reads none differently.
   line that does not conform. A CLI gateway is now a CLI like any other and need not refuse
   them, so the reasoning is restated for any program outside the CLI (urcl-ler). Why is in
   [ADR 0003](0003-authorization-is-a-layer-built-on-urcl.md).
-- 2026-12-28: a CLI no longer keeps forms such as `--help`, and a CLI gateway, being a CLI,
-  refuses a command line that does not conform like any other. This replaces the consequence
-  above that a CLI may keep them, and the statement of 2026-12-09 that a CLI gateway need
-  not refuse them. A CLI that wants help offers it as an Action, as that consequence ended
-  by saying. See [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).
+- 2026-12-28: a conforming CLI no longer keeps forms such as `--help`, and a CLI gateway,
+  being a CLI, refuses a command line that does not conform like any other. This replaces
+  the consequence above that a CLI may keep them, and the statement of 2026-12-09 that a CLI
+  gateway need not refuse them. A CLI that wants help offers it as an Action, as that consequence ended
+  by saying (urcl-1gj). See [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).

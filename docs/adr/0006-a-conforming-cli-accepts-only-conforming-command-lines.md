@@ -9,7 +9,7 @@ not conform, such as `--help`. Other documents then carried carve-outs for a com
 that is accepted without conforming: `RESERVED-FLAGS.md` put it outside its rules, and the
 refusal rules of ADR 0004 were narrowed to the refusal of such a command line. Each
 carve-out asked a reader to know whether the CLI accepts a form the Specification does not
-describe, which the command line itself does not show.
+describe, which the command line itself does not show (urcl-1gj).
 
 So there is one tier of conformance. A CLI MUST refuse every command line that does not
 conform, with exit status 2, and a CLI that accepts anything that does not conform is not a
@@ -33,14 +33,13 @@ conforming CLI. A CLI that wants to offer help offers it as an Action (`snailbox
   knows only the Specification cannot tell whether a CLI accepts such forms.
 - **A second tier, a "partly conforming" CLI that accepts such forms** (proposed
   2026-12-13). Rejected on 2026-12-28 because it adds a category of CLI and a term to the
-  glossary for a convenience that an Action (`help`) already gives.
+  glossary for a convenience that an Action (`help`) already gives (urcl-1gj).
 
 ## Consequences
 
 - The Specification, section 4, item 5 is the refusal rule above; item 6 is unchanged.
 - `RESERVED-FLAGS.md`, section 3.3 has no paragraph on an accepted command line that does
-  not conform, and a command line that does not conform has no Resolved Format whatever
-  the CLI does with it.
+  not conform, and a command line that does not conform has no Resolved Format.
 - `SCHEMA.md`, section 7 lists `--help` as a command line the CLI refuses because it does
   not conform.
 - ADRs 0001, 0003 and 0004 stay accepted: each has a consequence or a sentence contradicted
