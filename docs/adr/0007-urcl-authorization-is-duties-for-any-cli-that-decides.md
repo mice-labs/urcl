@@ -25,8 +25,8 @@ authorization standard such as Bearer or OAuth is an extension built on it.
   nothing else the Caller chose, such as the environment, the working directory or
   configuration, changes which Resource is acted on or what is done to it, unless the
   Decision took it into account. Containment of what runs within the Resource the given Path
-  names already follows from the Specification, section 4, items 1 and 2, so it is pointed
-  to and not restated.
+  names, except a Resource whose Id a Flag value gives, already follows from the
+  Specification, section 4, items 1 and 2, so it is pointed to and not restated.
 - **Extensions** are defined in documents of their own, and the three MUSTs still hold for
   a CLI that uses one. URCL keeps no list of extensions and sets aside no Flag names for
   them.
@@ -36,11 +36,12 @@ authorization standard such as Bearer or OAuth is an extension built on it.
   first then orders 3 against 2 only. The rule that a CLI that hides a Resource exits with 3
   is unchanged. A CLI that identifies the Caller or counts command lines before it looks at
   the Path could not otherwise conform.
-- **Terms.** Principal, Request, Decision and Policy stay in `GLOSSARY.md`, reworded from a
-  CLI gateway to any CLI, and URCL Authorization and Extension join them. There is no term
-  for a CLI that makes Decisions, and none for a proxy. The sentence that a CLI that
-  enforces a Decision is what authorization standards call a Policy Enforcement Point moved
-  from the CLI gateway entry to `AUTHORIZATION.md`.
+- **Terms.** Principal, Request, Decision and Policy stay in `GLOSSARY.md`. Principal and
+  Decision are reworded from a CLI gateway to any CLI, Request says that a Decision may take
+  more into account than it lists, Policy is as it was, and URCL Authorization and Extension
+  join them. There is no term for a CLI that makes Decisions, and none for a proxy. The
+  sentence that a CLI that enforces a Decision is what authorization standards call a Policy
+  Enforcement Point moved from the CLI gateway entry to `AUTHORIZATION.md`.
 
 ## Considered options
 

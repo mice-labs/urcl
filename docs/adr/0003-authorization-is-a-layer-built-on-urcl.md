@@ -55,6 +55,6 @@ meets them itself or relies on the CLI behind it.
   duties of a CLI gateway that makes Decisions are written nowhere no longer holds, and nor
   does the sentence that the layer is to be defined. The layer binds any CLI that makes
   Decisions, a CLI gateway or not, by duties alone. Principal, Request, Decision and Policy
-  stay in the glossary, reworded from a CLI gateway to any CLI, and not moved to the layer's
-  document. The decision that authorization is a layer apart from the Specification stands.
-  See [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).
+  stay in the glossary and are not moved to the layer's document; Principal and Decision are
+  reworded from a CLI gateway to any CLI. The decision that authorization is a layer apart
+  from the Specification stands (urcl-qf7). See [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).

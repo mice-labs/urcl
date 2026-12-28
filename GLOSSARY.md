@@ -3,7 +3,8 @@
 A convention that gives a command line one shape, so that a program that knows only the
 Specification can say which Resource a command line names and which Action it takes,
 whatever the CLI. Deciding who may run a command line is one thing this makes possible, and
-is for a layer built on URCL to define, not the Specification: URCL Authorization.
+is for a layer built on URCL to define, not the Specification; what must hold for such a
+decision is URCL Authorization.
 
 ## Language
 
@@ -140,7 +141,7 @@ _Avoid_: response, status code
 The optional layer built on URCL, defined in `AUTHORIZATION.md`, that says what must hold
 for a Decision to be about the right Caller and the right command line. It binds a CLI only
 where the CLI makes Decisions, and leaves to the CLI which Resources need authorization and
-how.
+how it enforces it.
 _Avoid_: URCL Auth, the authorization spec
 
 **Extension**:
@@ -153,8 +154,8 @@ The verified identity a CLI attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a Decision about a command line is made from: the Principal, which CLI the command line
-is for, and the Parse.
+What a Decision about a command line can be made from alone: the Principal, which CLI the
+command line is for, and the Parse. A Decision may take more into account.
 _Avoid_: query, call, context
 
 **Decision**:

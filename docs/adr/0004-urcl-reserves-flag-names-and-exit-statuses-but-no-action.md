@@ -372,8 +372,10 @@ itself or exits with 1.
   2026-12-13 that speak of such an accepted command line describe the earlier form
   (urcl-1gj). See
   [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).
-- 2026-12-28: a CLI MAY refuse with 4, 5 or 6 before it knows whether the Path names a
-  Resource, as the Specification, section 4 now says. The rule that the Path is judged first
+- 2026-12-28: a CLI MAY refuse a conforming command line with 4, 5 or 6 before it knows
+  whether the Path names a Resource, as the Specification, section 4 now says; a command
+  line that does not conform is still refused with 2. The rule that the Path is judged first
   then orders 3 against 2 only, and the rule for a CLI that hides a Resource with 3 is
-  unchanged. The decision that 3 may stand in for 4 or 5 stands. No exit status is added.
-  See [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).
+  unchanged: a refusal that would give a hidden Resource away is not an early one. The
+  decision that 3 may stand in for 4 or 5 stands. No exit status is added (urcl-qf7). See
+  [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).
