@@ -24,15 +24,18 @@ authorization standard such as Bearer or OAuth is an extension built on it.
   the Decision is about the command line as the Caller gave it, not one the CLI rewrote; and
   nothing else the Caller chose, such as the environment, the working directory or
   configuration, changes which Resource is acted on or what is done to it, unless the
-  Decision took it into account. Containment of what runs within the Resource the given Path
-  names, except a Resource whose Id a Flag value gives, already follows from the
-  Specification, section 4, items 1 and 2, so it is pointed to and not restated.
+  Decision took it into account. For a CLI that conforms to URCL, containment of what runs
+  within the Resource the given Path names, except a Resource whose Id a Flag value gives,
+  already follows from the Specification, section 4, items 1 and 2, so it is pointed to and
+  not restated; the two conformances are separate, so a CLI that does not conform to URCL
+  has no such guarantee from that source.
 - **Extensions** are defined in documents of their own, and the three MUSTs still hold for
   a CLI that uses one. URCL keeps no list of extensions and sets aside no Flag names for
   them.
 - **Security considerations** are advice with no MUSTs.
-- **Refusing early.** The Specification, section 4 gains that a CLI MAY refuse with 4, 5 or
-  6 before it knows whether the Path names a Resource. The rule that the Path is judged
+- **Refusing early.** The Specification, section 4 gains that a CLI MAY refuse a conforming
+  command line with 4, 5 or 6 before it knows whether the Path names a Resource; a command
+  line that does not conform is still refused with 2. The rule that the Path is judged
   first then orders 3 against 2 only. The rule that a CLI that hides a Resource exits with 3
   is unchanged. A CLI that identifies the Caller or counts command lines before it looks at
   the Path could not otherwise conform.

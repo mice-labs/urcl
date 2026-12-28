@@ -44,9 +44,11 @@ Each rule below holds only for a command line the CLI makes a Decision on.
    command line names one. A credential in a Flag value, the CLI's own or an extension's,
    is allowed where the CLI verifies it.
 2. **What was asked.** The Decision MUST be about the command line as the Caller gave it,
-   not one the CLI rewrote. That what then runs stays within the Resource the given Path
-   names, except a Resource whose Id a Flag value gives (as `--to=bob` does), follows
-   already from [`SPEC.md`](SPEC.md), section 4, items 1 and 2.
+   not one the CLI rewrote. For a CLI that conforms to URCL, that what then runs stays
+   within the Resource the given Path names, except a Resource whose Id a Flag value gives
+   (as `--to=bob` does), follows already from [`SPEC.md`](SPEC.md), section 4, items 1 and
+   2. A CLI that does not conform to URCL has no such guarantee from that source, since the
+   two conformances are separate (section 2).
 3. **Nothing else steers it.** The CLI MUST NOT let anything else the Caller chose, such as
    an environment variable, the working directory or configuration, change which Resource
    is acted on or what is done to it, unless the Decision took it into account. The tokens

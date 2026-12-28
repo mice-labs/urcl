@@ -210,7 +210,8 @@ The rules:
   Path names a Resource, as where it identifies the Caller or counts command lines first.
   A command line that does not conform is still refused with 2 (item 5). A refusal that
   would give away a Resource the CLI hides is not an early one: the rule for a CLI that
-  hides a Resource, under 3, holds as written.
+  hides a Resource, under 3, holds as written. A refusal made the same way whether or not
+  the Path names a hidden Resource gives nothing away, and is allowed.
 - Otherwise the Path is judged first: where it names no Resource, the exit status is 3
   whatever the Action and Flags are. So 2 on a conforming command line means that the Path
   names a Resource.
