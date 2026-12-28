@@ -642,7 +642,7 @@ Not described:
 | `outbox alice message create --subject=hi` | `to` is required |
 | `outbox alice message create --to=bob --subject=a --subject=b` | `subject` is not repeatable |
 | `cloud aws sqs MyQueue describe` | the root lists no Collection `cloud` |
-| `--help` | the command line does not conform |
+| `--help` | the command line does not conform, so the CLI refuses it |
 
 ## 8. Security considerations
 

@@ -42,3 +42,12 @@ meets them itself or relies on the CLI behind it.
 - The glossary keeps Principal, Request, Decision and Policy until the layer's document takes
   them, because this ADR uses Principal, Request and Decision, the glossary's entry for CLI
   gateway uses Decision, and ADR 0002 and the glossary's entry for URCL use Policy.
+
+## Amendments
+
+- 2026-12-28: a CLI gateway may no longer accept command lines that do not conform, such as
+  `--help`: it is a CLI, and a conforming CLI refuses every command line that does not
+  conform. This replaces the consequence above that it may, and the sentence amending ADR
+  0001. A conforming CLI gateway can still stand in front of a CLI that does not conform, by
+  refusing those forms itself. See
+  [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).

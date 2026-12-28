@@ -148,9 +148,11 @@ A CLI conforms when it meets every MUST in this section.
    be the Id of one of the CLI's Resources, as in `--to=bob`. A CLI that takes input too
    large for a Flag value SHOULD read it from standard input.
 4. **Reach.** Everything a CLI lets a Caller read or change in a Resource MUST be available
-   through a conforming command line.
-5. **Other forms.** A CLI MAY also accept command lines that do not conform, such as
-   `--help`. A program that knows only this Specification finds no Parse in them.
+   through a conforming command line, and not only through another channel, such as a
+   prompt on standard input, the environment or configuration.
+5. **Only conforming command lines.** A CLI MUST refuse every command line that does not
+   conform, with exit status 2. That includes the empty command line, which has no Action.
+   A CLI that wants to offer help offers it as an Action (`snailbox help`).
 6. **Actions.** A CLI chooses its own Actions. This Specification reserves none and gives
    none a meaning: no Action, `list` and `show` included, is defined to leave Resources
    unchanged. `help` and `version`, where a CLI offers them, are Actions like any other

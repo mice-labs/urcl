@@ -365,3 +365,9 @@ itself or exits with 1.
   the independence is from the Schema format alone. The change is design item 45
   (urcl-ezr), and this entry records it in the ADR history (urcl-7dh). No rule and no
   requirement strength changed.
+- 2026-12-28: a command line that does not conform is never accepted by a conforming CLI, so
+  the statement of the decision that one a CLI accepts, such as `--help`, is outside
+  `RESERVED-FLAGS.md` no longer holds, and nor does the 2026-12-10 reference to forms a CLI
+  MAY accept under the Specification, section 4, item 5. The amendments of 2026-12-12 and
+  2026-12-13 that speak of such an accepted command line describe the earlier form. See
+  [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).
