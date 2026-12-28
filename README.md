@@ -17,6 +17,9 @@ is for a layer built on URCL to define, not the Specification. This repo holds o
 convention, not any program that uses it.
 
 - [`SPEC.md`](SPEC.md): the Specification.
+- [`AUTHORIZATION.md`](AUTHORIZATION.md): URCL Authorization, an optional layer built on
+  URCL that says what must hold for a Decision to be about the right Caller and the right
+  command line.
 - [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md): the Reserved Flags, which mean the same for
   every CLI.
 - [`SCHEMA.md`](SCHEMA.md): the format of a Schema, a description of command lines for one

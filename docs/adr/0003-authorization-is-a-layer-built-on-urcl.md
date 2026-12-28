@@ -51,3 +51,10 @@ meets them itself or relies on the CLI behind it.
   0001. A conforming CLI gateway can still stand in front of a CLI that does not conform, by
   refusing those forms itself (urcl-1gj). See
   [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).
+- 2026-12-28: the layer is written, in `AUTHORIZATION.md`, so the consequence above that the
+  duties of a CLI gateway that makes Decisions are written nowhere no longer holds, and nor
+  does the sentence that the layer is to be defined. The layer binds any CLI that makes
+  Decisions, a CLI gateway or not, by duties alone. Principal, Request, Decision and Policy
+  stay in the glossary, reworded from a CLI gateway to any CLI, and not moved to the layer's
+  document. The decision that authorization is a layer apart from the Specification stands.
+  See [ADR 0007](0007-urcl-authorization-is-duties-for-any-cli-that-decides.md).
