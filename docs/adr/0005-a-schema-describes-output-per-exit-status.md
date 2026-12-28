@@ -78,8 +78,9 @@ URCL defines no document for a non-zero status beyond one SHOULD: on exit status
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
 section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. Where `format` is refused (`RESERVED-FLAGS.md`, section
-3.2), standard output is empty (section 3.3 there), so no Shape applies
+form and not as a normative rule. Under `text` the SHOULD is to say how long to wait, in no
+form URCL defines. Where `format` is refused (`RESERVED-FLAGS.md`, section 3.2), standard
+output is empty (section 3.3 there), so no Shape applies
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -130,7 +131,7 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Callers, code generators and models already read. Its cost is the first consequence
   below.
 - **A URCL-defined error document, such as RFC 9457 problem details.** Not added; the
-  `retry-after` SHOULD covers the case at hand.
+  exit 6 SHOULD covers the case at hand.
 - **An exit status for a partly carried out Action, after HTTP's 207.** Rejected for the
   reason above.
 - **What a status means given in place on each Action, not as a node, so that only its
@@ -265,3 +266,9 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   reworded to match, and the option of a reference node for a status entry, rejected
   before, became the decision; the considered options now record the earlier form.
   `urcl-schema` stays `"0.1"` (urcl-ezr).
+- 2026-12-28: the decision text above gained the clause that under `text` the exit 6
+  SHOULD is to say how long to wait, in no form URCL defines, as
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md) records, and
+  the considered option on a URCL-defined error document now names the exit 6 SHOULD, not
+  the `retry-after` SHOULD alone. The `retry-after` rule for a Resolved Format that can
+  hold named fields is unchanged, and `urcl-schema` stays `"0.1"` (urcl-kdf).

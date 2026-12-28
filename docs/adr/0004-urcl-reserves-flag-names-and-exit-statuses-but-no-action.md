@@ -345,3 +345,13 @@ itself or exits with 1.
   section 3.2 on a refusal without an Action, whose exit status is still the Specification's
   for that refusal and never 2 on account of `format`, and the decision text above use the
   same wording. No other rule and no requirement strength changed (urcl-ezr).
+- 2026-12-28: the SHOULD on exit status 6 now reaches `text`. Where a CLI writes standard
+  output and knows how long the Caller has to wait, the `retry-after` rule for a Resolved
+  Format that can hold named fields is unchanged, and under `text` the output SHOULD say how
+  long to wait, in a form URCL does not define, since `text` has no form a Caller can parse
+  and the Caller may be a person using the CLI. Before, the exit 6 SHOULD did not itself
+  apply under `text`, though the same-data SHOULD of `RESERVED-FLAGS.md`, section 3.1
+  already carried the wait into `text` where another offered Format held it. The entry for
+  exit status 6 in `SPEC.md`, section 4 says so; the amendment of 2026-12-12 above on where
+  that SHOULD lives speaks of the field alone. No exit status is added and `urcl-schema`
+  stays `"0.1"` (urcl-kdf).

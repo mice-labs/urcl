@@ -603,8 +603,8 @@ carries the data. `show` offers `yaml` and `json`, not `text`, so its `format` i
 the Shape kept under `definitions` as `message-summary`, `list` once for each message. For
 exit status 6, both give by reference the Status node kept under `definitions` as
 `rate-limited`, `list` with a `description` of its own that replaces the node's: the data
-each writes is an object with `retry-after`, as the Specification, section 4 advises; under
-`json` it is that object. Every other exit status of `list` falls under its `default` Status
+each writes is an object with `retry-after`, as the Specification, section 4 advises, under
+`json`; under `text` it says how long to wait, in no form URCL defines. Every other exit status of `list` falls under its `default` Status
 node, which gives no Shape. Where `limit` is not given, `list` acts on `50`, written as a
 JSON string. `outbox alice message create` lists no `format`, so it offers `text` alone
 (section 3.5).
