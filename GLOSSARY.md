@@ -103,8 +103,6 @@ The Format a CLI writes standard output in for one command line that has one. Wh
 lines have one, and how it is resolved, is set out in `RESERVED-FLAGS.md`, section 3.3.
 _Avoid_: effective format, negotiated format, output format
 
-### Deciding who may run one
-
 **Caller**:
 Whoever gives a command line to a CLI or to a CLI gateway.
 _Avoid_: user, client, agent
@@ -114,23 +112,6 @@ A CLI that stands between a Caller and another CLI, and runs or refuses each com
 given for it. One that does so by a Decision is what authorization standards call a Policy
 Enforcement Point.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
-
-**Principal**:
-The verified identity a CLI gateway attributes a command line to.
-_Avoid_: user, agent, identity
-
-**Request**:
-What a Decision about a command line is made from: the Principal, which CLI the command line
-is for, and the Parse.
-_Avoid_: query, call, context
-
-**Decision**:
-The answer, run or refuse, that a CLI gateway acts on for one Request.
-_Avoid_: verdict, authorization, result
-
-**Policy**:
-The rules a Decision is made by. URCL defines no form for one.
-_Avoid_: ACL, permissions, ruleset
 
 **Schema**:
 A description of command lines for one CLI and of what their Actions print, in the format
@@ -152,3 +133,22 @@ The part of a Schema that says what one exit status of an Action means, or under
 what every status the Action does not list means, and can give a Shape; a reference can give
 one on many Actions.
 _Avoid_: response, status code
+
+### Deciding who may run one
+
+**Principal**:
+The verified identity a CLI gateway attributes a command line to.
+_Avoid_: user, agent, identity
+
+**Request**:
+What a Decision about a command line is made from: the Principal, which CLI the command line
+is for, and the Parse.
+_Avoid_: query, call, context
+
+**Decision**:
+The answer, run or refuse, that a CLI gateway acts on for one Request.
+_Avoid_: verdict, authorization, result
+
+**Policy**:
+The rules a Decision is made by. URCL defines no form for one.
+_Avoid_: ACL, permissions, ruleset
