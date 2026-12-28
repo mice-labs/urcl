@@ -33,8 +33,9 @@ Of a CLI or a CLI gateway: to decline a command line without changing any Resour
 _Avoid_: reject, deny, block
 
 **Failed**:
-Of a command line a CLI ran: ended with exit status 1, or with one of 64 to 125. Unlike a
-refused command line, a failed one promises nothing about whether a Resource changed.
+Of a command line a CLI ran: ended with exit status 1, or with one of 64 to 125. A Caller
+also treats a status of 126 to 255, or no exit status at all, as 1. Unlike a refused command
+line, a failed one promises nothing about whether a Resource changed.
 _Avoid_: error, crash
 
 **Command line**:
