@@ -3,7 +3,8 @@
 A convention that gives a command line one shape, so that a program that knows only the
 Specification can say which Resource a command line names and which Action it takes,
 whatever the CLI. Deciding who may run a command line is one thing this makes possible, and
-is for a layer built on URCL to define, not the Specification.
+is for a layer built on URCL to define, not the Specification; what must hold for such a
+decision is URCL Authorization.
 
 ## Language
 
@@ -18,8 +19,9 @@ _Avoid_: standard, RFC
 
 **Conforming**:
 Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
-every MUST the Specification places on it. Of a Schema: meeting every rule of the Schema
-format.
+every MUST the Specification places on it. Of a CLI to URCL Authorization: meeting every
+MUST `AUTHORIZATION.md` places on it, which is separate from conforming to URCL. Of a
+Schema: meeting every rule of the Schema format.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -109,8 +111,7 @@ _Avoid_: user, client, agent
 
 **CLI gateway**:
 A CLI that stands between a Caller and another CLI, and runs or refuses each command line
-given for it. One that does so by a Decision is what authorization standards call a Policy
-Enforcement Point.
+given for it.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
 
 **Schema**:
@@ -136,17 +137,29 @@ _Avoid_: response, status code
 
 ### Deciding who may run one
 
+**URCL Authorization**:
+The optional layer built on URCL, defined in `AUTHORIZATION.md`, that says what must hold
+for a Decision to be about the right Caller and the right command line. It binds a CLI only
+where the CLI makes Decisions, and leaves to the CLI which Resources need authorization and
+how it enforces it.
+_Avoid_: URCL Auth, the authorization spec
+
+**Extension**:
+An authorization standard built on URCL Authorization, defined in a document of its own.
+URCL keeps no list of them.
+_Avoid_: plugin, profile, scheme
+
 **Principal**:
-The verified identity a CLI gateway attributes a command line to.
+The verified identity a CLI attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a Decision about a command line is made from: the Principal, which CLI the command line
-is for, and the Parse.
+What a Decision about a command line can be made from alone: the Principal, which CLI the
+command line is for, and the Parse. A Decision may take more into account.
 _Avoid_: query, call, context
 
 **Decision**:
-The answer, run or refuse, that a CLI gateway acts on for one Request.
+The answer, run or refuse, that a CLI acts on for one Request.
 _Avoid_: verdict, authorization, result
 
 **Policy**:

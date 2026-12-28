@@ -19,7 +19,10 @@ whether a command line was carried out, and, where the Action offers a format it
 can ask for output in that format.
 
 Deciding who may run a command line is one thing this makes possible. It is for a layer
-built on URCL to define, as OAuth is built on HTTP, and not for this Specification.
+built on URCL to define, as OAuth is built on HTTP, and not for this Specification. The
+optional layer [`AUTHORIZATION.md`](AUTHORIZATION.md) defines what must hold for such a
+decision to be about the right Caller and command line; this Specification places no
+requirement through that document.
 
 This Specification defines the format of a command line, what a CLI must do for that format
 to be relied on, and the exit statuses a CLI answers with; a CLI gateway is a CLI
@@ -203,9 +206,15 @@ The rules:
 - A CLI MUST NOT exit with 2 to 6 unless it is sure that no Resource was changed. 1 and 64
   to 125 promise nothing about whether a Resource was changed. An Action carried out only in
   part has no exit status of its own: it exits with 1 or with one of 64 to 125 (urcl-ezr).
-- The Path is judged first: where it names no Resource, the exit status is 3 whatever the
-  Action and Flags are. So 2 on a conforming command line means that the Path names a
-  Resource.
+- A CLI MAY refuse a conforming command line with 4, 5 or 6 before it knows whether the
+  Path names a Resource, as where it identifies the Caller or counts command lines first.
+  A command line that does not conform is still refused with 2 (item 5). A refusal that
+  would give away a Resource the CLI hides is not an early one: the rule for a CLI that
+  hides a Resource, under 3, holds as written. A refusal made the same way whether or not
+  the Path names a hidden Resource gives nothing away, and is allowed.
+- Otherwise the Path is judged first: where it names no Resource, the exit status is 3
+  whatever the Action and Flags are. So 2 on a conforming command line means that the Path
+  names a Resource.
 - A CLI that refuses by a Schema follows the same split. Where the procedure of
   [`SCHEMA.md`](SCHEMA.md), section 6 fails at step 2, the exit status is 3; where it fails
   at step 3, 4 or 5, it is 2. A 3 then means that the Path names no Resource through this
