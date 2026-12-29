@@ -66,15 +66,15 @@ authorization standard such as Bearer or OAuth is an extension built on it.
 ## Consequences
 
 - Both Schema rules of the earlier authorization text are not brought back: what a CLI
-  bases a Decision on is its own choice, and `SCHEMA.md` already says that a Schema that
+  bases a Decision on is its own choice, and `OPENURCL.md` already says that a Schema that
   does not conform describes nothing. Nor is the rule that the whole Request is available
   to the Decision. The earlier rules to parse by the Specification and to refuse what does
   not conform are covered by the Specification, section 4.
 - ADR 0003 stays accepted, since authorization is still a layer apart from the
   Specification. It has a dated amendment pointing here.
 - ADR 0004 has a dated amendment for the early refusal.
-- `RESERVED-FLAGS.md` and `SCHEMA.md` are unchanged, and the Specification stays a draft
-  with no version bump (urcl-ypp).
+- `RESERVED-FLAGS.md` and `SCHEMA.md`, now `OPENURCL.md`, are unchanged, and the
+  Specification stays a draft with no version bump (urcl-ypp).
 
 ## Amendments
 

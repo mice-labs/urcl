@@ -391,3 +391,6 @@ itself or exits with 1.
   `format` can also get another status where another refusal applies too. A CLI that hides a
   Resource answers as if it did not exist, not always with 3 (urcl-ad1). See [ADR
   0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).
+- 2026-12-29: `SCHEMA.md` and `urcl-schema`, which the amendments above name, are now
+  `OPENURCL.md` and `openurcl`. No rule changed (urcl-ku0). See
+  [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).

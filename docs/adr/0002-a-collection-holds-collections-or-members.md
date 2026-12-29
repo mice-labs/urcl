@@ -7,8 +7,8 @@ status: accepted
 A Schema says of each Segment in a described command line whether it is a Collection or an
 Id, so that a Policy can be written against "the Member of `user`" and not against a token
 position. That has to come from the Schema alone, and be the same for every reader: a Segment
-with two possible readings is one a Caller can pick the convenient reading of. So in the
-Schema format a Collection node has nested Collections or a Member node, and a Schema that
+with two possible readings is one a Caller can pick the convenient reading of. So in
+OpenURCL a Collection node has nested Collections or a Member node, and a Schema that
 gives one both does not conform. After `user`, the next Segment is then always a Collection
 name or always an Id.
 
@@ -44,3 +44,6 @@ Collections or Ids at one position (section 4).
   Schema format, which `SCHEMA.md` defines. Another format decides for itself whether a
   Collection can hold both (urcl-ad1). See
   [ADR 0008](0008-a-schema-can-be-in-any-format.md).
+- 2026-12-29: that format is now OpenURCL, defined in `OPENURCL.md`, and the decision text
+  above names it so. The rule is unchanged (urcl-ku0). See
+  [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).

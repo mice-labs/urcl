@@ -40,7 +40,7 @@ conforming CLI. A CLI that wants to offer help offers it as an Action (`snailbox
 - The Specification, section 4, item 5 is the refusal rule above; item 6 is unchanged.
 - `RESERVED-FLAGS.md`, section 3.3 has no paragraph on an accepted command line that does
   not conform, and a command line that does not conform has no Resolved Format.
-- `SCHEMA.md`, section 7 lists `--help` as a command line the CLI refuses because it does
+- `OPENURCL.md`, section 7 lists `--help` as a command line the CLI refuses because it does
   not conform.
 - ADRs 0001, 0003 and 0004 stay accepted: each has a consequence or a sentence contradicted
   here, and a dated amendment points to this ADR. Their main decisions stand.

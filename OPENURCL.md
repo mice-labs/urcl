@@ -1,12 +1,11 @@
-# URCL Schema format
+# OpenURCL
 
 Status: draft. No tool has been built against this format yet.
 
 ## 1. Introduction
 
-This document defines the URCL Schema format, one format for a Schema. URCL allows any
-number of others, and the Specification names none. In this document, a Schema is one in
-this format.
+This document defines OpenURCL, one format for a Schema. URCL allows any number of others,
+and the Specification names none. In this document, a Schema is one in this format.
 
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPEC.md)) gives
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
@@ -71,7 +70,7 @@ the fields of a Collection node, the root has these:
 
 | Field | Value | |
 |---|---|---|
-| `urcl-schema` | the string `"0.1"`, the version of this format | required |
+| `openurcl` | the string `"0.1"`, the version of OpenURCL, not of URCL | required |
 | `cli` | a non-empty string, the CLI's name | required |
 | `version` | a string, the CLI's own version, in whatever form the CLI uses | |
 | `definitions` | a JSON object | |
@@ -506,7 +505,7 @@ Schemas that differ only in these describe the same command lines.
 
 ```json
 {
-  "urcl-schema": "0.1",
+  "openurcl": "0.1",
   "cli": "snailbox",
   "description": "Sends and lists mail.",
   "actions": { "help": {}, "version": {} },
