@@ -75,3 +75,12 @@ authorization standard such as Bearer or OAuth is an extension built on it.
 - ADR 0004 has a dated amendment for the early refusal.
 - `RESERVED-FLAGS.md` and `SCHEMA.md` are unchanged, and the Specification stays a draft
   with no version bump (urcl-ypp).
+
+## Amendments
+
+- 2026-12-28: the permission to refuse early with 4, 5 or 6 became part of a wider rule: the
+  Specification sets no order among 2 to 6 for a conforming command line. The statements
+  above that the Path is judged first, ordering 3 against 2, and that a CLI that hides a
+  Resource always exits with 3 no longer hold; such a CLI answers as if the Resource did not
+  exist (urcl-ad1). See [ADR
+  0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).

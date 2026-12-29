@@ -4,6 +4,10 @@ Status: draft. No tool has been built against this format yet.
 
 ## 1. Introduction
 
+This document defines the URCL Schema format, one format for a Schema. URCL allows any
+number of others, and the Specification names none. In this document, a Schema is one in
+this format.
+
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPEC.md)) gives
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
 knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments
@@ -25,8 +29,8 @@ state of the documents its references identify (section 5). Where this document 
 Schema SHOULD do something, that is advice to its author, not a rule of section 5: a Schema
 that does not follow it still conforms (urcl-ezr). Who writes a Schema, how a program
 obtains one, and when a program reads or checks one are outside this document. Any CLI may
-refuse a command line, so refusing by a Schema needs no rule of its own; the exit status a
-CLI refuses with is set by the Specification (section 4).
+refuse a command line, so refusing by a Schema needs no rule of its own; the exit statuses
+are the Specification's (section 4), and section 6 says which of them fits each outcome.
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 (section 3.5), the meaning of an exit status (section 3.4), and the Shape of the data
@@ -316,11 +320,11 @@ holds one document on exit status 0 and may be empty on any other.
 
 A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required
 Flag or an Id that picks out no Member. A CLI can also refuse a conforming command line
-before it finds an Action, such as with 3 where the Path names no Resource, or with 2 where
-the Resource takes no such Action (Specification, section 4). The refusal of a command line
-that does not conform is not among them, and no Shape covers it. The Schema has no node of
-its own for these refusals. Where it describes them, it does so on its Actions, under that
-exit status or under `default`, as OpenAPI describes shared errors on every operation, and a
+before it finds an Action, such as with 3 where the Path has an unknown Collection, or with
+2 where the Action is unknown (Specification, section 4). The refusal of a command line that
+does not conform is not among them, and no Shape covers it. The Schema has no node of its
+own for these refusals. Where it describes them, it does so on its Actions, under that exit
+status or under `default`, as OpenAPI describes shared errors on every operation, and a
 Shape there covers them too. Describing them is optional; where a Caller needs them
 described, the Schema SHOULD give the same Shape on every Action that describes that exit
 status, since a CLI that has found no Action cannot choose one Action's Shape over another's
@@ -436,42 +440,57 @@ nothing else.
 
 ## 6. What a Schema describes
 
-A conforming Schema describes a conforming command line exactly when the procedure below,
-run on the Parse of that command line (Specification, section 3.3), does not fail. A Schema
-that does not conform describes nothing, and a command line that does not conform is
-described by no Schema.
+The procedure below, run with a conforming Schema on the Parse of a conforming command line
+(Specification, section 3.3), ends in one of three outcomes:
 
-The procedure walks the resolved tree. Where a step looks in a node's `actions`,
-`collections` or `flags` and the node has no such field, it finds nothing there.
+- **described**: the Schema describes the command line;
+- **Path not described**: the Schema does not describe the Path;
+- **Action or Flags not described**: the Schema describes the Path, but not the Action or
+  the Flags on it.
+
+A Schema describes a command line only where the outcome is "described". A Schema that does
+not conform describes nothing, and a command line that does not conform is described by no
+Schema.
+
+The procedure walks the resolved tree and ends at the first outcome it reaches. Where a step
+looks in a node's `actions`, `collections` or `flags` and the node has no such field, it
+finds nothing there.
 
 1. Start at the root.
 2. Take the Segments of the Path in order. For each:
-   - at a Member node, or at a Collection node whose fields include `collections`, fail
-     unless the node's `collections` has a Collection name equal to the Segment; move to
-     that Collection node. The Segment is a Collection;
-   - at a Collection node whose fields include `member`, fail unless the Segment matches the
-     `type` of the Member node's Id node; move to the Member node. The Segment is an Id, and
-     its Label is that Id node's `label`;
-   - at a Collection node with neither field, fail.
-3. Fail unless the `actions` of the node reached has the Action of the Parse.
-4. For each Flag name in the Parse, fail unless that Action node's `flags` has it, where an
-   Action node whose `flags` does not list `format` is read as section 3.5 reads it. Then:
-   - fail if the name has more than one occurrence and the Flag node's `repeatable` is not
-     `true`;
-   - where the Flag node has no `type`, fail if any occurrence has a value;
-   - where the Flag node has a `type`, fail if any occurrence has no value, or has a value
-     that does not match the type.
+   - at a Member node, or at a Collection node whose fields include `collections`, look in
+     the node's `collections` for a Collection name equal to the Segment and move to that
+     Collection node. The Segment is a Collection. Where there is none, the outcome is "Path
+     not described";
+   - at a Collection node whose fields include `member`, where the Segment matches the
+     `type` of the Member node's Id node, move to the Member node. The Segment is an Id, and
+     its Label is that Id node's `label`. Where it does not match, the outcome is "Path not
+     described";
+   - at a Collection node with neither field, the outcome is "Path not described".
+3. Look in the `actions` of the node reached for the Action of the Parse. Where it is not
+   there, the outcome is "Action or Flags not described".
+4. Look in that Action node's `flags` for each Flag name in the Parse, where an Action node
+   whose `flags` does not list `format` is read as section 3.5 reads it. The outcome is
+   "Action or Flags not described" where, for any of them:
+   - the name is not there;
+   - the name has more than one occurrence and the Flag node's `repeatable` is not `true`;
+   - the Flag node has no `type` and an occurrence has a value;
+   - the Flag node has a `type` and an occurrence has no value, or has a value that does not
+     match the type.
+5. Where the Action node's `flags` has a Flag node whose `required` is `true` and whose Flag
+   name is not in the Parse, the outcome is "Action or Flags not described".
+6. The outcome is "described".
 
-   This step checks `format` as it checks any `enum` Flag, and each refusal of a `format`
-   given in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2 fails here: a value not
-   among the `values` of `format`; `--format` with no value; `--format=`, since no value of
-   `format` is empty (section 5); `format` given more than once, since `format` is not
-   `repeatable`. On an Action whose `flags` does not list `format`, `--format=text` passes
-   and every other `format` fails. A CLI that refuses by a Schema therefore exits with 2
-   here, as that section requires of every refusal of `format`.
-5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
-   Flag name is not in the Parse. This is where `format` not given on an Action that does
-   not offer `text` fails, since its node is then `required` (section 5).
+`format` is checked as any `enum` Flag is. The Formats an Action offers are the `values` of
+its `format` (section 3.5), and with the rules of section 5 for that node, a command line
+that reaches step 4 gets past steps 4 and 5 on account of `format` exactly where
+[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2 does not have it refused.
+
+For a CLI that refuses by a Schema, "Path not described" means that the Path names no
+Resource through that CLI, which is exit status 3, and "Action or Flags not described" means
+that the CLI does not recognise the command line as a valid one, which is exit status 2
+(Specification, section 4). A Schema does not know which Members exist, so no outcome shows
+that the Path names a Resource.
 
 The Schema describes everything it lists, together with the `text` that section 3.5 reads
 into an Action node whose `flags` does not list `format`, and nothing else: a Collection, an

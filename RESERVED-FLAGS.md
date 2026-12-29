@@ -94,7 +94,8 @@ Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is fo
 ### 3.2 When `format` is refused
 
 `format` is never ignored. Every CLI, whichever values of `format` it offers, MUST refuse
-with exit status 2 each of these, a `format` it does not accept:
+each of these, a `format` it does not accept, and with exit status 2 unless it refuses the
+command line for another reason that applies too (Specification, section 4):
 
 - a value the Action does not offer;
 - `--format` with no value;
@@ -105,10 +106,15 @@ Leaving `format` out on an Action that does not offer `text` falls under the fir
 since it asks for `text` (section 3.1). What standard output holds on each of these
 refusals, and where the CLI has found no Action, is set out in section 3.3.
 
+A CLI can find an Action without knowing whether the Path names a Resource, as where it
+knows that every Member of `inbox` has a `message` that takes `list`, and has not looked up
+whether `nobody` is a Member. It can then refuse `inbox nobody message list --format=` with
+2.
+
 Where the CLI refuses a conforming command line without having found an Action, because
-there is none, as where the Path names no Resource, or because it refuses before it looks
-for one, `format` is not refused: the CLI exits with the status the Specification gives for
-that refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
+there is none, as where the Path has an unknown Collection, or because it refuses before it
+looks for one, `format` is not refused: the CLI exits with a status the Specification gives
+for that refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
 
 ### 3.3 Standard output
 
