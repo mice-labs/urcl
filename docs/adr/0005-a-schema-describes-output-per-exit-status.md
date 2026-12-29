@@ -58,21 +58,21 @@ reading for `#/components/schemas/...`, by deferring to RFC 3986, section 5.1 fo
 when no `$id` is given.
 
 `format` is an ordinary Flag in the Schema because nothing else on the Action names the
-Formats: with Shapes per exit status, listing it in `flags` states the Formats once. Section 6
-of `SCHEMA.md` then checks it as any `enum` Flag, and the conformance rules that its node is
-an `enum`, not `repeatable` and has no empty value make every refusal of `format` in
+Formats: with Shapes per exit status, listing it in `flags` states the Formats once. Section
+6 of `OPENURCL.md` then checks it as any `enum` Flag, and the conformance rules that its
+node is an `enum`, not `repeatable` and has no empty value make every refusal of `format` in
 `RESERVED-FLAGS.md`, section 3.2 a command line the Schema does not describe. Where `format`
 is not given, the CLI acts as if `--format=text` were given, on every Action
 (`RESERVED-FLAGS.md`, section 3.1), so the `format` node has no `default`, and its
 `required` is `true` exactly where `text` is not among its `values`, which makes `format`
-not given there a command line the Schema does not describe too (`SCHEMA.md`, sections 3.5
+not given there a command line the Schema does not describe too (`OPENURCL.md`, sections 3.5
 and 5). Every Action offers at least one value of `format` (`RESERVED-FLAGS.md`, section
 3.1), and a Schema reads an Action node whose `flags` does not list `format` as if it listed
-one whose `values` are `text` alone, a reading of the Schema's own: section 6 of `SCHEMA.md`
-describes `--format=text` on it and no other `format`. The order of `values` carries
-no meaning. A `default` is allowed only on a Flag with a `type`, is a value that `type`
-matches, and is not given with `required: true`, where it would never apply. It takes no part
-in which command lines a Schema describes.
+one whose `values` are `text` alone, a reading of the Schema's own: section 6 of
+`OPENURCL.md` describes `--format=text` on it and no other `format`. The order of `values`
+carries no meaning. A `default` is allowed only on a Flag with a `type`, is a value that
+`type` matches, and is not given with `required: true`, where it would never apply. It takes
+no part in which command lines a Schema describes.
 
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
@@ -126,7 +126,7 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - **A node of its own for the refusals given before an Action is found.** Rejected: OpenAPI
   has none either, and describing them on the Actions puts them where a Caller already reads
   the Action's other statuses (urcl-ezr).
-- **Shape nodes of URCL's own, built on the types of `SCHEMA.md`, section 3.6; a named
+- **Shape nodes of URCL's own, built on the types of `OPENURCL.md`, section 3.6; a named
   subset of JSON Schema; Smithy's shape language.** Rejected for JSON Schema whole, which
   Callers, code generators and models already read. Its cost is the first consequence
   below.
@@ -142,7 +142,7 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 ## Consequences
 
 - Conformance of a Schema now leans on an outside specification, JSON Schema 2020-12, and one
-  document holds two `$ref` rules, that of `SCHEMA.md`, section 4 in the tree and JSON
+  document holds two `$ref` rules, that of `OPENURCL.md`, section 4 in the tree and JSON
   Schema's inside a Shape, as an OpenAPI 3.1 document does.
 - A tool that copies referenced values into one document has to rewrite the `$ref`s of the
   Shapes it moves, since each keeps the base of the file it was written in.
@@ -278,3 +278,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   0008](0008-a-schema-can-be-in-any-format.md). Section 6 of `SCHEMA.md` now ends in named
   outcomes, and the decision text above was reworded to match; which command lines a Schema
   describes is unchanged, and `urcl-schema` stays `"0.1"` (urcl-bxz).
+- 2026-12-29: the format this decision is about is now OpenURCL, defined in `OPENURCL.md`,
+  and the text above the amendments names that file. The root field `urcl-schema` became
+  `openurcl`, still `"0.1"`. The amendments above use the earlier names. No rule changed
+  otherwise (urcl-ku0). See
+  [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).

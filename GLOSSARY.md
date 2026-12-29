@@ -21,7 +21,7 @@ _Avoid_: standard, RFC
 Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
 every MUST the Specification places on it. Of a CLI to URCL Authorization: meeting every
 MUST `AUTHORIZATION.md` places on it, which is separate from conforming to URCL. Of a
-Schema in the URCL Schema format: meeting every rule of that format.
+Schema in OpenURCL: meeting every rule of that format.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -119,25 +119,27 @@ A description of command lines for one CLI, in any format. The Specification def
 format for one.
 _Avoid_: manifest, grammar, API, interface
 
-**URCL Schema format**:
-The format for a Schema that `SCHEMA.md` defines, which also describes what Actions print.
+### OpenURCL
+
+**OpenURCL**:
+The format for a Schema that `OPENURCL.md` defines, which also describes what Actions print.
 It is one format among any number.
-_Avoid_: the Schema format
+_Avoid_: OpenCLI, URCL Schema format, the Schema format
 
 **Label**:
-The word a Schema in the URCL Schema format gives to the Ids at one position in a Path, such
-as `owner` for `bob` in `inbox bob`.
+The word a Schema in OpenURCL gives to the Ids at one position in a Path, such as `owner`
+for `bob` in `inbox bob`.
 _Avoid_: name, parameter, variable
 
 **Shape**:
-In the URCL Schema format, a description of the data standard output carries on an exit
-status, written as a JSON Schema.
+In OpenURCL, a description of the data standard output carries on an exit status, written as
+a JSON Schema.
 _Avoid_: schema (alone), type, model
 
 **Status node**:
-The part of a Schema in the URCL Schema format that says what one exit status of an Action
-means, or under `default` what every status the Action does not list means, and can give a
-Shape; a reference can give one on many Actions.
+The part of a Schema in OpenURCL that says what one exit status of an Action means, or under
+`default` what every status the Action does not list means, and can give a Shape; a
+reference can give one on many Actions.
 _Avoid_: response, status code
 
 ### Deciding who may run one

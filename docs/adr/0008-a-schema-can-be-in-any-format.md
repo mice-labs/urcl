@@ -32,3 +32,9 @@ does the same for its own.
 - Label, Shape and Status node are terms of the URCL Schema format, not of every Schema.
 - ADRs 0002 and 0005 are about the URCL Schema format. Both stay accepted, each with a dated
   amendment, as does ADR 0004.
+
+## Amendments
+
+- 2026-12-29: the URCL Schema format is now OpenURCL, and `SCHEMA.md` is now `OPENURCL.md`.
+  It stays in this repo for now. The decision above stands (urcl-ku0). See
+  [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
