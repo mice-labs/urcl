@@ -25,8 +25,8 @@ decision to be about the right Caller and command line; this Specification place
 requirement through that document.
 
 This Specification defines the format of a command line, what a CLI must do for that format
-to be relied on, and the exit statuses a CLI answers with; a CLI gateway is a CLI
-(section 5). The Reserved Flags are defined in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md).
+to be relied on, and how a CLI answers; a CLI gateway is a CLI (section 5). The Reserved
+Flags are defined in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md).
 
 A Schema can describe the command lines of a CLI, as an OpenAPI or a Smithy document can
 describe an HTTP API. This Specification defines no format for one and places no requirement
@@ -140,6 +140,8 @@ Not conforming:
 
 A CLI conforms when it meets every MUST in this section.
 
+### 4.1 What a CLI must do
+
 1. **Agreement with the Parse.** A CLI MUST read a conforming command line as its Parse
    gives it (section 3.3): the Path names a Resource, the Action is what is done to it, and
    the Flags are as parsed. Which Segments are Collections and which are Ids, and which
@@ -168,10 +170,21 @@ A CLI conforms when it meets every MUST in this section.
    [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md) gives it.
 9. **Keeping to the Reserved Flags.** A CLI MUST keep to every requirement of
    [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md).
-10. **Exit status.** A CLI MUST end a command line with an exit status that has the meaning
-    the list below gives it, and MUST keep to the rules that follow the list.
+10. **Answering.** A CLI MUST keep to every requirement of section 4.2 when it answers a
+    command line.
 
-The exit statuses:
+Beyond item 4, this Specification places no requirement on how a CLI uses its environment,
+working directory or configuration.
+
+### 4.2 How a CLI answers
+
+A CLI answers a command line with an exit status, with what it writes to standard output,
+and with what it writes to standard error.
+
+#### Exit status
+
+A CLI MUST end a command line with an exit status that has the meaning this list gives it,
+and MUST keep to the rules that follow the list:
 
 - **0**: succeeded.
 - **1**: failed, with nothing more said.
@@ -214,18 +227,38 @@ The rules:
   another applies. It can refuse with 6 before it looks at the Path, or refuse `inbox nobody
   message archive` with 2 because it has no such Action, without finding out that `inbox`
   has no Member `nobody`. So 2, 4, 5 and 6 do not show that the Path names a Resource. A
-  command line that does not conform is always refused with 2 (item 5), and a CLI that hides
-  a Resource keeps to the rule under 3.
+  command line that does not conform is always refused with 2 (section 4.1, item 5), and a
+  CLI that hides a Resource keeps to the rule under 3.
 - No exit status stands for a refusal other than those of 2 to 6.
-- For every exit status other than 0, a CLI SHOULD give the reason in words on standard
-  error, in a form this Specification does not define.
 
-Beyond item 4, this Specification places no requirement on how a CLI uses its environment,
-working directory or configuration.
+#### Standard output
+
+Standard output is either empty or exactly what the Caller asked for (urcl-ezr): output in
+the Resolved Format of the command line. [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section
+3.3 says which Format that is, and which command lines have none.
+
+- On exit status 0, standard output MUST be in the Resolved Format.
+- On any other exit status, standard output MUST be either empty or in the Resolved Format.
+- Where a command line has no Resolved Format, standard output MUST be empty.
+
+Whether empty standard output is in a Format is for that Format to say; it is not in `json`
+or `yaml`, which [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1 defines as one text
+and one document.
+
+Where an Action has nothing to report on exit status 0, its standard output is still in the
+Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
+empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
+
+#### Standard error
+
+For every exit status other than 0, a CLI SHOULD give the reason in words on standard error,
+in a form this Specification does not define (urcl-ezr).
+
+### 4.3 Guidance for CLI authors
 
 A program that knows only this Specification can read the Path and the Action of a command
 line, but not what a Flag means. So what such a program needs to tell apart belongs in the
-Path and the Action. Guidance for CLI authors:
+Path and the Action:
 
 - Anything a program outside the CLI might need to tell apart SHOULD be its own Action, not
   a Flag value: `delivery 3f2a archive`, not `delivery 3f2a update --state=archived`.
@@ -236,9 +269,10 @@ Path and the Action. Guidance for CLI authors:
 - At any one position in a Path a CLI SHOULD accept either Collections or Ids, not both, so
   that `user admin show` cannot mean both the Member `admin` and a Collection `admin`.
 - A Collection SHOULD be named with a singular noun.
-- A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a program outside
-  the CLI is expected to name that Member, in a Path or in a Flag value: such a program has
-  each Id only as written, so two Ids for one Member reach it as two different texts.
+- A CLI SHOULD NOT accept more than one Id for a Member (section 4.1, item 7) wherever a
+  program outside the CLI is expected to name that Member, in a Path or in a Flag value:
+  such a program has each Id only as written, so two Ids for one Member reach it as two
+  different texts.
 
 ## 5. The CLI gateway
 

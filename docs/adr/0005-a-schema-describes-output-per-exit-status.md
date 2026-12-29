@@ -77,10 +77,10 @@ no part in which command lines a Schema describes.
 URCL defines no document for a non-zero status beyond one SHOULD: on exit status 6, output
 whose Resolved Format can hold named fields gives `retry-after`, a duration in the form
 RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites (`SPEC.md`,
-section 4). That appendix calls itself informational, so URCL names it as the source of the
-form and not as a normative rule. Under `text` the SHOULD is to say how long to wait, in no
-form URCL defines. Where `format` is refused (`RESERVED-FLAGS.md`, section 3.2), standard
-output is empty (section 3.3 there), so no Shape applies
+section 4.2). That appendix calls itself informational, so URCL names it as the source of
+the form and not as a normative rule. Under `text` the SHOULD is to say how long to wait, in
+no form URCL defines. Where `format` is refused (`RESERVED-FLAGS.md`, section 3.2), standard
+output is empty (`SPEC.md`, section 4.2), so no Shape applies
 ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 Neither OpenAPI nor HTTP requires an error body to be an object, and RFC 9457's problem
 details are opt-in.
@@ -283,3 +283,6 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   `openurcl`, still `"0.1"`. The amendments above use the earlier names. No rule changed
   otherwise (urcl-ku0). See
   [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
+- 2026-12-29: the rules on standard output are now in the Specification, section 4.2, and
+  the decision text above cites them there. No rule changed (urcl-bql). See
+  [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md).

@@ -29,7 +29,7 @@ Schema SHOULD do something, that is advice to its author, not a rule of section 
 that does not follow it still conforms (urcl-ezr). Who writes a Schema, how a program
 obtains one, and when a program reads or checks one are outside this document. Any CLI may
 refuse a command line, so refusing by a Schema needs no rule of its own; the exit statuses
-are the Specification's (section 4), and section 6 says which of them fits each outcome.
+are the Specification's (section 4.2), and section 6 says which of them fits each outcome.
 
 A Schema covers the command line and what an Action prints: the values of `format` it offers
 (section 3.5), the meaning of an exit status (section 3.4), and the Shape of the data
@@ -143,7 +143,7 @@ has `statuses` SHOULD list 0, so that `default` describes its refusals and failu
 (urcl-ezr). This key is unrelated to the `default` field of a Flag node and to the Default
 Format. Where `statuses` has no `default`, a status left out of it is not described:
 `statuses` is not a complete list of the statuses the Action exits with. A conforming CLI
-never exits with 7 to 63 (Specification, section 4), so a Status node under one of them
+never exits with 7 to 63 (Specification, section 4.2), so a Status node under one of them
 describes nothing yet.
 
 The values of `format` the Action offers are given by the `format` Flag in its `flags`, and
@@ -153,7 +153,7 @@ A Schema gives one Shape for an exit status, whichever Format is given. This bui
 SHOULD that a CLI write the same fields and values whichever Format is given
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1): a CLI whose Formats carry different
 data on one exit status cannot be described exactly by a Schema (urcl-ezr). Nothing ties a
-Shape to the `retry-after` field of the Specification, section 4. A Schema says nothing
+Shape to the `retry-after` field of the Specification, section 4.2. A Schema says nothing
 about a stream of values.
 
 ### 3.5 A Flag node
@@ -202,7 +202,7 @@ The `format` Flag node has no `default`: where `format` is not given, the CLI ac
 standard output is in the Default Format on an Action that offers `text` (urcl-ezr). Its
 `required` is `true` exactly where `text` is not among its `values`, since leaving `format`
 out on such an Action asks for `text` and is refused with exit status 2 and empty standard
-output (sections 3.2 and 3.3 there). Both are rules of section 5.
+output (section 3.2 there, and Specification, section 4.2). Both are rules of section 5.
 
 ### 3.6 Types
 
@@ -293,14 +293,12 @@ this Action, the refusals given before an Action is found (below). What it says 
 the Resolved Format:
 
 - Under `json`, `yaml` or `toon`, standard output on that exit status holds exactly one
-  document, and that document matches the Shape. On exit status 0,
-  [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 already has standard output be in
-  the Resolved Format, which under these values is exactly one document, so a Shape for 0
-  says only which document. A Shape for 0 also covers the document an Action with nothing to
-  report writes. On any other exit status, under `json` and `yaml` a Shape forbids empty
-  standard output, where that section alone allows it; this is intended (urcl-ezr). Under
-  `toon`, empty standard output is the document of the empty object, per version 4.4 of the
-  TOON specification.
+  document, and that document matches the Shape. On exit status 0 the Specification, section
+  4.2 already has it hold one, so a Shape for 0 says only which document. A Shape for 0 also
+  covers the document an Action with nothing to report writes. On any other exit status,
+  under `json` and `yaml` a Shape forbids empty standard output, where that section alone
+  allows it; this is intended (urcl-ezr). Under `toon`, empty standard output is the
+  document of the empty object, per version 4.4 of the TOON specification.
 - Under a value of the CLI's own, such as `csv`, the Shape describes the data that Format
   holds, and how the Format carries it is for the CLI to say, in the `description` of the
   `format` Flag node (section 3.5). This document defines no reading of such a Format as a
@@ -313,17 +311,16 @@ the Resolved Format:
 A Shape for 6 has the CLI print a document on every rate limit under `json`, `yaml` or
 `toon`, and whether that document must hold `retry-after` is for the Shape to say, with
 `required`. An exit status whose Status node, its own or `default`, has no `shape`, or that
-no Status node covers, says nothing about standard output beyond
-[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3: under `json`, `yaml` and `toon` it
-holds one document on exit status 0 and may be empty on any other.
+no Status node covers, says nothing about standard output beyond the Specification,
+section 4.2.
 
 A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required
 Flag or an Id that picks out no Member. A CLI can also refuse a conforming command line
 before it finds an Action, such as with 3 where the Path has an unknown Collection, or with
-2 where the Action is unknown (Specification, section 4). The refusal of a command line that
-does not conform is not among them, and no Shape covers it. The Schema has no node of its
-own for these refusals. Where it describes them, it does so on its Actions, under that exit
-status or under `default`, as OpenAPI describes shared errors on every operation, and a
+2 where the Action is unknown (Specification, section 4.2). The refusal of a command line
+that does not conform is not among them, and no Shape covers it. The Schema has no node of
+its own for these refusals. Where it describes them, it does so on its Actions, under that
+exit status or under `default`, as OpenAPI describes shared errors on every operation, and a
 Shape there covers them too. Describing them is optional; where a Caller needs them
 described, the Schema SHOULD give the same Shape on every Action that describes that exit
 status, since a CLI that has found no Action cannot choose one Action's Shape over another's
@@ -331,8 +328,8 @@ status, since a CLI that has found no Action cannot choose one Action's Shape ov
 one way a Schema does this.
 
 Where `format` is refused ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2), no
-Shape applies: there is no Resolved Format, and standard output is empty (section 3.3
-there).
+Shape applies: there is no Resolved Format, and standard output is empty (Specification,
+section 4.2).
 
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
@@ -343,10 +340,9 @@ This document binds no program, so what follows is an expectation, not a rule. W
 Action writes, on some exit status, a document a Caller is meant to parse, its Schema is
 expected to give a Shape for that status. Where no Shape is given for a non-zero exit
 status, a Caller expects no document and reads the reason on standard error, where the
-Specification, section 4 has a CLI give it. On exit status 0, where the Resolved Format is
-`json`, `yaml` or `toon`, there is a document all the same
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3), which the Schema does not describe
-where it gives no Shape for 0.
+Specification, section 4.2 has a CLI give it. On exit status 0, where the Resolved Format is
+`json`, `yaml` or `toon`, there is a document all the same (section 4.2 there), which the
+Schema does not describe where it gives no Shape for 0.
 
 ## 4. References
 
@@ -488,8 +484,8 @@ that reaches step 4 gets past steps 4 and 5 on account of `format` exactly where
 For a CLI that refuses by a Schema, "Path not described" means that the Path names no
 Resource through that CLI, which is exit status 3, and "Action or Flags not described" means
 that the CLI does not recognise the command line as a valid one, which is exit status 2
-(Specification, section 4). A Schema does not know which Members exist, so no outcome shows
-that the Path names a Resource.
+(Specification, section 4.2). A Schema does not know which Members exist, so no outcome
+shows that the Path names a Resource.
 
 The Schema describes everything it lists, together with the `text` that section 3.5 reads
 into an Action node whose `flags` does not list `format`, and nothing else: a Collection, an
@@ -623,11 +619,11 @@ carries the data. `show` offers `yaml` and `json`, not `text`, so its `format` i
 the Shape kept under `definitions` as `message-summary`, `list` once for each message. For
 exit status 6, both give by reference the Status node kept under `definitions` as
 `rate-limited`, `list` with a `description` of its own that replaces the node's: the data
-each writes is an object with `retry-after`, as the Specification, section 4 advises, under
-`json`; under `text` it says how long to wait, in no form URCL defines. Every other exit
-status of `list` falls under its `default` Status node, which gives no Shape. Where `limit`
-is not given, `list` acts on `50`, written as a JSON string. `outbox alice message create`
-lists no `format`, so it offers `text` alone (section 3.5).
+each writes is an object with `retry-after`, as the Specification, section 4.2 advises,
+under `json`; under `text` it says how long to wait, in no form URCL defines. Every other
+exit status of `list` falls under its `default` Status node, which gives no Shape. Where
+`limit` is not given, `list` acts on `50`, written as a JSON string. `outbox alice message
+create` lists no `format`, so it offers `text` alone (section 3.5).
 
 Described:
 

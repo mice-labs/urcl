@@ -95,7 +95,7 @@ Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is fo
 
 `format` is never ignored. Every CLI, whichever values of `format` it offers, MUST refuse
 each of these, a `format` it does not accept, and with exit status 2 unless it refuses the
-command line for another reason that applies too (Specification, section 4):
+command line for another reason that applies too (Specification, section 4.2):
 
 - a value the Action does not offer;
 - `--format` with no value;
@@ -103,8 +103,9 @@ command line for another reason that applies too (Specification, section 4):
 - `format` given more than once.
 
 Leaving `format` out on an Action that does not offer `text` falls under the first case,
-since it asks for `text` (section 3.1). What standard output holds on each of these
-refusals, and where the CLI has found no Action, is set out in section 3.3.
+since it asks for `text` (section 3.1). Which command lines have a Resolved Format, on these
+refusals and where the CLI has found no Action, is set out in section 3.3, and what standard
+output then holds in the Specification, section 4.2.
 
 A CLI can find an Action without knowing whether the Path names a Resource, as where it
 knows that every Member of `inbox` has a `message` that takes `list`, and has not looked up
@@ -114,18 +115,19 @@ whether `nobody` is a Member. It can then refuse `inbox nobody message list --fo
 Where the CLI refuses a conforming command line without having found an Action, because
 there is none, as where the Path has an unknown Collection, or because it refuses before it
 looks for one, `format` is not refused: the CLI exits with a status the Specification gives
-for that refusal (section 4 there), never 2 on account of `format` (urcl-ezr).
+for that refusal (section 4.2 there), never 2 on account of `format` (urcl-ezr).
 
-### 3.3 Standard output
+### 3.3 The Resolved Format
 
-Standard output is either empty or exactly what the Caller asked for (urcl-ezr). The Format
-asked for is the one the value of `format` names, or `text` where `format` is not given
-(section 3.1). A `format` is malformed, whether or not the CLI finds an Action, where it
-has a form section 3.2 lists, other than a value the Action does not offer; a malformed
-`format` names no Format.
+The Resolved Format of a command line is the one the CLI writes standard output in. It is
+always the Format asked for: the one the value of `format` names, or `text` where `format`
+is not given (section 3.1). Not every command line has one.
 
-The Resolved Format of a command line is the Format asked for, where the command line
-falls under one of these two cases:
+A `format` is malformed, whether or not the CLI finds an Action, where it has a form section
+3.2 lists, other than a value the Action does not offer; a malformed `format` names no
+Format.
+
+A command line has a Resolved Format where it falls under one of these two cases:
 
 1. The CLI finds an Action, and it offers the Format asked for: that Format.
 2. The CLI refuses a conforming command line without having found an Action, because there
@@ -145,22 +147,5 @@ A command line under case 1 or 2 keeps its Resolved Format on every exit status.
 includes a failure (exit status 1 or 64 to 125) and a refusal for a reason other than
 `format`, such as a rate limit (exit status 6).
 
-The rules on standard output are these:
-
-- On exit status 0, standard output MUST be in the Resolved Format.
-- On any other exit status, standard output MUST be either empty or in the Resolved Format.
-- Where a command line has no Resolved Format, standard output MUST be empty. A `format`
-  that is given never falls back to `text`.
-
-What went wrong can go to standard error, where the Specification, section 4 has a CLI give
-the reason for a non-zero exit status, in a form URCL does not define (urcl-ezr).
-
-Whether empty standard output is in a Format is for that Format to say; it is not in `json`
-or `yaml`, where section 3.1 defines one text or one document.
-
-Where an Action has nothing to report on exit status 0, its standard output is still in the
-Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
-empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
-
-The rule for standard output on exit status 6 is stated with that exit status
-(Specification, section 4).
+A `format` that is given never falls back to `text`. What standard output holds, with a
+Resolved Format and without one, is set out in the Specification, section 4.2.
