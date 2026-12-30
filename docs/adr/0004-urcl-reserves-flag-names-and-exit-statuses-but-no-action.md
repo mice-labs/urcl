@@ -39,8 +39,9 @@ refuses a command line that does not conform, it is empty, since there is no Par
 to find `format`. One the CLI accepts, such as `--help`, is outside `RESERVED-FLAGS.md`.
 The exit status does not say why a command line was refused, so a Caller could not trust
 standard output on any refusal if some refusals wrote it in another Format than the one
-asked for. What went wrong goes to standard error, in a form URCL does not define. The
-cases are stated once, in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
+asked for. What went wrong goes to standard error, in a form URCL does not define. The rules
+are stated once, in the Specification, section 4.2, and which command lines have a Resolved
+Format in `RESERVED-FLAGS.md`, section 3.3 (urcl-ezr).
 
 A value of `format` means one Format across the CLI, a CLI gateway included: which Formats
 an Action offers can differ from Action to Action, but the same value never means two
@@ -394,3 +395,8 @@ itself or exits with 1.
 - 2026-12-29: `SCHEMA.md` and `urcl-schema`, which the amendments above name, are now
   `OPENURCL.md` and `openurcl`. No rule changed (urcl-ku0). See
   [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
+- 2026-12-29: how a CLI answers is stated in one place, the Specification, section 4.2: the
+  exit statuses, what standard output holds and what goes to standard error. The rules on
+  standard output moved there from `RESERVED-FLAGS.md`, section 3.3, which keeps what the
+  Resolved Format of a command line is. They bind every CLI and are not about one Flag. No
+  rule changed (urcl-bql).
