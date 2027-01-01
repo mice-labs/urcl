@@ -60,7 +60,7 @@ which each line matches. OpenAPI 3.2 makes the same split for formats such as
 - 2027-01-01: the paragraph above on OpenURCL, `line-shape` and OpenAPI 3.2's `itemSchema`,
   and the first, second and fourth consequences, are now in [ADR 0003 of
   `open-urcl`][open-urcl-adr-0003], with the considered options on `shape`. The paragraph
-  stays as it was when written. The reference to ADR 0005 for the form of an error is now to
-  ADR 0004, where the reasons for defining no error document are (urcl-4ob).
+  stays as it was before the move. The reference to ADR 0005 for the form of an error is
+  now to ADR 0004, where the reasons for defining no error document are (urcl-4ob).
 
 [open-urcl-adr-0003]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0003-line-shape-describes-jsonl-lines-and-csv-rows.md

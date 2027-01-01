@@ -42,7 +42,9 @@ does the same for its own.
   ([`OPENURCL.md`][open-urcl-spec]), and it no longer stays in this repo. Label, Shape and
   Status node are defined in that repo's glossary, and ADRs 0002 and 0005 are about OpenURCL
   as before: ADR 0005 is now a stub that points to [ADR 0002 of
-  `open-urcl`][open-urcl-adr-0002]. The decision above stands (urcl-4ob).
+  `open-urcl`][open-urcl-adr-0002]. So the consequence above that both ADRs stay accepted
+  no longer holds for ADR 0005, which is superseded; ADR 0002 and ADR 0004 stay accepted.
+  The decision above stands (urcl-4ob).
 
 [open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md
 [open-urcl-adr-0002]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0002-a-schema-describes-output-per-exit-status.md
