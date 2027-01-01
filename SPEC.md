@@ -208,7 +208,8 @@ and MUST keep to the rules that follow the list:
   - where it can hold named fields, the output SHOULD have a top-level field
     `retry-after`: a duration in the ISO 8601 form, as the duration rule of RFC 3339,
     Appendix A gives it, such as `PT30S`, counted from when the CLI exits. Under `jsonl`
-    it is a field of the last line;
+    it is a field of the last line, and under `csv` a column, with its value in the last
+    row;
   - where it is `text`, the text SHOULD say how long to wait, in a form URCL does not
     define. `text` is for a person and has no form a Caller can parse, and the Caller may
     be a person using the CLI (urcl-p8x);
@@ -244,25 +245,27 @@ the Resolved Format of the command line. [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md
 
 Whether empty standard output is in a Format is for that Format to say. By
 [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1, it is not in `json` or `yaml`, which
-are one text and one document, and it is in `jsonl`, which can have no lines.
+are one text and one document, nor in `csv`, which always has a header row, and it is in
+`jsonl`, which can have no lines.
 
 Where an Action has nothing to report on exit status 0, its standard output is still in the
 Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
 empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
-Under `jsonl` it can also write no lines.
+Under `jsonl` it can also write no lines. Under `csv` the choice is between what `csv` can
+hold, such as the Member it acted on or a header row alone (urcl-7pr).
 
 Where an Action fails, in whole or in part, a CLI MAY write errors to standard output, in
 the Resolved Format and in any position among its results, or leave them to standard error.
 URCL defines no form for an error. Whether the Action succeeded is for the exit status to
 say, not for what standard output holds (urcl-dxf).
 
-Under `jsonl`, where results come over time, as on an Action that follows a log, a CLI
-SHOULD write each line as soon as it has it (urcl-dxf).
+Under `jsonl` and `csv`, where results come over time, as on an Action that follows a log, a
+CLI SHOULD write each line or row as soon as it has it (urcl-dxf, urcl-7pr).
 
 By the rules above, a conforming CLI does not stop partway through a document, or through a
-line of `jsonl`, whatever exit status it ends with. A Caller should still be ready for
-output that is cut off, since a CLI can be killed, or its output lost, while it writes
-(urcl-dxf).
+line of `jsonl` or a row of `csv`, whatever exit status it ends with. A Caller should still
+be ready for output that is cut off, since a CLI can be killed, or its output lost, while it
+writes (urcl-dxf).
 
 #### Standard error
 
@@ -319,3 +322,12 @@ as file paths, a CLI gateway conforms only if it keeps to section 4 itself, and 
 that sees only the command line cannot tell whether it does. Where a CLI does not conform,
 the Path of a conforming command line need not name the Resource it acts on, and section 6.2
 no longer holds.
+
+### 6.4 Output is not made safe for what reads it
+
+A value a CLI writes can come from someone other than the Caller, such as the subject of a
+message, and under `csv` a CLI writes it unaltered but for quoting
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.4). Some programs do more with a cell
+than read it: a spreadsheet program can run one that starts with a character such as `=`,
+`+`, `-` or `@` as a formula, and quoting does not stop it. The CLI cannot know what will
+read its output, so making a value safe for that program is for the Caller (urcl-7pr).

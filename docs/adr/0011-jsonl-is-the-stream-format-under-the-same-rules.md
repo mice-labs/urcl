@@ -19,9 +19,9 @@ standard error. URCL defines no form for an error, as before
 `jsonl` carries the data `json` would: an array as one line per element, any other value as
 one line. So `retry-after` on exit status 6 needs no exception.
 
-In OpenURCL, a Status node describes `jsonl` with a field of its own, `line-shape`, which
-each line matches. OpenAPI 3.2 makes the same split for formats such as `application/jsonl`:
-its `schema` covers the whole content and its `itemSchema` each item.
+In OpenURCL, a Status node describes `jsonl` with a field apart from `shape`, `line-shape`,
+which each line matches. OpenAPI 3.2 makes the same split for formats such as
+`application/jsonl`: its `schema` covers the whole content and its `itemSchema` each item.
 
 ## Considered options
 
@@ -49,3 +49,11 @@ its `schema` covers the whole content and its `itemSchema` each item.
 - A `line-shape` cannot say how many lines there are or in which order they come.
 - A CLI that offered a value `jsonl` of its own with another meaning no longer conforms.
 - Every OpenURCL Schema that conformed still does, and `openurcl` stays `"0.1"`.
+
+## Amendments
+
+- 2026-12-31: `jsonl` is no longer the only reserved Format for results that come over time.
+  The SHOULD to write each line as soon as the CLI has it now covers the rows of `csv`, and
+  `line-shape` also describes those rows, so the decision text above no longer calls it a
+  field of `jsonl`'s own. No rule for `jsonl` changed (urcl-7pr). See
+  [ADR 0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md).

@@ -136,7 +136,7 @@ not list.
 |---|---|---|
 | `description` | a string, what the exit status means for this Action | required |
 | `shape` | a Shape (section 3.8), the data standard output holds on this exit status, in any Format but `jsonl` | |
-| `line-shape` | a Shape (section 3.8), what each line of standard output holds on this exit status under `jsonl` | |
+| `line-shape` | a Shape (section 3.8), what each line of standard output holds on this exit status under `jsonl`, or what each data row stands for under `csv` | |
 
 The Status node under `default` describes every exit status the Action does not list, 0
 included, as OpenAPI's `default` response covers every response not declared. An Action that
@@ -151,9 +151,10 @@ The values of `format` the Action offers are given by the `format` Flag in its `
 are `text` alone where its `flags` does not list `format` (section 3.5).
 
 For an exit status, a Schema gives one `shape` for every Format but `jsonl`, and one
-`line-shape` for `jsonl`, since there a Caller reads one line at a time (urcl-dxf). Nothing
-checks that the two agree. That one `shape` serves several Formats builds on the SHOULD that
-a CLI write the same fields and values whichever Format is given
+`line-shape` for `jsonl`, since there a Caller reads one line at a time (urcl-dxf). `csv`
+can be read whole or a row at a time, so both cover it, each where it is given (urcl-7pr).
+Nothing checks that the two agree. That one `shape` serves several Formats builds on the
+SHOULD that a CLI write the same fields and values whichever Format is given
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1): a CLI whose Formats carry different
 data on one exit status cannot be described exactly by a Schema (urcl-ezr). Nothing ties a
 Shape to the `retry-after` field of the Specification, section 4.2.
@@ -195,7 +196,9 @@ reading is the Schema's own, not a rule of `RESERVED-FLAGS.md` (urcl-ezr). The S
 not say what a value means: a reserved value, such as `json` or `text`, means what
 `RESERVED-FLAGS.md`, section 3.1 says, and for a value of the CLI's own, the `description`
 of the `format` Flag node says what the Format is and how it carries the data a Shape
-describes (section 3.8). A value of `format` means one Format across the CLI
+describes (section 3.8). Where the CLI writes lists or nested objects under `csv`, that
+`description` also says how, since URCL leaves it to the CLI (`RESERVED-FLAGS.md`, section
+3.4). A value of `format` means one Format across the CLI
 (`RESERVED-FLAGS.md`, section 3.1), so these descriptions describe one Format across the
 Schema (urcl-ezr).
 
@@ -289,10 +292,10 @@ A Shape conforms when it is a valid JSON Schema 2020-12, every `$ref` in it reso
 value that is a JSON Schema, and its `$schema`, where it has one, is as stated above.
 
 A Shape describes the data standard output carries on the exit status of its Status node, or
-under `default` on each exit status the Action does not list. `line-shape` is for `jsonl`,
-and `shape` for every other Format. It covers a command line that reaches this Action and,
-where the Schema describes them on this Action, the refusals given before an Action is found
-(below). What it says depends on the Resolved Format:
+under `default` on each exit status the Action does not list. `line-shape` is for `jsonl`
+and `csv`, and `shape` for every Format but `jsonl`. It covers a command line that reaches
+this Action and, where the Schema describes them on this Action, the refusals given before
+an Action is found (below). What it says depends on the Resolved Format:
 
 - Under `jsonl`, each line standard output holds on that exit status matches the
   `line-shape`, each on its own, so a Caller can check a line before the next one comes.
@@ -307,7 +310,17 @@ where the Schema describes them on this Action, the refusals given before an Act
   under `json` and `yaml` a Shape forbids empty standard output, where that section alone
   allows it; this is intended (urcl-ezr). Under `toon`, empty standard output is the
   document of the empty object, per version 4.4 of the TOON specification.
-- Under a value of the CLI's own, such as `csv`, the Shape describes the data that Format
+- Under `csv`, a Shape describes the data the rows stand for, as `json` would carry it, and
+  not the cells, which are all text ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.4).
+  So a Caller can learn from it what a cell does not show, such as that a value is a number.
+  The `shape` describes the whole output: an array of objects, or the one object a single
+  data row stands for. The `line-shape` describes the object each data row stands for, each
+  on its own, and where there are no data rows it describes nothing. A Schema can give
+  either or both, and each holds where it is given; an Action that never ends gives only a
+  `line-shape`. On an exit status other than 0, a `shape` forbids empty standard output, as
+  under `json`, and a `line-shape` alone does not. Neither says how lists and nested objects
+  are written in cells (urcl-7pr).
+- Under a value of the CLI's own, such as `tsv`, the Shape describes the data that Format
   holds, and how the Format carries it is for the CLI to say, in the `description` of the
   `format` Flag node (section 3.5). This document defines no reading of such a Format as a
   value.
@@ -319,8 +332,9 @@ where the Schema describes them on this Action, the refusals given before an Act
 A `shape` for 6 has the CLI print a document on every rate limit under `json`, `yaml` or
 `toon`, and whether that document must hold `retry-after` is for the Shape to say, with
 `required`. A Status node with no `line-shape` says nothing about standard output under
-`jsonl` beyond the Specification, section 4.2, and one with no `shape` says nothing beyond
-it under any other Format. The same holds under every Format for an exit status that no
+`jsonl` beyond the Specification, section 4.2, one with neither `shape` nor `line-shape`
+says nothing beyond it under `csv`, and one with no `shape` says nothing beyond it under any
+other Format. The same holds under every Format for an exit status that no
 Status node covers, its own or `default`.
 
 A Shape for 2 or 3 covers the refusals that reach the Action, such as a missing required
@@ -341,7 +355,8 @@ Shape applies: there is no Resolved Format, and standard output is empty (Specif
 section 4.2).
 
 Under `json` the document matched is the JSON value standard output holds, and under `jsonl`
-what is matched is the JSON value each line holds. Under `yaml` and `toon` it is the value
+what is matched is the JSON value each line holds. Under `csv` the cells do not give that
+value by themselves, as the list above says. Under `yaml` and `toon` it is the value
 the YAML or TOON document carries, which is the value `json` would carry
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as the
 number it stands for, not as its spelling.
@@ -562,8 +577,8 @@ Schemas that differ only in these describe the same command lines.
             "limit": { "type": "int32", "default": "50" },
             "format": {
               "type": "enum",
-              "values": ["text", "json", "jsonl", "csv"],
-              "description": "csv: rows of id, from, subject; on exit status 6, a retry-after row."
+              "values": ["text", "json", "jsonl", "csv", "tsv"],
+              "description": "tsv: as csv, quoting included, with a tab between cells."
             }
           },
           "statuses": {
@@ -626,19 +641,20 @@ Schemas that differ only in these describe the same command lines.
 }
 ```
 
-The Action `list` offers the values `text`, `json`, `jsonl` and `csv` of `format`, and
-writes in the Default Format where `format` is not given; the `description` of its `format`
-says how `csv` carries the data. `show` offers `yaml` and `json`, not `text`, so its
-`format` is `required`; like every `format` Flag node, it has no `default`. For exit status
-0, both give the Shape kept under `definitions` as `message-summary`, `list` once for each
-message: as the `items` of an array in its `shape`, and alone in its `line-shape`. For exit
-status 6, both give by reference the Status node kept under `definitions` as `rate-limited`,
-`list` with a `description` of its own that replaces the node's: the data each writes is an
-object with `retry-after`, as the Specification, section 4.2 advises, under `json`, and as
-one line under `jsonl`; under `text` it says how long to wait, in no form URCL defines.
-Every other exit status of `list` falls under its `default` Status node, which gives no
-Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string. `outbox
-alice message create` lists no `format`, so it offers `text` alone (section 3.5).
+The Action `list` offers the values `text`, `json`, `jsonl`, `csv` and `tsv` of `format`,
+and writes in the Default Format where `format` is not given; the `description` of its
+`format` says how `tsv`, a value of the CLI's own, carries the data. `show` offers `yaml`
+and `json`, not `text`, so its `format` is `required`; like every `format` Flag node, it has
+no `default`. For exit status 0, both give the Shape kept under `definitions` as
+`message-summary`, `list` once for each message: as the `items` of an array in its `shape`,
+and alone in its `line-shape`. For exit status 6, both give by reference the Status node
+kept under `definitions` as `rate-limited`, `list` with a `description` of its own that
+replaces the node's: the data each writes is an object with `retry-after`, as the
+Specification, section 4.2 advises, under `json`, as one line under `jsonl`, and as a header
+row and one data row under `csv`; under `text` it says how long to wait, in no form URCL
+defines. Every other exit status of `list` falls under its `default` Status node, which
+gives no Shape. Where `limit` is not given, `list` acts on `50`, written as a JSON string.
+`outbox alice message create` lists no `format`, so it offers `text` alone (section 3.5).
 
 Described:
 

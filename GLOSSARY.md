@@ -133,7 +133,7 @@ _Avoid_: name, parameter, variable
 
 **Shape**:
 In OpenURCL, a description of the data standard output carries on an exit status, whole or,
-under `jsonl`, line by line, written as a JSON Schema.
+under `jsonl` and `csv`, a line or a row at a time, written as a JSON Schema.
 _Avoid_: schema (alone), type, model
 
 **Status node**:
