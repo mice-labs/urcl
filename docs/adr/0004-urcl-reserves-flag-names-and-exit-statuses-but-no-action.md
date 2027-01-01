@@ -48,12 +48,12 @@ an Action offers can differ from Action to Action, but the same value never mean
 things. One name with two meanings would confuse a Caller, and a refusal given before an
 Action is found can then be written in that Format (urcl-ezr).
 
-`text` is reserved beside `json`, `yaml` and `toon` for text meant for a person to read.
-URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given, the
-CLI acts exactly as if `--format=text` were given, which makes `text` the Default Format of
-`RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and every Action, whether
-an Action is found or not. A CLI SHOULD offer `text` on every Action; an Action with no
-text output MAY offer values of `format` without `text`, and `format` is then required
+`text` is reserved beside `json`, `yaml`, `toon` and `jsonl` for text meant for a person to
+read. URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given,
+the CLI acts exactly as if `--format=text` were given, which makes `text` the Default Format
+of `RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and every Action,
+whether an Action is found or not. A CLI SHOULD offer `text` on every Action; an Action with
+no text output MAY offer values of `format` without `text`, and `format` is then required
 there, since leaving it out asks for `text`, which that Action refuses with exit status 2
 like any value it does not offer. With one rule for every Action, a Caller needs no Schema
 to know what Format it gets without `format`, and the Default Format is stated once, in
@@ -93,9 +93,9 @@ itself or exits with 1.
   need a Flag of its own, and a CLI could not offer a format URCL does not name.
 - **`--accept`, after HTTP's `Accept` header.** Rejected because it names media types and a
   preference order, which a command line does not need, and `format` reads plainly.
-- **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
-  has no single JSON document to give. Whether offering `json` becomes a MUST is left for
-  later, with streams of values (urcl-dxf).
+- **Make offering `--format=json`, or any Format a program can parse, a MUST.** Rejected:
+  some Actions, such as `help`, have only text to give, and no CLI has been built against
+  URCL yet to show that a MUST is needed (urcl-dxf).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
   the ones such CLIs already use. 64 to 125 stay with the CLI, so a CLI that uses
@@ -122,7 +122,7 @@ itself or exits with 1.
 - How a Schema describes output and what standard output holds on a non-zero status are
   settled by [ADR 0005](0005-a-schema-describes-output-per-exit-status.md),
   which also gives a partly completed Action no status of its own. Streams of values are
-  left for later (urcl-dxf).
+  settled by [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
 
 ## Amendments
 
@@ -400,3 +400,7 @@ itself or exits with 1.
   standard output moved there from `RESERVED-FLAGS.md`, section 3.3, which keeps what the
   Resolved Format of a command line is. They bind every CLI and are not about one Flag. No
   rule changed (urcl-bql).
+- 2026-12-31: `jsonl` is reserved for an Action that writes its results as they come, under
+  the same rules on standard output as every other Format. Streams were the reason above
+  for not making `json` a MUST. Offering it stays optional for the reasons now given there
+  (urcl-dxf). See [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).

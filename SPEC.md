@@ -207,7 +207,8 @@ and MUST keep to the rules that follow the list:
   ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3):
   - where it can hold named fields, the output SHOULD have a top-level field
     `retry-after`: a duration in the ISO 8601 form, as the duration rule of RFC 3339,
-    Appendix A gives it, such as `PT30S`, counted from when the CLI exits;
+    Appendix A gives it, such as `PT30S`, counted from when the CLI exits. Under `jsonl`
+    it is a field of the last line;
   - where it is `text`, the text SHOULD say how long to wait, in a form URCL does not
     define. `text` is for a person and has no form a Caller can parse, and the Caller may
     be a person using the CLI (urcl-p8x);
@@ -241,13 +242,27 @@ the Resolved Format of the command line. [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md
 - On any other exit status, standard output MUST be either empty or in the Resolved Format.
 - Where a command line has no Resolved Format, standard output MUST be empty.
 
-Whether empty standard output is in a Format is for that Format to say; it is not in `json`
-or `yaml`, which [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1 defines as one text
-and one document.
+Whether empty standard output is in a Format is for that Format to say. By
+[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1, it is not in `json` or `yaml`, which
+are one text and one document, and it is in `jsonl`, which can have no lines.
 
 Where an Action has nothing to report on exit status 0, its standard output is still in the
 Resolved Format. Under `json`, `yaml` or `toon`, which document it writes, such as null, the
 empty object or the Member it acted on, is the CLI's choice. URCL fixes none (urcl-ezr).
+Under `jsonl` it can also write no lines.
+
+Where an Action fails, in whole or in part, a CLI MAY write errors to standard output, in
+the Resolved Format and in any position among its results, or leave them to standard error.
+URCL defines no form for an error. Whether the Action succeeded is for the exit status to
+say, not for what standard output holds (urcl-dxf).
+
+Under `jsonl`, where results come over time, as on an Action that follows a log, a CLI
+SHOULD write each line as soon as it has it (urcl-dxf).
+
+By the rules above, a conforming CLI does not stop partway through a document, or through a
+line of `jsonl`, whatever exit status it ends with. A Caller should still be ready for
+output that is cut off, since a CLI can be killed, or its output lost, while it writes
+(urcl-dxf).
 
 #### Standard error
 

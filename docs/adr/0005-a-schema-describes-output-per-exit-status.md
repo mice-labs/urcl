@@ -8,19 +8,22 @@ A Caller that reads a Schema should be able to tell what an Action prints, so th
 parse the result and generate code for it. So an Action node gains one optional field,
 `statuses`, a map of Status nodes, a sixth kind of node, which says what some or all of the
 Action's exit statuses mean; each Status node can give a Shape of the data standard output
-holds on that exit status. A Shape is a JSON Schema, draft 2020-12, embedded whole, and not
-a node. Which values of `format` the Action offers, the Schema says by listing `format` in
-the Action's `flags` as an ordinary `enum` Flag, whose `values` are the values offered; a
-Flag node gains an optional `default` for every Flag that takes a value, `format` excepted.
+holds on that exit status, and another of each line under `jsonl`. A Shape is a JSON Schema,
+draft 2020-12, embedded whole, and not a node. Which values of `format` the Action offers,
+the Schema says by listing `format` in the Action's `flags` as an ordinary `enum` Flag,
+whose `values` are the values offered; a Flag node gains an optional `default` for every
+Flag that takes a value, `format` excepted.
 
 A Shape is given per exit status, not per Format, because `format` chooses only the
 serialisation: every Format of an Action carries the same data, so one Shape describes it
-whichever Format is given. Under `json`, `yaml` and `toon` standard output holds one
-document whose value matches the Shape; under a value of the CLI's own the Shape describes
-the data that Format holds, and the `description` of the `format` Flag says how the Format
-carries it; under `text` the Shape describes the data the text should hold, which has no
-form to check against it. Meanings of statuses are stated per Action, as OpenAPI states a
-description per response, not in one map at the root.
+whichever Format is given. `jsonl` alone has a Shape of its own, `line-shape`, because a
+Caller reads it a line at a time ([ADR
+0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md)). Under `json`, `yaml` and
+`toon` standard output holds one document whose value matches the Shape; under a value of
+the CLI's own the Shape describes the data that Format holds, and the `description` of the
+`format` Flag says how the Format carries it; under `text` the Shape describes the data the
+text should hold, which has no form to check against it. Meanings of statuses are stated per
+Action, as OpenAPI states a description per response, not in one map at the root.
 
 The key `default` in `statuses` describes every exit status the Action does not list, 0
 included, as OpenAPI's `default` response covers every response not declared; an Action
@@ -43,7 +46,7 @@ a value of `format`; and where a Format cannot hold an Action's data, the CLI SH
 different Action or another Flag that chooses the fields, not a cut-down view under that
 Format (`RESERVED-FLAGS.md`, section 3.1). A Caller picks a Format for the parser it has,
 not for the data it wants, so the data should not depend on that choice; a different set of
-fields is a different request, which another Flag states. One Shape per exit status builds
+fields is a different request, which another Flag states. One `shape` per exit status builds
 on that SHOULD: a CLI whose Formats carry different data on one exit status cannot be
 described exactly by a Schema (urcl-ezr).
 
@@ -152,8 +155,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   status 2 and empty standard output on one that does not; it needs no Schema to know which
   Format that is.
 - A CLI that offered a value `text` of its own with another meaning no longer conforms.
-- Streams of values (urcl-dxf), Formats such as `csv` and `tsv` (urcl-7pr), and decoupling
-  the Schema format from the Specification (urcl-ad1) are left for later.
+- Formats such as `csv` and `tsv` (urcl-7pr), and decoupling the Schema format from the
+  Specification (urcl-ad1) are left for later.
 
 ## Amendments
 
@@ -286,3 +289,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - 2026-12-29: the rules on standard output are now in the Specification, section 4.2, and
   the decision text above cites them there. No rule changed (urcl-bql). See
   [ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md).
+- 2026-12-31: a Status node gained an optional `line-shape`, a Shape that each line of
+  standard output matches under `jsonl`, and `shape` now describes output in every other
+  Format. The consequence above that left streams of values for later was removed.
+  `openurcl` stays `"0.1"` (urcl-dxf). See
+  [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
