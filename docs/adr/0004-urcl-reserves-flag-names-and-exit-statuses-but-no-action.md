@@ -48,17 +48,17 @@ an Action offers can differ from Action to Action, but the same value never mean
 things. One name with two meanings would confuse a Caller, and a refusal given before an
 Action is found can then be written in that Format (urcl-ezr).
 
-`text` is reserved beside `json`, `yaml`, `toon` and `jsonl` for text meant for a person to
-read. URCL defines no form for it, so a Caller cannot parse it. Where `format` is not given,
-the CLI acts exactly as if `--format=text` were given, which makes `text` the Default Format
-of `RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and every Action,
-whether an Action is found or not. A CLI SHOULD offer `text` on every Action; an Action with
-no text output MAY offer values of `format` without `text`, and `format` is then required
-there, since leaving it out asks for `text`, which that Action refuses with exit status 2
-like any value it does not offer. With one rule for every Action, a Caller needs no Schema
-to know what Format it gets without `format`, and the Default Format is stated once, in
-`RESERVED-FLAGS.md`, section 3.1, so a later version of the Specification can change it in
-one place (urcl-ezr).
+`text` is reserved beside `json`, `yaml`, `toon`, `jsonl` and `csv` for text meant for a
+person to read. URCL defines no form for it, so a Caller cannot parse it. Where `format` is
+not given, the CLI acts exactly as if `--format=text` were given, which makes `text` the
+Default Format of `RESERVED-FLAGS.md`, section 3.1: one Format for the whole of URCL and
+every Action, whether an Action is found or not. A CLI SHOULD offer `text` on every Action;
+an Action with no text output MAY offer values of `format` without `text`, and `format` is
+then required there, since leaving it out asks for `text`, which that Action refuses with
+exit status 2 like any value it does not offer. With one rule for every Action, a Caller
+needs no Schema to know what Format it gets without `format`, and the Default Format is
+stated once, in `RESERVED-FLAGS.md`, section 3.1, so a later version of the Specification
+can change it in one place (urcl-ezr).
 
 `format` chooses only how the output is serialised, not what it holds. The SHOULDs that
 follow rest on that convention. Under every Format a CLI offers for an Action, `text`
@@ -404,3 +404,7 @@ itself or exits with 1.
   the same rules on standard output as every other Format. Streams were the reason above
   for not making `json` a MUST. Offering it stays optional for the reasons now given there
   (urcl-dxf). See [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
+- 2026-12-31: `csv` is reserved, for handing rows to programs that read tables, under the
+  same rules on standard output as every other Format. It is the first reserved Format a
+  program can parse that does not carry the types of its values (urcl-7pr). See
+  [ADR 0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md).

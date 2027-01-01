@@ -8,17 +8,19 @@ A Caller that reads a Schema should be able to tell what an Action prints, so th
 parse the result and generate code for it. So an Action node gains one optional field,
 `statuses`, a map of Status nodes, a sixth kind of node, which says what some or all of the
 Action's exit statuses mean; each Status node can give a Shape of the data standard output
-holds on that exit status, and another of each line under `jsonl`. A Shape is a JSON Schema,
-draft 2020-12, embedded whole, and not a node. Which values of `format` the Action offers,
-the Schema says by listing `format` in the Action's `flags` as an ordinary `enum` Flag,
-whose `values` are the values offered; a Flag node gains an optional `default` for every
-Flag that takes a value, `format` excepted.
+holds on that exit status, and another of each line under `jsonl` or data row under `csv`. A
+Shape is a JSON Schema, draft 2020-12, embedded whole, and not a node. Which values of
+`format` the Action offers, the Schema says by listing `format` in the Action's `flags` as
+an ordinary `enum` Flag, whose `values` are the values offered; a Flag node gains an
+optional `default` for every Flag that takes a value, `format` excepted.
 
 A Shape is given per exit status, not per Format, because `format` chooses only the
 serialisation: every Format of an Action carries the same data, so one Shape describes it
-whichever Format is given. `jsonl` alone has a Shape of its own, `line-shape`, because a
-Caller reads it a line at a time ([ADR
-0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md)). Under `json`, `yaml` and
+whichever Format is given. `jsonl` has a Shape of its own, `line-shape`, because a Caller
+reads it a line at a time ([ADR
+0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md)), and `csv`, which can be
+read whole or a row at a time, is described by either or both ([ADR
+0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md)). Under `json`, `yaml` and
 `toon` standard output holds one document whose value matches the Shape; under a value of
 the CLI's own the Shape describes the data that Format holds, and the `description` of the
 `format` Flag says how the Format carries it; under `text` the Shape describes the data the
@@ -155,8 +157,6 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   status 2 and empty standard output on one that does not; it needs no Schema to know which
   Format that is.
 - A CLI that offered a value `text` of its own with another meaning no longer conforms.
-- Formats such as `csv` and `tsv` (urcl-7pr), and decoupling the Schema format from the
-  Specification (urcl-ad1) are left for later.
 
 ## Amendments
 
@@ -276,8 +276,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   the `retry-after` SHOULD alone. The `retry-after` rule for a Resolved Format that can
   hold named fields is unchanged, and `urcl-schema` stays `"0.1"` (urcl-kdf).
 - 2026-12-28: a Schema can now be in any format, and this decision is about one in the URCL
-  Schema format, which `SCHEMA.md` defines. The consequence above that decoupling that
-  format from the Specification is left for later no longer holds (urcl-ad1). See [ADR
+  Schema format, which `SCHEMA.md` defines. The consequence above that left
+  decoupling that format from the Specification for later was removed (urcl-ad1). See [ADR
   0008](0008-a-schema-can-be-in-any-format.md). Section 6 of `SCHEMA.md` now ends in named
   outcomes, and the decision text above was reworded to match; which command lines a Schema
   describes is unchanged, and `urcl-schema` stays `"0.1"` (urcl-bxz).
@@ -294,3 +294,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   Format. The consequence above that left streams of values for later was removed.
   `openurcl` stays `"0.1"` (urcl-dxf). See
   [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
+- 2026-12-31: `line-shape` now also describes the object each data row of `csv` stands for,
+  beside `shape`, which describes the whole output. The consequence above that left `csv`
+  and `tsv` for later was removed: `csv` is reserved and `tsv` is not. `openurcl` stays
+  `"0.1"` (urcl-7pr). See
+  [ADR 0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md).

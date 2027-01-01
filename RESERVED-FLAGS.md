@@ -58,13 +58,16 @@ These values are reserved:
   an array of that one value, and the line does not say which. `jsonl` is reserved for an
   Action that writes its results as they come, which `json` cannot hold until the last one
   (urcl-dxf).
+- `csv`: one header row, then zero or more data rows, as RFC 4180 defines them, encoded in
+  UTF-8 with no byte order mark. It is reserved for handing rows to programs that read
+  tables (urcl-7pr). Section 3.4 says how it carries data.
 - `text`: text meant for a person to read. URCL defines no form for it, so any standard
   output, empty included, is in `text`, and a Caller cannot parse it (urcl-ezr).
 
 A CLI MAY offer values of its own, with no prefix and no registry. A value of `format` MUST
 mean one Format across the CLI. Which Formats an Action offers can differ from Action to
 Action (below), but the same value never means two things: where two Actions both offer
-`csv`, it is the same `csv` on both. For a reserved value URCL says what the Format is; for
+`tsv`, it is the same `tsv` on both. For a reserved value URCL says what the Format is; for
 any other value the CLI does. This binds a CLI gateway like any CLI. A refusal given before
 an Action is found can then be written in that Format (section 3.3, urcl-ezr).
 
@@ -74,8 +77,8 @@ is the Default Format (urcl-ezr).
 Every Action offers at least one value of `format`, and which ones is the CLI's choice for
 each Action. A CLI SHOULD offer `text` on every Action. An Action MAY offer values of
 `format` without `text` where it has no text output; `format` is then required on that
-Action, since leaving it out asks for `text` (section 3.2). None of `json`, `jsonl` and
-`text` is required of a CLI.
+Action, since leaving it out asks for `text` (section 3.2). None of `json`, `jsonl`,
+`csv` and `text` is required of a CLI.
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
 output by any other Flag, such as `--json` or `--output=json`. This binds every CLI,
@@ -88,13 +91,14 @@ Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is fo
   the output holds.
 - A CLI SHOULD write the same data whichever Format is given: the same fields and the same
   values under `--format=yaml`, `--format=json`, `--format=toon`, `--format=jsonl`,
-  `--format=text` and a Format of the CLI's own. Between `json`, `yaml`, `toon` and `jsonl`
-  this already holds, since the other three carry what `json` would (above); the SHOULD adds
-  `text` and the Formats of the CLI's own. Under `text`, every field and every value the CLI
-  would write for the same command line under another value SHOULD appear in the text. Where
-  a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format on
-  that Action as a cut-down view; it SHOULD offer a different Action, or another Flag that
-  chooses which fields are written (next point).
+  `--format=csv`, `--format=text` and a Format of the CLI's own. Between `json`, `yaml`,
+  `toon` and `jsonl` this already holds, since the other three carry what `json` would
+  (above); the SHOULD adds `csv`, `text` and the Formats of the CLI's own. That a `csv` cell
+  does not show the type of its value (section 3.4) is no departure from it. Under `text`,
+  every field and every value the CLI would write for the same command line under another
+  value SHOULD appear in the text. Where a Format cannot hold the data an Action writes, the
+  CLI SHOULD NOT offer that Format on that Action as a cut-down view; it SHOULD offer a
+  different Action, or another Flag that chooses which fields are written (next point).
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
   that, not a value of `format`. Such a Flag changes the data alike under every Format.
 
@@ -156,3 +160,53 @@ includes a failure (exit status 1 or 64 to 125) and a refusal for a reason other
 
 A `format` that is given never falls back to `text`. What standard output holds, with a
 Resolved Format and without one, is set out in the Specification, section 4.2.
+
+### 3.4 How `csv` carries data
+
+`csv` holds the data `json` would where that is an array of objects, as one data row for
+each object, in order, or a single object, as one data row. One data row can therefore stand
+for an object or for an array of that one object, and the output does not say which. Any
+other data, such as a number or an array of strings, gives no column names and cannot be
+held in `csv`.
+
+**Rows.** RFC 4180 leaves some choices open, and `csv` settles them:
+
+- The header row is always there, so the output itself always gives the order of the
+  columns. An array with no elements is the header row alone.
+- There is at least one column. No two columns have the same name, and every data row has a
+  cell for every column. There is one header row in the whole output, so an error written
+  among the results is a data row with the same columns as the others.
+- A row ends with CRLF, as in RFC 4180, or with a line feed alone. Every row of one output
+  ends the same way, the last row included.
+
+**Columns and cells.** A column is named after a member of the objects, and there is a
+column for every member that any of them has. What a cell holds depends on the member's
+value:
+
+- a string is written as it is;
+- a number, `true` or `false` is written as JSON writes it;
+- null is an empty cell, and so is a member the object does not have. An empty string is
+  empty too, so the three look the same.
+
+The only escaping is the quoting RFC 4180 defines, as for a cell that holds a comma, a
+double quote or a line break. A CLI MUST NOT change a value in any other way, such as by
+putting a character before one that a spreadsheet program would read as a formula. Whether
+a value has to be made safe depends on what reads the output, and is for the Caller
+(Specification, section 6.4).
+
+A cell does not show the type of its value: the number `5` and the string `5` are written
+the same. A Caller that needs the type has to learn it elsewhere, such as from a Schema.
+
+**Lists and nested objects.** Data written as `csv` SHOULD be flat: no member's value is an
+array or an object. Where one is, the CLI chooses how to write it, and the rules above on
+naming columns and on changing values do not limit that choice. Common ways are:
+
+- as JSON text in the cell;
+- as the elements of a list with a separator between them, as in `bob;carol`;
+- as a column for each value inside it, named by where the value is, as JSON path notation
+  does, such as `from.name` and `to.0`.
+
+A CLI MUST write such values the same way on every Action, since `csv` means one Format
+across the CLI (section 3.1), and SHOULD write lists and nested objects in the same one of
+these ways. URCL does not say which way a CLI uses, so a Caller that knows only URCL can
+split the output into rows and cells but cannot tell what such a cell holds.
