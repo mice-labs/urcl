@@ -45,3 +45,10 @@ conforming CLI. A CLI that wants to offer help offers it as an Action (`snailbox
 - ADRs 0001, 0003 and 0004 stay accepted: each has a consequence or a sentence contradicted
   here, and a dated amendment points to this ADR. Their main decisions stand.
 - The Specification stays a draft with no version bump (urcl-ypp).
+
+## Amendments
+
+- 2027-01-01: `OPENURCL.md`, which the consequence above names, is now in the `open-urcl`
+  repo: [`OPENURCL.md`][open-urcl-spec]. It still lists `--help` in section 7 (urcl-4ob).
+
+[open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md

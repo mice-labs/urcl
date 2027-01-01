@@ -84,3 +84,7 @@ authorization standard such as Bearer or OAuth is an extension built on it.
   Resource always exits with 3 no longer hold; such a CLI answers as if the Resource did not
   exist (urcl-ad1). See [ADR
   0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).
+- 2027-01-01: `OPENURCL.md`, which the consequences above name, is now in the `open-urcl`
+  repo: [`OPENURCL.md`][open-urcl-spec] (urcl-4ob).
+
+[open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md

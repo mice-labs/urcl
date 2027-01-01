@@ -65,7 +65,21 @@ follow rest on that convention. Under every Format a CLI offers for an Action, `
 included, it SHOULD write the same fields and values; where a Format cannot hold an Action's
 data, the CLI SHOULD offer a different Action, or another Flag that chooses the fields,
 rather than a cut-down view under that Format. Such a Flag changes the data alike under every
-Format (urcl-ezr).
+Format (urcl-ezr). A Caller picks a Format for the parser it has, not for the data it wants,
+so the data should not depend on that choice; a different set of fields is a different
+request, which another Flag states.
+
+URCL defines no document for a non-zero status beyond one SHOULD, on exit status 6: where
+the Resolved Format can hold named fields, output gives `retry-after`, a duration in the
+form RFC 3339, Appendix A gives, which JSON Schema's `duration` format also cites
+(`SPEC.md`, section 4.2). That appendix calls itself informational, so URCL names it as the
+source of the form and not as a normative rule. Under `text` the SHOULD is to say how long
+to wait, in no form URCL defines. Neither OpenAPI nor HTTP requires an error body to be an
+object, and RFC 9457's problem details are opt-in, so URCL defines no error document.
+
+An Action carried out only in part gets no exit status of its own; it exits with 1 or with
+one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV defines
+(RFC 4918), and what a part is differs by Action.
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -107,6 +121,23 @@ itself or exits with 1.
   case at hand, and a wider meaning can come with a later version.
 - **A catch-all status for any other refusal.** Not added; one can be added when a use
   arises.
+- **A value of `format` that selects fields, such as `--format=summary`.** Rejected: the
+  Format a Caller can parse would then decide which data it gets, and the output of two
+  Formats of one Action would be different data. Another Flag selects the fields.
+- **Output without `format` in a Format with no name, which no Caller can ask for by
+  name.** Rejected for the reserved value `text`: a Caller could not ask for the text by
+  name (urcl-ezr).
+- **`text` without `format` even on an Action that does not offer it.** Rejected: the
+  Caller would get output in a Format it cannot ask for; `format` is required there instead
+  (urcl-ezr).
+- **A Format of each Action's own where `format` is not given**, stated by the Schema, or by
+  the first of the values the Action offers. Withdrawn on 2026-12-14: a Caller then needed
+  the Schema to know what Format it gets without `format` (urcl-ezr).
+- **A URCL-defined error document, such as RFC 9457 problem details.** Not added; the exit
+  status 6 SHOULD covers the case at hand.
+- **An exit status for a partly carried out Action, after HTTP's 207.** Rejected for the
+  reason above: the multistatus body it needs is not URCL's, and what a part is differs by
+  Action.
 
 ## Consequences
 
@@ -119,10 +150,9 @@ itself or exits with 1.
   CLI that offers a `text` of its own with another meaning does not conform.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
-- How a Schema describes output and what standard output holds on a non-zero status are
-  settled by [ADR 0005](0005-a-schema-describes-output-per-exit-status.md),
-  which also gives a partly completed Action no status of its own. Streams of values are
-  settled by [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
+- How a Schema describes output is settled by [ADR 0002 of `open-urcl`][open-urcl-adr-0002].
+  Streams of values are settled by
+  [ADR 0011](0011-jsonl-is-the-stream-format-under-the-same-rules.md).
 
 ## Amendments
 
@@ -235,11 +265,11 @@ itself or exits with 1.
   reworded to match. No rule and no requirement strength changed (urcl-ezr).
 - 2026-12-13: a Schema gives a Shape per exit status, not per value of `format`, and lists
   the values of `format` an Action offers in `formats`, as
-  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The amendments above
-  that speak of a Shape for a value of `format`, or of `output` keyed by values of `format`,
-  describe the earlier form. For the Default Format a Schema now describes the data, though
-  still not the form; `RESERVED-FLAGS.md`, section 3.3 says so. No rule and no requirement
-  strength of this decision changed (urcl-ezr).
+  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) recorded. The amendments
+  above that speak of a Shape for a value of `format`, or of `output` keyed by values of
+  `format`, describe the earlier form. For the Default Format a Schema now describes the
+  data, though still not the form; `RESERVED-FLAGS.md`, section 3.3 says so. No rule and no
+  requirement strength of this decision changed (urcl-ezr).
 - 2026-12-13: `text` is reserved as a fourth value of `format`, text meant for a person to
   read, with no form URCL defines, offered per Action like any other value; `--format=text`
   on an Action that does not offer it is refused like any value it does not offer. The
@@ -253,9 +283,8 @@ itself or exits with 1.
   into the definition of `text` and the same-data SHOULD of `RESERVED-FLAGS.md`, section
   3.1, which now names `text`. A Schema states an Action's Default Format as the `default`
   of its `format` Flag, as [ADR 0005](0005-a-schema-describes-output-per-exit-status.md)
-  records.
-  The amendments above that speak of the Default Format as the Format with no name, or of
-  `formats`, describe the earlier form (urcl-ezr).
+  recorded. The amendments above that speak of the Default Format as the Format with no
+  name, or of `formats`, describe the earlier form (urcl-ezr).
 - 2026-12-13: where no Action is found on a conforming command line, the Resolved Format was
   `text` whatever `format` was. A `format` given once with a reserved value that at least one
   Action of the CLI offers now SHOULD be the Format of standard output there, as the decision
@@ -314,7 +343,7 @@ itself or exits with 1.
   `text`, so bare use of an Action that does not offer `text` has empty standard output,
   where before it was in the Default Format. `SCHEMA.md` reads an Action node that lists no
   `format` as offering `text` alone, as
-  [ADR 0005](0005-a-schema-describes-output-per-exit-status.md) records. The rules of section
+  [ADR 0002 of `open-urcl`][open-urcl-adr-0002] records. The rules of section
   3.3 on standard output are unchanged; `urcl-schema` stays `"0.1"` and no exit status is
   added. The amendments above that speak of an Action that offers no value of `format`, or
   of a fifth refused case, describe earlier forms (urcl-ezr).
@@ -394,7 +423,7 @@ itself or exits with 1.
   0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).
 - 2026-12-29: `SCHEMA.md` and `urcl-schema`, which the amendments above name, are now
   `OPENURCL.md` and `openurcl`. No rule changed (urcl-ku0). See
-  [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
+  [ADR 0001 of `open-urcl`][open-urcl-adr-0001].
 - 2026-12-29: how a CLI answers is stated in one place, the Specification, section 4.2: the
   exit statuses, what standard output holds and what goes to standard error. The rules on
   standard output moved there from `RESERVED-FLAGS.md`, section 3.3, which keeps what the
@@ -408,3 +437,17 @@ itself or exits with 1.
   same rules on standard output as every other Format. It is the first reserved Format a
   program can parse that does not carry the types of its values (urcl-7pr). See
   [ADR 0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md).
+- 2027-01-01: OpenURCL moved to the `open-urcl` repo, and ADR 0005 became a stub pointing
+  to [its ADR 0002][open-urcl-adr-0002]. `OPENURCL.md`, which the amendments above name, is
+  in that repo. The URCL rules that only ADR 0005 gave reasons for are now stated in the
+  decision text above, with their considered options: the reason `format` chooses only the
+  serialisation, the exit status 6 SHOULD and its source in RFC 3339, Appendix A, no error
+  document (RFC 9457), no exit status for an Action carried out in part (HTTP's 207), and
+  the rejected forms of the Default Format. The 2026-12-14 amendment and the consequence
+  above that cited ADR 0005 for a Schema matter now cite open-urcl's ADR 0002, and those
+  that cited ADR 0010 its ADR 0001. The two 2026-12-13 amendments on earlier forms cite
+  the local ADR 0005 stub, which names the commit that holds them. No rule changed
+  (urcl-4ob).
+
+[open-urcl-adr-0001]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0001-the-schema-format-here-is-openurcl-not-opencli.md
+[open-urcl-adr-0002]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0002-a-schema-describes-output-per-exit-status.md

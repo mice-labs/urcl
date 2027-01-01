@@ -61,3 +61,11 @@ gives either or both.
 - A CLI that offered a value `csv` of its own with another meaning no longer conforms.
 - Every OpenURCL Schema that conformed still does, and `openurcl` stays `"0.1"`. One that
   lists `csv` beside a `line-shape` now has that `line-shape` describe the rows too.
+
+## Amendments
+
+- 2027-01-01: the paragraph above on OpenURCL, the `row-shape` option and the last
+  consequence are now in [ADR 0003 of `open-urcl`][open-urcl-adr-0003]. They stay as they
+  were when written (urcl-4ob).
+
+[open-urcl-adr-0003]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0003-line-shape-describes-jsonl-lines-and-csv-rows.md

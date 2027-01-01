@@ -47,3 +47,7 @@ Collections or Ids at one position (section 4).
 - 2026-12-29: that format is now OpenURCL, defined in `OPENURCL.md`, and the decision text
   above names it so. The rule is unchanged (urcl-ku0). See
   [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
+- 2027-01-01: OpenURCL moved to the `open-urcl` repo, so `OPENURCL.md` is now
+  [there][open-urcl-spec]. The rule is unchanged (urcl-4ob).
+
+[open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md
