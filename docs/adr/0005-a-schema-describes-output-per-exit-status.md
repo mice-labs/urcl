@@ -157,7 +157,6 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   status 2 and empty standard output on one that does not; it needs no Schema to know which
   Format that is.
 - A CLI that offered a value `text` of its own with another meaning no longer conforms.
-- Decoupling the Schema format from the Specification (urcl-ad1) is left for later.
 
 ## Amendments
 
@@ -277,8 +276,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   the `retry-after` SHOULD alone. The `retry-after` rule for a Resolved Format that can
   hold named fields is unchanged, and `urcl-schema` stays `"0.1"` (urcl-kdf).
 - 2026-12-28: a Schema can now be in any format, and this decision is about one in the URCL
-  Schema format, which `SCHEMA.md` defines. The consequence above that decoupling that
-  format from the Specification is left for later no longer holds (urcl-ad1). See [ADR
+  Schema format, which `SCHEMA.md` defines. The consequence above that left
+  decoupling that format from the Specification for later was removed (urcl-ad1). See [ADR
   0008](0008-a-schema-can-be-in-any-format.md). Section 6 of `SCHEMA.md` now ends in named
   outcomes, and the decision text above was reworded to match; which command lines a Schema
   describes is unchanged, and `urcl-schema` stays `"0.1"` (urcl-bxz).
