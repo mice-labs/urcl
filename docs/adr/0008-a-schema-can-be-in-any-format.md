@@ -38,3 +38,11 @@ does the same for its own.
 - 2026-12-29: the URCL Schema format is now OpenURCL, and `SCHEMA.md` is now `OPENURCL.md`.
   It stays in this repo for now. The decision above stands (urcl-ku0). See
   [ADR 0010](0010-the-schema-format-here-is-openurcl-not-opencli.md).
+- 2027-01-01: OpenURCL moved to the `open-urcl` repo, where `OPENURCL.md` now is
+  ([`OPENURCL.md`][open-urcl-spec]), and it no longer stays in this repo. Label, Shape and
+  Status node are defined in that repo's glossary, and ADRs 0002 and 0005 are about OpenURCL
+  as before: ADR 0005 is now a stub that points to [ADR 0002 of
+  `open-urcl`][open-urcl-adr-0002]. The decision above stands (urcl-4ob).
+
+[open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md
+[open-urcl-adr-0002]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0002-a-schema-describes-output-per-exit-status.md

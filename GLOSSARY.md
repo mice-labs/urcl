@@ -119,28 +119,12 @@ A description of command lines for one CLI, in any format. The Specification def
 format for one.
 _Avoid_: manifest, grammar, API, interface
 
-### OpenURCL
-
 **OpenURCL**:
-The format for a Schema that `OPENURCL.md` defines, which also describes what Actions print.
-It is one format among any number.
+The format for a Schema that the `open-urcl` repo defines in
+[`OPENURCL.md`](https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md), which also
+describes what Actions print. It is one format among any number. Its own terms, such as
+Label, Shape and Status node, are defined there, in that repo's glossary.
 _Avoid_: OpenCLI, URCL Schema format, the Schema format
-
-**Label**:
-The word a Schema in OpenURCL gives to the Ids at one position in a Path, such as `owner`
-for `bob` in `inbox bob`.
-_Avoid_: name, parameter, variable
-
-**Shape**:
-In OpenURCL, a description of the data standard output carries on an exit status, whole or,
-under `jsonl` and `csv`, a line or a row at a time, written as a JSON Schema.
-_Avoid_: schema (alone), type, model
-
-**Status node**:
-The part of a Schema in OpenURCL that says what one exit status of an Action means, or under
-`default` what every status the Action does not list means, and can give Shapes; a
-reference can give one on many Actions.
-_Avoid_: response, status code
 
 ### Deciding who may run one
 

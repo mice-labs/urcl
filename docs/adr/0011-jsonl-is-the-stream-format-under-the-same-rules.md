@@ -14,7 +14,7 @@ Resolved Format or, on a non-zero exit status, may be empty, and the exit status
 it always does (`SPEC.md`, section 4.2). A CLI may write errors among its results, in any
 position, since an Action can fail on one Member and go on to the next, or leave them to
 standard error. URCL defines no form for an error, as before
-([ADR 0005](0005-a-schema-describes-output-per-exit-status.md)).
+([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)).
 
 `jsonl` carries the data `json` would: an array as one line per element, any other value as
 one line. So `retry-after` on exit status 6 needs no exception.
@@ -57,3 +57,10 @@ which each line matches. OpenAPI 3.2 makes the same split for formats such as
   `line-shape` also describes those rows, so the decision text above no longer calls it a
   field of `jsonl`'s own. No rule for `jsonl` changed (urcl-7pr). See
   [ADR 0012](0012-csv-is-reserved-with-untyped-cells-and-a-header.md).
+- 2027-01-01: the paragraph above on OpenURCL, `line-shape` and OpenAPI 3.2's `itemSchema`,
+  and the first, second and fourth consequences, are now in [ADR 0003 of
+  `open-urcl`][open-urcl-adr-0003], with the considered options on `shape`. The paragraph
+  stays as it was when written. The reference to ADR 0005 for the form of an error is now to
+  ADR 0004, where the reasons for defining no error document are (urcl-4ob).
+
+[open-urcl-adr-0003]: https://github.com/mice-labs/open-urcl/blob/main/docs/adr/0003-line-shape-describes-jsonl-lines-and-csv-rows.md

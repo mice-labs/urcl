@@ -22,8 +22,9 @@ convention, not any program that uses it.
   command line.
 - [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md): the Reserved Flags, which mean the same for
   every CLI.
-- [`OPENURCL.md`](OPENURCL.md): OpenURCL, one format for a Schema, which describes command
-  lines for one CLI. The Specification names no format, so others can exist.
+- [OpenURCL](https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md): one format for a
+  Schema, which describes command lines for one CLI, defined in the `open-urcl` repo. The
+  Specification names no format, so others can exist.
 - [`GLOSSARY.md`](GLOSSARY.md): the terms these documents use.
 - [`docs/adr/`](docs/adr/): why it is the way it is.
 
