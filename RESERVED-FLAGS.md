@@ -51,6 +51,13 @@ These values are reserved:
   The TOON version is part of the reserved value, so a later version of TOON comes in only
   with a later version of the Specification (section 2). `toon` is reserved as a compact
   Format for a Caller that is a language model and pays per token (urcl-ezr).
+- `jsonl`: zero or more lines, encoded in UTF-8. Each line is one JSON text (RFC 8259) with
+  no line feed or carriage return in it, followed by one line feed, the last line included.
+  It carries the same data that `json` would: an array as one line for each of its elements,
+  in order, and any other value as one line. One line can therefore stand for a value or for
+  an array of that one value, and the line does not say which. `jsonl` is reserved for an
+  Action that writes its results as they come, which `json` cannot hold until the last one
+  (urcl-dxf).
 - `text`: text meant for a person to read. URCL defines no form for it, so any standard
   output, empty included, is in `text`, and a Caller cannot parse it (urcl-ezr).
 
@@ -67,8 +74,8 @@ is the Default Format (urcl-ezr).
 Every Action offers at least one value of `format`, and which ones is the CLI's choice for
 each Action. A CLI SHOULD offer `text` on every Action. An Action MAY offer values of
 `format` without `text` where it has no text output; `format` is then required on that
-Action, since leaving it out asks for `text` (section 3.2). Neither `json` nor `text` is
-required of a CLI.
+Action, since leaving it out asks for `text` (section 3.2). None of `json`, `jsonl` and
+`text` is required of a CLI.
 
 `format` is the only way to choose a format. A CLI MUST NOT select the format of standard
 output by any other Flag, such as `--json` or `--output=json`. This binds every CLI,
@@ -80,14 +87,14 @@ Whichever values of `format` a CLI offers, it SHOULD keep to what `format` is fo
 - `format` SHOULD choose only how the output is serialised; it is not a way to choose what
   the output holds.
 - A CLI SHOULD write the same data whichever Format is given: the same fields and the same
-  values under `--format=yaml`, `--format=json`, `--format=toon`, `--format=text` and a
-  Format of the CLI's own. Between `json`, `yaml` and `toon` this already holds, since
-  `yaml` and `toon` carry the same value that `json` would (above); the SHOULD adds `text`
-  and the Formats of the CLI's own. Under `text`, every field and every value the CLI would
-  write for the same command line under another value SHOULD appear in the text.
-  Where a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format
-  on that Action as a cut-down view; it SHOULD offer a different Action, or another Flag
-  that chooses which fields are written (next point).
+  values under `--format=yaml`, `--format=json`, `--format=toon`, `--format=jsonl`,
+  `--format=text` and a Format of the CLI's own. Between `json`, `yaml`, `toon` and `jsonl`
+  this already holds, since the other three carry what `json` would (above); the SHOULD adds
+  `text` and the Formats of the CLI's own. Under `text`, every field and every value the CLI
+  would write for the same command line under another value SHOULD appear in the text. Where
+  a Format cannot hold the data an Action writes, the CLI SHOULD NOT offer that Format on
+  that Action as a cut-down view; it SHOULD offer a different Action, or another Flag that
+  chooses which fields are written (next point).
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
   that, not a value of `format`. Such a Flag changes the data alike under every Format.
 

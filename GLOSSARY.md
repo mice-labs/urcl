@@ -132,13 +132,13 @@ for `bob` in `inbox bob`.
 _Avoid_: name, parameter, variable
 
 **Shape**:
-In OpenURCL, a description of the data standard output carries on an exit status, written as
-a JSON Schema.
+In OpenURCL, a description of the data standard output carries on an exit status, whole or,
+under `jsonl`, line by line, written as a JSON Schema.
 _Avoid_: schema (alone), type, model
 
 **Status node**:
 The part of a Schema in OpenURCL that says what one exit status of an Action means, or under
-`default` what every status the Action does not list means, and can give a Shape; a
+`default` what every status the Action does not list means, and can give Shapes; a
 reference can give one on many Actions.
 _Avoid_: response, status code
 
