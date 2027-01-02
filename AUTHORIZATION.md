@@ -51,8 +51,8 @@ Each rule below holds only for a command line the CLI makes a Decision on.
    two conformances are separate (section 2).
 3. **Nothing else steers it.** The CLI MUST NOT let anything else the Caller chose, such as
    an environment variable, the working directory or configuration, change which Resource
-   is acted on or what is done to it, unless the Decision took it into account. The tokens
-   and standard input are exempt.
+   is acted on or what is done to it, unless the Decision took it into account. The
+   Arguments and standard input are exempt.
 
 ## 4. Extensions
 
@@ -71,9 +71,9 @@ This section is advice. It places no requirement on a CLI.
 - A CLI that cannot see inside the data, as a CLI gateway often cannot, has each Id only as
   written. Where the CLI behind it accepts two Ids for one Member, a Policy on one Id misses
   the other ([`SPEC.md`](SPEC.md), section 4, item 7 and its guidance against a second Id).
-- Standard input is not in the Request. A Decision made from the Request alone can limit
-  whom a message goes to when the recipients are given in Flag values, but not what the body
-  read from standard input says.
+- Standard input is in the Request but not in the URCL. A Decision made from the Principal
+  and the URCL alone can limit whom a message goes to when the recipients are given in Flag
+  values, but not what the body read from standard input says.
 - A CLI gateway's Decision relies on containment being kept by the CLI behind it, where the
   gateway does not keep it itself ([`SPEC.md`](SPEC.md), section 6.3).
 - A credential in a Flag value can show up in process listings and shell history.

@@ -10,7 +10,8 @@ decision is URCL Authorization.
 
 **URCL**:
 Uniform Resource Command Line: an open convention for how a command line names a Resource
-and the Action taken on it. It is not a program, and it is not a form for a Policy.
+and the Action taken on it. It is not a program, and it is not a form for a Policy. With an
+article, "a URCL" is one instance, defined under [The command line](#the-command-line).
 _Avoid_: RACLI, RACL, OCLI, Open CLI, Restline, standard, protocol
 
 **Specification**:
@@ -18,10 +19,10 @@ The document that defines URCL, `SPEC.md`.
 _Avoid_: standard, RFC
 
 **Conforming**:
-Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
-every MUST the Specification places on it. Of a CLI to URCL Authorization: meeting every
-MUST `AUTHORIZATION.md` places on it, which is separate from conforming to URCL. Of a
-Schema in OpenURCL: meeting every rule of that format.
+Of a command line: matching the Specification's grammar, which makes it a URCL. Of a
+CLI or a CLI gateway: meeting every MUST the Specification places on it. Of a CLI to URCL
+Authorization: meeting every MUST `AUTHORIZATION.md` places on it, which is separate from
+conforming to URCL.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -41,12 +42,26 @@ line, a failed one promises nothing about whether a Resource changed.
 _Avoid_: error, crash
 
 **Command line**:
-The tokens given to a CLI, not counting the one that names the program.
-_Avoid_: command, argv, arguments, invocation
+A program and its Arguments, such as `snailbox inbox bob message list` or `snailbox --help`.
+It need not conform; one that does is a URCL.
+_Avoid_: command, argv, invocation
 
-**Parse**:
-What a conforming command line breaks down into: its Path, its Action and its Flags.
-_Avoid_: AST, parse result, parsed command
+**Arguments**:
+The tokens of a command line after the one that names the program, such as
+`inbox bob message list`. Any tokens will do: the word does not say that they conform.
+_Avoid_: argv, args, parameters, command line (for these tokens alone)
+
+**A URCL**:
+A conforming command line: a program, a Path, an Action and Flags, such as
+`snailbox inbox bob message list`. It holds the Action, which a URI does not; the counterpart
+of a URI is a Full Path.
+_Avoid_: invocation, call
+
+**Full Path**:
+The program and the Path of a URCL, such as `snailbox inbox bob message`. It names a Resource
+with the CLI it belongs to. With an empty Path it is the program alone, and names the CLI
+itself. Two Full Paths can name one Resource.
+_Avoid_: target, URL, absolute path
 
 **Resource**:
 A thing an Action can be taken on: a whole Collection or one Member of a Collection.
@@ -72,7 +87,8 @@ One token of a Path: a Collection or an Id.
 _Avoid_: component, part, positional
 
 **Path**:
-The Segments of a command line, which together name a Resource.
+The Segments of a command line, which together name a Resource of the CLI the command line
+is given to. An empty Path names the CLI itself.
 _Avoid_: route, URL, resource name, arguments
 
 **Action**:
@@ -145,8 +161,9 @@ The verified identity a CLI attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a Decision about a command line can be made from alone: the Principal, which CLI the
-command line is for, and the Parse. A Decision may take more into account.
+A URCL and everything else a CLI uses to answer it, such as the Principal, standard input,
+environment variables and the working directory. A Decision need not take all of it into
+account.
 _Avoid_: query, call, context
 
 **Decision**:
