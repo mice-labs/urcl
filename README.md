@@ -2,7 +2,7 @@
 
 Uniform Resource Command Line: an open, REST-inspired convention for CLIs.
 
-A URCL is a CLI's name, a Path that names one of its Resources, one Action, then Flags:
+A URCL is a program, a Path that names one of its Resources, one Action, then Flags:
 
 ```
 snailbox inbox bob message list --state=unread

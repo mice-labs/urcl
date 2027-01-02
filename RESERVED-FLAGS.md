@@ -151,8 +151,8 @@ A command line has no Resolved Format where:
 - The CLI finds an Action and it does not offer the Format asked for. This includes bare use
   of an Action that does not offer `text`.
 - The CLI has found no Action and cannot write the Format asked for.
-- The command line does not conform, since with no Parse the CLI cannot tell whether
-  `format` was given.
+- The command line does not conform, since the CLI then cannot tell whether `format` was
+  given.
 
 A command line under case 1 or 2 keeps its Resolved Format on every exit status. That
 includes a failure (exit status 1 or 64 to 125) and a refusal for a reason other than

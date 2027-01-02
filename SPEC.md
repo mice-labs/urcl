@@ -48,24 +48,23 @@ A command line is a program and its Arguments: the tokens after the one that nam
 program. A token is a sequence of octets, as the operating system hands it to the program;
 this Specification says nothing about how a shell produces tokens.
 
-Whether a command line conforms depends on its Arguments alone, and not on how the program
-was named: `snailbox version` and `./snailbox version` have the same Arguments. The Parse,
-Path, Action and Flags of a command line are those of its Arguments.
-
 ### 3.1 Grammar
 
-A command line conforms when its Arguments are a Path, then exactly one Action, then zero or
-more Flags:
+A URCL is a program, then a Path, then exactly one Action, then zero or more Flags:
 
 ```
-arguments = path action *flag
-path      = *segment
+urcl = program path action *flag
+path = *segment
 ```
+
+A command line conforms when it is a URCL. The program can be any token, so whether a command
+line conforms depends on its Arguments alone.
 
 Each element is one token. In ABNF (RFC 5234), over the octets of a token:
 
 ```
 segment       = segment-first *OCTET
+program       = *OCTET                ; any token
 action        = name
 flag          = "--" name [ "=" value ]
 
@@ -86,33 +85,33 @@ value         = *OCTET
 
 ### 3.2 Parsing
 
-This procedure finds the Parse of Arguments that match the grammar, and finds that Arguments
-that do not match have none:
+This procedure finds the Path, Action and Flags of a command line from its Arguments, and
+finds that a command line that does not match the grammar does not conform:
 
 1. Take the longest run of leading Arguments that do not start with `-`. These are the
    positional tokens.
-2. There is no Parse if there is no positional token, or if the last one does not match
-   `name`. The last one is the Action.
-3. The positional tokens before the Action are the Segments of the Path. There is no Parse
-   if any is empty.
-4. There is no Parse if any token after the positional tokens does not match `flag`.
+2. The command line does not conform if there is no positional token, or if the last one does
+   not match `name`. The last one is the Action.
+3. The positional tokens before the Action are the Segments of the Path. The command line
+   does not conform if any is empty.
+4. The command line does not conform if any token after the positional tokens does not match
+   `flag`. Those tokens are the Flags.
 
-A conforming command line has exactly one Parse, and any other command line has none.
-Finding it needs nothing but the Arguments: no knowledge of the CLI, and no Schema.
+A URCL has exactly one reading: one Path, one Action and one list of Flags. Finding it needs
+nothing but the Arguments: no knowledge of the CLI, and no Schema.
 
-### 3.3 The Parse
+### 3.3 The Path, Action and Flags
 
-The Parse of a conforming command line is:
-
-- its **Path**: the Segments, in order;
-- its **Action**;
-- its **Flags**, grouped by name: for each name, in order of first appearance, the list of
-  its occurrences in order, each occurrence being either a value or no value. A name given
-  once has a list of one.
+- The **Path** is its Segments, in order.
+- The **Action** is one name.
+- The **Flags** are read by name: for each name, the list of its occurrences in order, each
+  occurrence being either a value or no value. A name given once has a list of one. The order
+  of Flags with different names means nothing: `--to=bob --urgent --to=carol` and
+  `--urgent --to=bob --to=carol` say the same.
 
 A Segment or a value is the octets of its token as given, with no decoding and no
-normalisation. Nothing else is part of the Parse: not the program, not standard input, not
-the environment, not the working directory, not any file.
+normalisation. Nothing else is part of the Path, Action or Flags: not the program, not
+standard input, not the environment, not the working directory, not any file.
 
 ### 3.4 Examples
 
@@ -143,20 +142,15 @@ Not conforming:
 | `inbox --format=json list` | `list` comes after a Flag and does not match `flag` |
 | `inbox bob message show -- 3f2a` | neither `--` nor `3f2a` matches `flag` |
 
-### 3.5 The URCL and the Full Path
+### 3.5 The Full Path
 
-A Path names a Resource only among those of one CLI: `inbox bob` says nothing about which
-CLI has the `inbox`. A URCL says which CLI too. It is the CLI's name, then Arguments that
-match the grammar:
+A Path names a Resource only among those of one CLI: `inbox bob` does not say which CLI has
+the `inbox`. The Full Path of a URCL is its program and its Path, and names the Resource with
+the CLI it belongs to:
 
 ```
-urcl      = cli arguments
-full-path = cli path
-cli       = segment
+full-path = program path
 ```
-
-The Full Path of a URCL is the CLI's name and the Path. It identifies the Resource, and the
-URCL says what is done to it as well:
 
 | URCL | Full Path | Action |
 |---|---|---|
@@ -164,22 +158,14 @@ URCL says what is done to it as well:
 | `snailbox inbox bob message list` | `snailbox inbox bob message` | `list` |
 | `snailbox inbox bob message list --state=unread` | `snailbox inbox bob message` | `list` |
 
-In HTTP's terms a Full Path is to a URCL what the target URI is to a request's method and
-target URI together.
+The program is to a URCL what the host is to an HTTP URI, and the Path and Flags are what the
+path and query are. The Action is what the method is, which a URI does not hold, so the
+counterpart of a URI that names a resource is the Full Path.
 
-- A URCL has the CLI's name, whatever token named the program: the URCL of
-  `./snailbox version` is `snailbox version`. How a program that forms a URCL learns the
-  name is not defined here, and nor is any registry of names, so a name tells CLIs apart
-  only where whoever assigns the names keeps them distinct.
-- Tokens alone do not show whether they are a URCL or only Arguments: `inbox bob list` can be
-  Arguments with the Path `inbox bob`, or a URCL for a CLI named `inbox`. Whoever passes them
-  on has to say which. What a CLI parses is always its Arguments.
-- The name is that of the CLI the Caller gave the command line to. Where a CLI gateway
-  `cloud` is given `cloud aws sqs MyQueue describe` and runs `aws sqs MyQueue describe`,
-  those are two URCLs with two Full Paths, though both reach one queue. Different Full Paths
-  do not show that what lies behind them is different.
-
-This section places no requirement on a CLI.
+The program is the token as given. As two URIs can name one resource through two hosts, two
+Full Paths can name one Resource: `snailbox inbox bob` and `./snailbox inbox bob` can, and so
+can a command line given to a CLI gateway and the one the gateway runs. This Specification
+does not say when two programs are the same CLI.
 
 ## 4. The CLI
 
@@ -187,10 +173,11 @@ A CLI conforms when it meets every MUST in this section.
 
 ### 4.1 What a CLI must do
 
-1. **Agreement with the Parse.** A CLI MUST read a conforming command line as its Parse
-   gives it (section 3.3): the Path names one of the CLI's Resources, the Action is what is
-   done to it, and the Flags are as parsed. Which Segments are Collections and which are
-   Ids, and which Member of a Collection an Id picks out, is for the CLI to say.
+1. **One reading.** A CLI MUST read a URCL as section 3.3 gives it: the Path names one of the
+   CLI's Resources, the Action is what is done to it, and the Flags are as read there. A CLI
+   MUST NOT give a meaning to the order of Flags with different names. Which Segments are
+   Collections and which are Ids, and which Member of a Collection an Id picks out, is for
+   the CLI to say.
 2. **Containment.** A CLI MUST treat each Resource a Path passes through as bounding the
    next: `inbox bob message 3f2a show` is refused when bob's `inbox` has no Member with the
    Id `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names

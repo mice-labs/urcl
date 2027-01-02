@@ -19,10 +19,10 @@ The document that defines URCL, `SPEC.md`.
 _Avoid_: standard, RFC
 
 **Conforming**:
-Of Arguments, and of the command line that has them: matching the Specification's grammar.
-Of a CLI or a CLI gateway: meeting every MUST the Specification places on it. Of a CLI to
-URCL Authorization: meeting every MUST `AUTHORIZATION.md` places on it, which is separate
-from conforming to URCL.
+Of a command line: matching the Specification's grammar, which makes it a URCL. Of a
+CLI or a CLI gateway: meeting every MUST the Specification places on it. Of a CLI to URCL
+Authorization: meeting every MUST `AUTHORIZATION.md` places on it, which is separate from
+conforming to URCL.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -42,29 +42,26 @@ line, a failed one promises nothing about whether a Resource changed.
 _Avoid_: error, crash
 
 **Command line**:
-A program and its Arguments, such as `./snailbox inbox bob message list`.
+A program and its Arguments, such as `snailbox inbox bob message list` or `snailbox --help`.
+It need not conform; one that does is a URCL.
 _Avoid_: command, argv, invocation
 
 **Arguments**:
 The tokens of a command line after the one that names the program, such as
-`inbox bob message list`. Always all of them, and always plural.
+`inbox bob message list`. Any tokens will do: the word does not say that they conform.
 _Avoid_: argv, args, parameters, command line (for these tokens alone)
 
 **A URCL**:
-A CLI's name followed by conforming Arguments, such as `snailbox inbox bob message list`. It
-says which Resource and what is done to it, so it is not the counterpart of a URL; a Full
-Path is.
-_Avoid_: invocation, call, qualified command line
+A conforming command line: a program, a Path, an Action and Flags, such as
+`snailbox inbox bob message list`. It holds the Action, which a URI does not; the counterpart
+of a URI is a Full Path.
+_Avoid_: invocation, call
 
 **Full Path**:
-A CLI's name followed by a Path, such as `snailbox inbox bob message`. It identifies a
-Resource without the CLI having to be known from elsewhere. It is never empty: with an empty
-Path it is the CLI's name alone, and identifies the CLI itself.
+The program and the Path of a URCL, such as `snailbox inbox bob message`. It names a Resource
+with the CLI it belongs to. With an empty Path it is the program alone, and names the CLI
+itself. Two Full Paths can name one Resource.
 _Avoid_: target, URL, absolute path
-
-**Parse**:
-What conforming Arguments break down into: their Path, their Action and their Flags.
-_Avoid_: AST, parse result, parsed command
 
 **Resource**:
 A thing an Action can be taken on: a whole Collection or one Member of a Collection.
@@ -164,8 +161,8 @@ The verified identity a CLI attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a Decision about a command line can be made from alone: the Principal, and the CLI's
-name and the Parse of the URCL. A Decision may take more into account.
+What a Decision about a command line can be made from alone: the Principal, which CLI the
+command line is for, and its Path, Action and Flags. A Decision may take more into account.
 _Avoid_: query, call, context
 
 **Decision**:
