@@ -22,7 +22,7 @@ _Avoid_: standard, RFC
 Of Arguments, and of the command line that has them: matching the Specification's grammar.
 Of a CLI or a CLI gateway: meeting every MUST the Specification places on it. Of a CLI to
 URCL Authorization: meeting every MUST `AUTHORIZATION.md` places on it, which is separate
-from conforming to URCL. Of a Schema in OpenURCL: meeting every rule of that format.
+from conforming to URCL.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
