@@ -161,8 +161,9 @@ The verified identity a CLI attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a Decision about a command line can be made from alone: the Principal, which CLI the
-command line is for, and its Path, Action and Flags. A Decision may take more into account.
+A URCL and everything else a CLI uses to answer it, such as the Principal, standard input,
+environment variables and the working directory. A Decision need not take all of it into
+account.
 _Avoid_: query, call, context
 
 **Decision**:

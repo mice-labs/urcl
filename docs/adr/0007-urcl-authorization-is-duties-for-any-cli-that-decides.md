@@ -86,5 +86,9 @@ authorization standard such as Bearer or OAuth is an extension built on it.
   0009](0009-no-order-among-refusals-of-a-conforming-command-line.md).
 - 2027-01-01: `OPENURCL.md`, which the consequences above name, is now in the `open-urcl`
   repo: [`OPENURCL.md`][open-urcl-spec] (urcl-4ob).
+- 2027-01-02: a Request now holds everything a CLI uses to answer a URCL, including standard
+  input, environment variables and the working directory, so it no longer says that a Decision
+  may take more into account than it lists. A Decision need not take all of it into account.
+  The three MUSTs are unchanged. See [ADR 0013](0013-a-urcl-is-a-conforming-command-line.md).
 
 [open-urcl-spec]: https://github.com/mice-labs/open-urcl/blob/main/OPENURCL.md

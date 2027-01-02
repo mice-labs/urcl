@@ -37,12 +37,16 @@ the Path are the Full Path, which names the Resource.
 ## Consequences
 
 - The same Arguments conform, and no step of parsing changes.
-- One requirement is new. A CLI MUST NOT give a meaning to the order of Flags with different names. The Parse kept
-  names in order of first appearance, and the Specification did not say whether a CLI could
-  use that order. The order of Flags with one name still counts.
+- One requirement is new. A CLI MUST NOT give a meaning to the order of Flags with different
+  names. The Parse kept names in order of first appearance, and the Specification did not say
+  whether a CLI could use that order. The order of Flags with one name still counts.
 - Two Full Paths can name one Resource, and the Specification does not say when they do. A
-  Request still holds which CLI the command line is for, and URCL Authorization does not say
-  how that is known.
+  Decision that depends on which CLI a command line is for needs to know it from elsewhere
+  than the program.
+- A Request is now a URCL and everything else a CLI uses to answer it, such as the Principal,
+  standard input, environment variables and the working directory, as an HTTP request is more
+  than its method and URI. It was only what a Decision could be made from alone, which left
+  out all of those but the Principal.
 - ADRs 0001 to 0012 were written with "command line" meaning the Arguments, and some use
   Parse. Their decisions hold as they are.
 - OpenURCL, in the `open-urcl` repo, and the parser in `urcl-rs` still use the earlier terms.
