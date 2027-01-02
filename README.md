@@ -2,7 +2,7 @@
 
 Uniform Resource Command Line: an open, REST-inspired convention for CLIs.
 
-A conforming command line is a Path that names a Resource, one Action, then Flags:
+A URCL is a CLI's name, a Path that names one of its Resources, one Action, then Flags:
 
 ```
 snailbox inbox bob message list --state=unread

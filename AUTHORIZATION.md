@@ -51,8 +51,8 @@ Each rule below holds only for a command line the CLI makes a Decision on.
    two conformances are separate (section 2).
 3. **Nothing else steers it.** The CLI MUST NOT let anything else the Caller chose, such as
    an environment variable, the working directory or configuration, change which Resource
-   is acted on or what is done to it, unless the Decision took it into account. The tokens
-   and standard input are exempt.
+   is acted on or what is done to it, unless the Decision took it into account. The
+   Arguments and standard input are exempt.
 
 ## 4. Extensions
 

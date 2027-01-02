@@ -52,3 +52,6 @@ more command lines and reads none differently.
   gateway need not refuse them. A CLI that wants help offers it as an Action, as that
   consequence ended by saying (urcl-1gj). See
   [ADR 0006](0006-a-conforming-cli-accepts-only-conforming-command-lines.md).
+- 2027-01-02: a command line now includes the program, and the tokens this decision finds the
+  Parse from are its Arguments, the tokens after the program. What is parsed and how are
+  unchanged. See [ADR 0013](0013-a-urcl-is-the-clis-name-and-its-arguments.md).
